@@ -1,0 +1,72 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { background: var(--paper); }
+body {
+  margin: 0;
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: var(--sea-hover); }
+:focus-visible { outline: 2px solid var(--sea); outline-offset: 3px; border-radius: 4px; }
+
+h1, h2, h3, h4 { font-family: var(--font-heading); font-style: normal; color: var(--fg); margin: 0; line-height: 1.08; }
+h1 { font-weight: 300; font-size: clamp(2.75rem, 7vw, 5.5rem); letter-spacing: -0.01em; }
+h2 { font-weight: 300; font-size: clamp(2.1rem, 4.6vw, 3.5rem); letter-spacing: -0.01em; }
+h3 { font-weight: 400; font-size: clamp(1.4rem, 2.4vw, 1.75rem); }
+p { margin: 0 0 1em; }
+
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 16px; top: 16px; z-index: 100; background: var(--paper); padding: 8px 14px; border-radius: var(--radius-pill); }
+
+/* Section bands: white, Ghost, one Sea band */
+.band { padding: clamp(64px, 10vw, 128px) 0; }
+.band--ghost { background: var(--ghost); }
+.band--sea { background: var(--sea); color: var(--paper); }
+.band--sea h1, .band--sea h2, .band--sea h3 { color: var(--paper); }
+
+/* One highlighted phrase per heading */
+/* The highlight is a highlighter pen stroke through the lower part of the words. Never a box. */
+.hl { --hlc: var(--sea-hl); background-image: linear-gradient(transparent 56%, var(--hlc) 56%, var(--hlc) 90%, transparent 90%); background-repeat: no-repeat; background-position: 0 0; background-size: 100% 100%; padding: 0 0.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.hl--clay { --hlc: var(--clay-hl); }
+.hl--anim { }
+
+/* Labels and handwriting */
+.label { font-weight: 600; font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-soft); }
+.hand { font-family: var(--font-hand); color: var(--clay); font-size: 1.6rem; line-height: 1.1; }
+.num { font-family: var(--font-heading); font-weight: 300; color: var(--accent); font-size: clamp(2.5rem, 5vw, 3.75rem); line-height: 1; }
+
+/* Rounded pill buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-family: var(--font-body); font-weight: 600; font-size: 1rem; line-height: 1;
+  padding: 14px 26px; border-radius: var(--radius-pill);
+  border: 1.5px solid var(--sea); background: var(--sea); color: var(--paper);
+  text-decoration: none; cursor: pointer; transition: background .2s, border-color .2s, color .2s, transform .35s cubic-bezier(.34, 1.56, .64, 1);
+}
+.btn:hover { transform: translateY(-3px); }
+.btn:active { transform: translateY(0) scale(.97); }
+.btn:hover { background: var(--sea-hover); border-color: var(--sea-hover); color: var(--paper); }
+.btn--ghost { background: transparent; color: var(--accent); }
+.btn--ghost:hover { background: var(--sea-hl); border-color: var(--sea); color: var(--accent); }
+.btn--small { padding: 10px 18px; font-size: 0.9375rem; }
+
+/* Small fact pills */
+.pill { display: inline-block; font-weight: 600; font-size: 0.875rem; padding: 6px 14px; border-radius: var(--radius-pill); border: 1px solid var(--rule); background: var(--paper); color: var(--fg); }
+
+hr, .rule { border: 0; border-top: 1px solid var(--rule); margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* The page colour that changes chapter to chapter */
+.tint { position: fixed; inset: 0; z-index: -1; background: var(--tint, var(--paper)); transition: background-color .12s linear; pointer-events: none; }

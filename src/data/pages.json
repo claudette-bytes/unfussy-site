@@ -1,0 +1,1401 @@
+[
+ {
+  "path": "courses/your-first-ai",
+  "title": "Your First AI | Beginner AI course, Northern Beaches Sydney and online",
+  "description": "Your First AI is a beginner AI course from Unfussy AI. In person on Sydney's Northern Beaches, three hours, $199. Online, two hours, $49.",
+  "kind": "course",
+  "name": "Your First AI",
+  "sections": [
+   {
+    "type": "hero",
+    "h1": [
+     {
+      "hl": false,
+      "t": "Your"
+     },
+     {
+      "hl": true,
+      "t": "First"
+     },
+     {
+      "hl": false,
+      "t": "AI"
+     }
+    ],
+    "statement": "For anyone who wants to get to know AI and set it up properly, the first time.",
+    "cta": "Book a date",
+    "price": "In person, three hours, $199. Online, two hours, $49.",
+    "hand": "start here",
+    "align": "center",
+    "href": "#dates",
+    "countdown": false,
+    "long": false
+   },
+   {
+    "type": "glance",
+    "bg": "W",
+    "cols": [
+     {
+      "title": "What to expect at Your First AI",
+      "items": [
+       "Three hours in person, or two hours online",
+       "Your own laptop, in plain English",
+       "Two of us in the room, so help is always close",
+       "Built for beginners. No silly questions here."
+      ]
+     },
+     {
+      "title": "What you'll learn at Your First AI",
+      "items": [
+       "How to think about AI as a teammate you talk to",
+       "Which AI is which, and what the versions mean",
+       "How to set it up so it knows who it's talking to",
+       "How to ask so the answer comes back useful"
+      ]
+     },
+     {
+      "title": "What you'll walk away with from Your First AI",
+      "items": [
+       "AI set up properly on your own laptop",
+       "Three real jobs from your own week, done",
+       "What to try next, and which of the noise you can happily ignore"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "band",
+    "bg": "CLAY",
+    "big": "New to AI, or tried it once and closed the tab? Start here.",
+    "small": "Built for beginners. No silly questions here. We do the hand holding and walk you through the noise.",
+    "flip": false
+   },
+   {
+    "type": "steps",
+    "bg": "INK",
+    "title": "What happens on the day",
+    "items": [
+     {
+      "h": "We start with how to think about it.",
+      "b": "AI is a teammate you talk to. If you can write a text message, you can do all of this."
+     },
+     {
+      "h": "We make sense of the names.",
+      "b": "Which AI is which, what the versions mean, and why you pick one and stay with it."
+     },
+     {
+      "h": "We set it up properly on your own laptop.",
+      "b": "Settings sorted and your details in, so it knows who it's talking to."
+     },
+     {
+      "h": "You do three real tasks from your own week.",
+      "b": "There are two of us in the room, so help is always close."
+     },
+     {
+      "h": "You leave knowing what to try next.",
+      "b": "And which of the noise you can happily ignore."
+     }
+    ],
+    "hand": "one step at a time",
+    "after": null,
+    "center": true
+   },
+   {
+    "type": "play",
+    "bg": "SEA",
+    "title": "Have a play",
+    "lede": "Tap Show me another for more, or copy one and try it in your own AI."
+   },
+   {
+    "type": "dates",
+    "bg": "W",
+    "title": [
+     {
+      "hl": false,
+      "t": "Pick the date that"
+     },
+     {
+      "hl": true,
+      "t": "suits you"
+     }
+    ],
+    "rows": [
+     {
+      "date": "Tue 12 Jan 2027",
+      "time": "9am to 12pm",
+      "venue": "Cairns, venue to be confirmed",
+      "price": "$199",
+      "note": "",
+      "cta": "Join the waitlist",
+      "href": "https://buy.stripe.com/eVqcMY6al6fUacL5rd3ZK0g",
+      "start": "2027-01-12T09:00:00+10:00",
+      "end": "2027-01-12T12:00:00+10:00"
+     },
+     {
+      "date": "Thu 11 Feb 2027",
+      "time": "9am to 12pm",
+      "venue": "Bangalley Bar, Avalon Beach SLSC",
+      "price": "$149",
+      "note": "Early bird until 31 December, then $199",
+      "cta": "Book",
+      "href": "https://buy.stripe.com/7sY28kdCNbAefx5g5R3ZK0f?prefilled_promo_code=EARLYFEB",
+      "start": "2027-02-11T09:00:00+11:00",
+      "end": "2027-02-11T12:00:00+11:00"
+     },
+     {
+      "date": "Tue 2 Mar 2027",
+      "time": "7pm to 9pm",
+      "venue": "Online, replay included",
+      "price": "$49",
+      "note": "",
+      "cta": "Book",
+      "href": "https://buy.stripe.com/4gM14gbuF9s60CbaLx3ZK0v",
+      "start": "2027-03-02T19:00:00+11:00",
+      "end": "2027-03-02T21:00:00+11:00"
+     },
+     {
+      "date": "Thu 18 Mar 2027",
+      "time": "9am to 12pm",
+      "venue": "Dee Why, venue to be confirmed",
+      "price": "$149",
+      "note": "Early bird until 31 January, then $199",
+      "cta": "Book",
+      "href": "https://buy.stripe.com/9B628kbuF7jY70z8Dp3ZK0l?prefilled_promo_code=EARLYMAR",
+      "start": "2027-03-18T09:00:00+11:00",
+      "end": "2027-03-18T12:00:00+11:00"
+     },
+     {
+      "date": "Thu 20 May 2027",
+      "time": "9am to 12pm",
+      "venue": "Manly, venue to be confirmed",
+      "price": "$149",
+      "note": "Early bird until 31 March, then $199",
+      "cta": "Book",
+      "href": "https://buy.stripe.com/28E5kw8itawa3OnbPB3ZK0k?prefilled_promo_code=EARLYMAY",
+      "start": "2027-05-20T09:00:00+10:00",
+      "end": "2027-05-20T12:00:00+10:00"
+     },
+     {
+      "date": "Tue 1 Jun 2027",
+      "time": "7pm to 9pm",
+      "venue": "Online, replay included",
+      "price": "$49",
+      "note": "",
+      "cta": "Book",
+      "href": "https://buy.stripe.com/14A4gs2Y91ZE4Sr7zl3ZK0x",
+      "start": "2027-06-01T19:00:00+10:00",
+      "end": "2027-06-01T21:00:00+10:00"
+     },
+     {
+      "date": "Tue 31 Aug 2027",
+      "time": "7pm to 9pm",
+      "venue": "Online, replay included",
+      "price": "$49",
+      "note": "",
+      "cta": "Book",
+      "href": "https://buy.stripe.com/bJefZafKV5bQ3On5rd3ZK0w",
+      "start": "2027-08-31T19:00:00+10:00",
+      "end": "2027-08-31T21:00:00+10:00"
+     },
+     {
+      "date": "Tue 9 Nov 2027",
+      "time": "7pm to 9pm",
+      "venue": "Online, replay included",
+      "price": "$49",
+      "note": "",
+      "cta": "Book",
+      "href": "https://buy.stripe.com/7sYeV68itgUyfx58Dp3ZK0y",
+      "start": "2027-11-09T19:00:00+11:00",
+      "end": "2027-11-09T21:00:00+11:00"
+     }
+    ],
+    "show": 3,
+    "note": null,
+    "course": "Your First AI"
+   },
+   {
+    "type": "faq",
+    "bg": "SEA",
+    "title": "Got questions?",
+    "items": [
+     {
+      "q": "Do I need to know anything first?",
+      "a": "Come as you are. This one starts at the start."
+     },
+     {
+      "q": "What do I bring?",
+      "a": "Your laptop, charged, and an open mind. We email you before the day with anything to set up."
+     },
+     {
+      "q": "In person or online?",
+      "a": "In person is three hours in a room with us. Online is two hours, and the replay is yours."
+     },
+     {
+      "q": "What if something comes up?",
+      "a": "Move to the next course any time. Full refund up to 72 hours before."
+     },
+     {
+      "q": "Already past the basics?",
+      "a": "Agents & Automations runs the same afternoon."
+     }
+    ],
+    "flip": false
+   },
+   {
+    "type": "closer",
+    "bg": "CLAY",
+    "text": "Built for beginners. No silly questions here.",
+    "cta": "Book a date",
+    "small": null,
+    "href": "#dates"
+   }
+  ]
+ },
+ {
+  "path": "courses/agents-and-automations",
+  "title": "Agents & Automations | AI automation course, Northern Beaches Sydney and online",
+  "description": "Agents & Automations is a hands-on AI automation course from Unfussy AI. In person on Sydney's Northern Beaches, three hours, $349. Online, two hours, $99.",
+  "kind": "course",
+  "name": "Agents & Automations",
+  "sections": [
+   {
+    "type": "hero",
+    "h1": [
+     {
+      "hl": false,
+      "t": "Agents &"
+     },
+     {
+      "hl": true,
+      "t": "Automations"
+     }
+    ],
+    "statement": "For anyone who knows the basics and wants AI to take some real work off their plate.",
+    "cta": "Book a date",
+    "price": "In person, three hours, $349. Online, two hours, $99.",
+    "hand": "start here",
+    "align": "center",
+    "href": "#dates",
+    "countdown": false,
+    "long": true
+   },
+   {
+    "type": "glance",
+    "bg": "W",
+    "cols": [
+     {
+      "title": "What to expect at Agents & Automations",
+      "items": [
+       "Three hours in person, or two hours online with the replay",
+       "Your laptop and some real work from your week",
+       "A look inside our own business and the helpers that run it",
+       "Best if you already reach for AI most weeks"
+      ]
+     },
+     {
+      "title": "What you'll learn at Agents & Automations",
+      "items": [
+       "How to pick work that suits handing over",
+       "How to write its instructions in plain words, the way you'd brief new staff",
+       "How to give it a second pair of eyes, so mistakes get caught",
+       "How to set it running"
+      ]
+     },
+     {
+      "title": "What you'll walk away with from Agents & Automations",
+      "items": [
+       "Real work from your own week, running",
+       "A check that catches mistakes before they reach anyone",
+       "Our guide to setting up your own dashboard"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "steps",
+    "bg": "SEA",
+    "title": "What happens on the day",
+    "items": [
+     {
+      "h": "We open up our own business.",
+      "b": "You see the dashboard we start each day on and the helpers that run behind it. They keep our client records, draft our replies and have the morning brief ready before the coffee is."
+     },
+     {
+      "h": "You pick some real work from your own week.",
+      "b": "Something you do the same way every time."
+     },
+     {
+      "h": "You write its instructions.",
+      "b": "Plain words, the way you'd brief a new staff member."
+     },
+     {
+      "h": "You give it a second pair of eyes.",
+      "b": "A check that catches mistakes before they reach anyone."
+     },
+     {
+      "h": "You set it running.",
+      "b": ""
+     }
+    ],
+    "hand": null,
+    "after": "You also leave with our guide to setting up your own dashboard.",
+    "center": false
+   },
+   {
+    "type": "play",
+    "bg": "SEA",
+    "title": "Have a play",
+    "lede": "Tap Show me another for more, or copy one and try it in your own AI."
+   },
+   {
+    "type": "dates",
+    "bg": "W",
+    "title": [
+     {
+      "hl": true,
+      "t": "Pick the date"
+     },
+     {
+      "hl": false,
+      "t": "that suits you"
+     }
+    ],
+    "rows": [
+     {
+      "date": "Thu 11 Feb 2027",
+      "time": "1pm to 4pm",
+      "venue": "Bangalley Bar, Avalon Beach SLSC",
+      "price": "$299",
+      "note": "Early bird until 31 December, then $349",
+      "cta": "Book",
+      "href": "https://buy.stripe.com/14AcMYfKV1ZEfx5g5R3ZK0i?prefilled_promo_code=EARLYFEB",
+      "start": "2027-02-11T13:00:00+11:00",
+      "end": "2027-02-11T16:00:00+11:00"
+     },
+     {
+      "date": "Tue 16 Mar 2027",
+      "time": "7pm to 9pm",
+      "venue": "Online, replay included",
+      "price": "$99",
+      "note": "",
+      "cta": "Book",
+      "href": "https://buy.stripe.com/fZu14g2Y98o298HaLx3ZK0z",
+      "start": "2027-03-16T19:00:00+11:00",
+      "end": "2027-03-16T21:00:00+11:00"
+     },
+     {
+      "date": "Thu 18 Mar 2027",
+      "time": "1pm to 4pm",
+      "venue": "Dee Why, venue to be confirmed",
+      "price": "$299",
+      "note": "Early bird until 31 January, then $349",
+      "cta": "Book",
+      "href": "https://buy.stripe.com/6oU4gs6al9s62Kj9Ht3ZK0h?prefilled_promo_code=EARLYMAR",
+      "start": "2027-03-18T13:00:00+11:00",
+      "end": "2027-03-18T16:00:00+11:00"
+     },
+     {
+      "date": "Thu 20 May 2027",
+      "time": "1pm to 4pm",
+      "venue": "Manly, venue to be confirmed",
+      "price": "$299",
+      "note": "Early bird until 31 March, then $349",
+      "cta": "Book",
+      "href": "https://buy.stripe.com/28E6oA56h33IbgPcTF3ZK0j?prefilled_promo_code=EARLYMAY",
+      "start": "2027-05-20T13:00:00+10:00",
+      "end": "2027-05-20T16:00:00+10:00"
+     },
+     {
+      "date": "Tue 15 Jun 2027",
+      "time": "7pm to 9pm",
+      "venue": "Online, replay included",
+      "price": "$99",
+      "note": "",
+      "cta": "Book",
+      "href": "https://buy.stripe.com/00w7sE9mx33I4Sr6vh3ZK0A",
+      "start": "2027-06-15T19:00:00+10:00",
+      "end": "2027-06-15T21:00:00+10:00"
+     },
+     {
+      "date": "Tue 14 Sep 2027",
+      "time": "7pm to 9pm",
+      "venue": "Online, replay included",
+      "price": "$99",
+      "note": "",
+      "cta": "Book",
+      "href": "https://buy.stripe.com/dRmbIU1U547MacL9Ht3ZK0C",
+      "start": "2027-09-14T19:00:00+10:00",
+      "end": "2027-09-14T21:00:00+10:00"
+     },
+     {
+      "date": "Tue 23 Nov 2027",
+      "time": "7pm to 9pm",
+      "venue": "Online, replay included",
+      "price": "$99",
+      "note": "",
+      "cta": "Book",
+      "href": "https://buy.stripe.com/9B614g56hawagB9g5R3ZK0B",
+      "start": "2027-11-23T19:00:00+11:00",
+      "end": "2027-11-23T21:00:00+11:00"
+     }
+    ],
+    "show": 3,
+    "note": null,
+    "course": "Agents & Automations"
+   },
+   {
+    "type": "faq",
+    "bg": "INK",
+    "title": "Got questions?",
+    "items": [
+     {
+      "q": "Do I need Your First AI first?",
+      "a": "If you have AI set up and reach for it most weeks, you're ready. If that's new, Your First AI runs the same morning."
+     },
+     {
+      "q": "Can I do both in a day?",
+      "a": "Yes. Your First AI in the morning, Agents & Automations after lunch, $499 for both."
+     },
+     {
+      "q": "What do I bring?",
+      "a": "Your laptop, charged, and some work from your week you'd love to hand over."
+     },
+     {
+      "q": "What if something comes up?",
+      "a": "Move to the next course any time. Full refund up to 72 hours before."
+     }
+    ],
+    "flip": true
+   },
+   {
+    "type": "closer",
+    "bg": "CLAY",
+    "text": "Take some real work off your plate.",
+    "cta": "Book a date",
+    "small": null,
+    "href": "#dates"
+   }
+  ]
+ },
+ {
+  "path": "courses/put-ai-to-work",
+  "title": "Put AI to Work | Full day AI course for business, Sydney CBD and Manly",
+  "description": "Put AI to Work is a full day AI course for business from Unfussy AI. Sydney CBD and Manly, 9am to 4pm, $799, lunch included. Bring your laptop.",
+  "kind": "course",
+  "name": "Put AI to Work",
+  "sections": [
+   {
+    "type": "hero",
+    "h1": [
+     {
+      "hl": false,
+      "t": "Put AI to"
+     },
+     {
+      "hl": true,
+      "t": "Work"
+     }
+    ],
+    "statement": "A full day. Learn it, build it, leave with it working.",
+    "cta": "Book a date",
+    "price": "9am to 4pm, $799. Lunch is included.",
+    "hand": "start here",
+    "align": "center",
+    "href": "#dates",
+    "countdown": false,
+    "long": true
+   },
+   {
+    "type": "glance",
+    "bg": "W",
+    "cols": [
+     {
+      "title": "What to expect at Put AI to Work",
+      "items": [
+       "A full day, 9am to 4pm, lunch included",
+       "One room, your own laptop, your own business",
+       "A short prep list beforehand, so set-up is done before you arrive",
+       "The whole day is teaching and building"
+      ]
+     },
+     {
+      "title": "What you'll learn at Put AI to Work",
+      "items": [
+       "How to set your business up in your AI",
+       "How to connect email, calendar, files and Canva, with you in charge of what it sees",
+       "How to build a skill in your own voice",
+       "How to put real work on a schedule"
+      ]
+     },
+     {
+      "title": "What you'll walk away with from Put AI to Work",
+      "items": [
+       "AI that knows who you are, what you sell and how you sound",
+       "Your everyday tools connected",
+       "A skill you built yourself",
+       "Real work running on a schedule",
+       "Your own dashboard, and a clear picture of what to hand over next"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "band",
+    "bg": "INK",
+    "big": "One room, your own laptop, your own business.",
+    "small": "The whole day is teaching and building.",
+    "flip": true
+   },
+   {
+    "type": "steps",
+    "bg": "CLAY",
+    "title": "By 4pm, on your own laptop, you'll have",
+    "items": [
+     {
+      "h": "Your business set up in your AI.",
+      "b": "It knows who you are, what you sell and how you sound."
+     },
+     {
+      "h": "Your everyday tools connected.",
+      "b": "Email, calendar, files and Canva talking to it, with you in charge of what it sees."
+     },
+     {
+      "h": "A skill you built yourself, in your own voice.",
+      "b": "A saved way of doing a piece of work, so you explain it once."
+     },
+     {
+      "h": "Some real work running on a schedule.",
+      "b": "A morning brief or a weekly content draft, ready before you are."
+     },
+     {
+      "h": "A clear picture of what to hand over next.",
+      "b": "Your own dashboard included."
+     }
+    ],
+    "hand": null,
+    "after": null,
+    "center": true
+   },
+   {
+    "type": "rows",
+    "bg": "SEA",
+    "title": "How the day runs",
+    "items": [
+     {
+      "h": "Before you arrive.",
+      "b": "A short prep list, so set-up is done before you walk in."
+     },
+     {
+      "h": "We start with the map.",
+      "b": "One picture of the whole day, so you always know where you are."
+     },
+     {
+      "h": "Five short builds.",
+      "b": "One for each thing on the list above. You build it first, then we explain what you just did."
+     },
+     {
+      "h": "Tick as you go.",
+      "b": "Every build ends with something working on your laptop."
+     },
+     {
+      "h": "All day, ask everything.",
+      "b": ""
+     },
+     {
+      "h": "What to bring.",
+      "b": "Your laptop and a Claude account on the Pro or Team plan. If you're on a Team plan, come as the admin of the account, so you can switch things on as we go."
+     }
+    ],
+    "cols": 2,
+    "side": "left",
+    "hand": null
+   },
+   {
+    "type": "dates",
+    "bg": "W",
+    "title": [
+     {
+      "hl": false,
+      "t": "Pick"
+     },
+     {
+      "hl": true,
+      "t": "your day"
+     }
+    ],
+    "rows": [
+     {
+      "date": "Thu 25 Feb 2027",
+      "time": "9am to 4pm",
+      "venue": "Sydney CBD, venue to be confirmed",
+      "price": "$749",
+      "note": "Early bird until 31 December, then $799",
+      "cta": "Book",
+      "href": "https://buy.stripe.com/3cI7sEfKVgUyckTg5R3ZK0m?prefilled_promo_code=EARLYFEB",
+      "start": "2027-02-25T09:00:00+11:00",
+      "end": "2027-02-25T16:00:00+11:00"
+     },
+     {
+      "date": "Thu 4 Mar 2027",
+      "time": "9am to 4pm",
+      "venue": "Manly, venue to be confirmed",
+      "price": "$749",
+      "note": "Early bird until 31 January, then $799",
+      "cta": "Book",
+      "href": "https://buy.stripe.com/fZu00c9mxdIm3On3j53ZK0o?prefilled_promo_code=EARLYMAR",
+      "start": "2027-03-04T09:00:00+11:00",
+      "end": "2027-03-04T16:00:00+11:00"
+     },
+     {
+      "date": "Thu 12 Aug 2027",
+      "time": "9am to 4pm",
+      "venue": "Sydney CBD, venue to be confirmed",
+      "price": "$749",
+      "note": "Early bird until 30 June, then $799",
+      "cta": "Book",
+      "href": "https://buy.stripe.com/9B6aEQ7ep47MbgP2f13ZK0n?prefilled_promo_code=EARLYAUG",
+      "start": "2027-08-12T09:00:00+10:00",
+      "end": "2027-08-12T16:00:00+10:00"
+     },
+     {
+      "date": "Thu 19 Aug 2027",
+      "time": "9am to 4pm",
+      "venue": "Manly, venue to be confirmed",
+      "price": "$749",
+      "note": "Early bird until 30 June, then $799",
+      "cta": "Book",
+      "href": "https://buy.stripe.com/3cI28kbuFfQuet14n93ZK0p?prefilled_promo_code=EARLYAUG",
+      "start": "2027-08-19T09:00:00+10:00",
+      "end": "2027-08-19T16:00:00+10:00"
+     }
+    ],
+    "show": 4,
+    "note": null,
+    "course": "Put AI to Work"
+   },
+   {
+    "type": "faq",
+    "bg": "INK",
+    "title": "Got questions?",
+    "items": [
+     {
+      "q": "Do I need the basics first?",
+      "a": "Come as you are. If you can write a text message, you're qualified."
+     },
+     {
+      "q": "Is my information safe?",
+      "a": "It only sees what you allow, and nothing happens without your say-so."
+     },
+     {
+      "q": "What if something comes up?",
+      "a": "Move to the next date any time. Full refund up to 72 hours before."
+     }
+    ],
+    "flip": false
+   },
+   {
+    "type": "closer",
+    "bg": "SEA",
+    "text": "Learn it, build it, leave with it working.",
+    "cta": "Book a date",
+    "small": null,
+    "href": "#dates"
+   }
+  ]
+ },
+ {
+  "path": "courses/diy-pa",
+  "title": "DIY PA | Choose and set up your own AI assistant, online and Northern Beaches",
+  "description": "DIY PA helps you choose and set up your own AI assistant. Two hours, $99, from Unfussy AI. Online evenings, or Mums and Bubs mornings in person.",
+  "kind": "course",
+  "name": "DIY PA",
+  "sections": [
+   {
+    "type": "hero",
+    "h1": [
+     {
+      "hl": false,
+      "t": "DIY"
+     },
+     {
+      "hl": true,
+      "t": "PA"
+     }
+    ],
+    "statement": "For anyone who'd love a PA and would happily set one up themselves.",
+    "cta": "Book a date",
+    "price": "Two hours, $99.",
+    "hand": "start here",
+    "align": "center",
+    "href": "#dates",
+    "countdown": false,
+    "long": false
+   },
+   {
+    "type": "glance",
+    "bg": "W",
+    "cols": [
+     {
+      "title": "What to expect at DIY PA",
+      "items": [
+       "Two hours, online in the evening or at a Mums and Bubs morning",
+       "Plain English, so come as you are",
+       "Babies and young ones welcome at the Mums and Bubs mornings"
+      ]
+     },
+     {
+      "title": "What you'll learn at DIY PA",
+      "items": [
+       "What's on the shelf. Grok Bot, Instinct, Muse, Claude and ChatGPT, and what each one is good at",
+       "How people really put them to work on the calendar, inbox and to-do list",
+       "Which one suits the way your days run"
+      ]
+     },
+     {
+      "title": "What you'll walk away with from DIY PA",
+      "items": [
+       "Your pick of AI assistant",
+       "Your first steps to set it up"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "band",
+    "bg": "SEA",
+    "big": "There's a growing shelf of AI assistants that can look after your calendar, your inbox and your to-do list.",
+    "small": "In two hours we show you the ones worth your time.",
+    "flip": false
+   },
+   {
+    "type": "steps",
+    "bg": "CLAY",
+    "title": "What happens in the two hours",
+    "items": [
+     {
+      "h": "We explore the shelf.",
+      "b": "Grok Bot, Instinct, Muse, Claude and ChatGPT, and what each one is good at."
+     },
+     {
+      "h": "We show how people really put them to work.",
+      "b": "Calendar, inbox and to-do list, in real life."
+     },
+     {
+      "h": "We recommend based on what you need.",
+      "b": "You tell us what your days look like, and we point you to the one that fits."
+     },
+     {
+      "h": "You leave with your pick and your first steps.",
+      "b": ""
+     }
+    ],
+    "hand": null,
+    "after": null,
+    "center": false
+   },
+   {
+    "type": "play",
+    "bg": "SEA",
+    "title": "Have a play",
+    "lede": "Tap Show me another for more, or copy one and try it in your own AI."
+   },
+   {
+    "type": "dates",
+    "bg": "W",
+    "title": [
+     {
+      "hl": false,
+      "t": "Evenings online, or"
+     },
+     {
+      "hl": true,
+      "t": "Mums and Bubs"
+     }
+    ],
+    "rows": [
+     {
+      "date": "Thu 18 Feb 2027",
+      "time": "7pm to 9pm",
+      "venue": "Online",
+      "price": "$79",
+      "note": "Early bird until 31 December, then $99",
+      "cta": "Book",
+      "href": "https://buy.stripe.com/fZu14g9mx7jY5WvcTF3ZK0q?prefilled_promo_code=EARLYFEBPA",
+      "start": "2027-02-18T19:00:00+11:00",
+      "end": "2027-02-18T21:00:00+11:00"
+     },
+     {
+      "date": "Thu 8 Apr 2027",
+      "time": "10am to 12pm. Mums and Bubs. Dads and carers welcome too.",
+      "venue": "Bangalley Bar, Avalon Beach SLSC",
+      "price": "$79",
+      "note": "Early bird until 28 February, then $99",
+      "cta": "Book",
+      "href": "https://buy.stripe.com/bJe00c1U55bQ5WvaLx3ZK0t?prefilled_promo_code=EARLYAPR",
+      "start": "2027-04-08T10:00:00+10:00",
+      "end": "2027-04-08T12:00:00+10:00"
+     },
+     {
+      "date": "Thu 27 May 2027",
+      "time": "7pm to 9pm",
+      "venue": "Online",
+      "price": "$79",
+      "note": "Early bird until 31 March, then $99",
+      "cta": "Book",
+      "href": "https://buy.stripe.com/eVqeV642d9s684DaLx3ZK0r?prefilled_promo_code=EARLYMAYPA",
+      "start": "2027-05-27T19:00:00+10:00",
+      "end": "2027-05-27T21:00:00+10:00"
+     },
+     {
+      "date": "Thu 10 Jun 2027",
+      "time": "7pm to 9pm",
+      "venue": "Online",
+      "price": "$79",
+      "note": "Early bird until 30 April, then $99",
+      "cta": "Book",
+      "href": "https://buy.stripe.com/eVq7sEbuFawa3OnaLx3ZK0s?prefilled_promo_code=EARLYJUNPA",
+      "start": "2027-06-10T19:00:00+10:00",
+      "end": "2027-06-10T21:00:00+10:00"
+     },
+     {
+      "date": "Thu 5 Aug 2027",
+      "time": "10am to 12pm. Mums and Bubs. Dads and carers welcome too.",
+      "venue": "Mona Vale, venue to be confirmed",
+      "price": "$79",
+      "note": "Early bird until 30 June, then $99",
+      "cta": "Book",
+      "href": "https://buy.stripe.com/fZu7sEaqB0VA84Df1N3ZK0u?prefilled_promo_code=EARLYAUGPA",
+      "start": "2027-08-05T10:00:00+10:00",
+      "end": "2027-08-05T12:00:00+10:00"
+     }
+    ],
+    "show": 3,
+    "note": "Babies and young ones are welcome. We both have three kids, so we're used to the extra energy.",
+    "course": "DIY PA"
+   },
+   {
+    "type": "faq",
+    "bg": "INK",
+    "title": "Got questions?",
+    "items": [
+     {
+      "q": "Do I need to know AI first?",
+      "a": "It's all in plain English, so come as you are."
+     },
+     {
+      "q": "Can I bring the kids?",
+      "a": "Yes. Babies and young ones are welcome at the Mums and Bubs mornings."
+     },
+     {
+      "q": "What if something comes up?",
+      "a": "Move to the next date any time. Full refund up to 72 hours before."
+     }
+    ],
+    "flip": true
+   },
+   {
+    "type": "closer",
+    "bg": "SEA",
+    "text": "Leave with your pick and your first steps.",
+    "cta": "Book a date",
+    "small": null,
+    "href": "#dates"
+   }
+  ]
+ },
+ {
+  "path": "corporate",
+  "title": "AI training for teams and workplaces | Unfussy AI, Sydney and Australia wide",
+  "description": "AI training for teams and workplaces, built around the work your people do every day. Unfussy AI trains teams in Sydney and across Australia.",
+  "kind": "service",
+  "name": "AI training for teams",
+  "sections": [
+   {
+    "type": "hero",
+    "h1": [
+     {
+      "hl": false,
+      "t": "AI training for"
+     },
+     {
+      "hl": true,
+      "t": "your team"
+     }
+    ],
+    "statement": "We come to you, or run it online, and teach your people to put AI to work on the jobs they already do.",
+    "cta": "Pull up a chair",
+    "price": null,
+    "hand": "tell us about your team",
+    "align": "left",
+    "href": "#chair",
+    "countdown": false,
+    "long": true
+   },
+   {
+    "type": "band",
+    "bg": "SEA",
+    "big": "Most of the teams we train run without an IT department.",
+    "small": "We're the AI people they call.",
+    "flip": false
+   },
+   {
+    "type": "rows",
+    "bg": "INK",
+    "title": "How it usually runs",
+    "items": [
+     {
+      "h": "We start with a chat.",
+      "b": "How your business runs, and where the time goes. Then we shape the training to fit."
+     },
+     {
+      "h": "Format one, two sessions a week apart.",
+      "b": "About two and a half hours each, with time between to try things on real work. Small groups of up to six, so everyone gets hands-on help. You finish with a written report on where AI can take more work off your team next."
+     },
+     {
+      "h": "Format two, a training day at your place.",
+      "b": "Your whole team in one room for a course run just for your business, built around your own work."
+     },
+     {
+      "h": "A monthly check-in, if you'd like one.",
+      "b": "It keeps the momentum going."
+     }
+    ],
+    "cols": 2,
+    "side": "top",
+    "hand": null
+   },
+   {
+    "type": "prose",
+    "bg": "CLAY",
+    "title": "A health clinic team",
+    "paras": [
+     "They learned to draft replies in their own voice, so emails sound like them and take a fraction of the time."
+    ],
+    "side": "right"
+   },
+   {
+    "type": "play",
+    "bg": "SEA",
+    "title": "Have a play",
+    "lede": "Tap Show me another for more, or copy one and try it in your own AI."
+   },
+   {
+    "type": "faq",
+    "bg": "W",
+    "title": "Got questions?",
+    "items": [
+     {
+      "q": "How much is it?",
+      "a": "Every team is different, so every quote is too. Tell us about yours and we'll come back to you within 24 hours."
+     },
+     {
+      "q": "Where do you run it?",
+      "a": "At your workplace or online, anywhere in Australia."
+     },
+     {
+      "q": "We have more than six people.",
+      "a": "Lovely. We run more than one group."
+     },
+     {
+      "q": "Do we need anything set up first?",
+      "a": "We send a short list before the first session, and help with anything on it."
+     }
+    ],
+    "flip": false
+   },
+   {
+    "type": "closer",
+    "bg": "SEA",
+    "text": "Need a bit more, but not sure what?",
+    "cta": "Pull up a chair",
+    "small": "Drop us a line. We'll chat through what you need and work with you to create the best fit.",
+    "href": "#chair"
+   }
+  ]
+ },
+ {
+  "path": "builds",
+  "title": "AI automation and custom AI agents for small business | Unfussy AI",
+  "description": "AI automation and custom AI agents for small businesses without an IT team. Unfussy AI builds it, trains your team, and can manage it for you.",
+  "kind": "service",
+  "name": "AI automations and agents",
+  "sections": [
+   {
+    "type": "hero",
+    "h1": [
+     {
+      "hl": false,
+      "t": "AI automations and agents, built for"
+     },
+     {
+      "hl": true,
+      "t": "your business"
+     }
+    ],
+    "statement": "We're the AI people for small businesses that run without an IT team.",
+    "cta": "Pull up a chair",
+    "price": null,
+    "hand": "tell us what's eating your week",
+    "align": "left",
+    "href": "#chair",
+    "countdown": false,
+    "long": true
+   },
+   {
+    "type": "band",
+    "bg": "CLAY",
+    "big": "Automations and agents made around how your business already runs.",
+    "small": "Every business is different, so every build is quoted to fit.",
+    "flip": true
+   },
+   {
+    "type": "steps",
+    "bg": "INK",
+    "title": "How a build runs",
+    "items": [
+     {
+      "h": "We start with a chat.",
+      "b": "What's eating your week, and what you use now."
+     },
+     {
+      "h": "You get a price range, then a firm quote.",
+      "b": "You know where you stand before anything starts."
+     },
+     {
+      "h": "We build it around how you already work.",
+      "b": "It lives in your own accounts."
+     },
+     {
+      "h": "You test it with us.",
+      "b": "We adjust until it fits."
+     },
+     {
+      "h": "We train you and hand it over.",
+      "b": "Two weeks of questions are included."
+     }
+    ],
+    "hand": null,
+    "after": null,
+    "center": true
+   },
+   {
+    "type": "rows",
+    "bg": "SEA",
+    "title": "What you can count on",
+    "items": [
+     {
+      "h": "It's yours.",
+      "b": "Once the build is paid for, you own it."
+     },
+     {
+      "h": "You're trained to run it.",
+      "b": "Every build comes with a training session."
+     }
+    ],
+    "cols": 2,
+    "side": "top",
+    "hand": null
+   },
+   {
+    "type": "rows",
+    "bg": "SEA",
+    "title": "We can manage it for you",
+    "items": [
+     {
+      "h": "",
+      "b": "Once your build is running, the care plan keeps it that way."
+     },
+     {
+      "h": "",
+      "b": "We keep it up to date as your apps and tools change."
+     },
+     {
+      "h": "",
+      "b": "Small changes are included each month."
+     },
+     {
+      "h": "",
+      "b": "A monthly check-in, so it grows with your business."
+     },
+     {
+      "h": "",
+      "b": "A reply within one business day when you need us."
+     }
+    ],
+    "cols": 2,
+    "side": "right",
+    "hand": "the care plan"
+   },
+   {
+    "type": "rows",
+    "bg": "W",
+    "title": "What a build can look like",
+    "items": [
+     {
+      "h": "Mornings back",
+      "b": "Applications sorted before the inbox opens, LinkedIn answered in their own words, prep calls booked and follow-ups sent.",
+      "tag": "Recruitment agency"
+     },
+     {
+      "h": "Onboarding with a gate",
+      "b": "The signed contract becomes the gate, so nothing is set up and no licences are paid for until someone signs. A monthly check picks up anyone who has gone quiet.",
+      "tag": "Health clinic"
+     },
+     {
+      "h": "Quotes in minutes, not hours",
+      "b": "Quotes built from the NDIS price guide, service agreements signed on a phone and filed to Teams, and staff compliance tracked from the expiry emails.",
+      "tag": "NDIS provider"
+     },
+     {
+      "h": "Enquiry to deposit, on its own",
+      "b": "New enquiries followed up, deposits and instalments chased on schedule, and bookings flowing through to Xero without retyping.",
+      "tag": "Travel business"
+     }
+    ],
+    "cols": 2,
+    "side": "top",
+    "hand": null
+   },
+   {
+    "type": "play",
+    "bg": "SEA",
+    "title": "Have a play",
+    "lede": "Tap Show me another for more, or copy one and try it in your own AI."
+   },
+   {
+    "type": "faq",
+    "bg": "CLAY",
+    "title": "Got questions?",
+    "items": [
+     {
+      "q": "How much is it?",
+      "a": "Every build is quoted to fit. Tell us about yours and we'll come back to you within 24 hours."
+     },
+     {
+      "q": "How long does a build take?",
+      "a": "Most builds run two to three months from go-ahead to go-live."
+     },
+     {
+      "q": "What happens after handover?",
+      "a": "Two weeks of questions are included. After that you can run it yourself, or we manage it for you on a care plan."
+     },
+     {
+      "q": "Do I need to be technical?",
+      "a": "Come as you are. We handle the tech and explain it in plain words."
+     }
+    ],
+    "flip": true
+   },
+   {
+    "type": "closer",
+    "bg": "INK",
+    "text": "Need a bit more, but not sure what?",
+    "cta": "Pull up a chair",
+    "small": "Drop us a line. We'll chat through what you need and work with you to create the best fit.",
+    "href": "#chair"
+   }
+  ]
+ },
+ {
+  "path": "about",
+  "title": "About Unfussy AI | Bel and Claudette, Northern Beaches Sydney",
+  "description": "Unfussy AI is Bel and Claudette, two business owners on Sydney's Northern Beaches who teach AI in plain words and build automations for small business.",
+  "kind": "about",
+  "name": "About Unfussy AI",
+  "sections": [
+   {
+    "type": "hero",
+    "h1": [
+     {
+      "hl": false,
+      "t": "About"
+     },
+     {
+      "hl": true,
+      "t": "us"
+     }
+    ],
+    "statement": "We're Bel and Claudette. Two business owners who got chatting over tea breaks, after swims in the rock pools and on the sidelines of kids' sport, until the chatting turned into Unfussy.",
+    "cta": "Pull up a chair",
+    "price": null,
+    "hand": "come and say hello",
+    "align": "center",
+    "href": "#chair",
+    "countdown": false,
+    "long": false
+   },
+   {
+    "type": "prose",
+    "bg": "CLAY",
+    "title": "How Unfussy started",
+    "paras": [
+     "A few years ago we started looking into AI and education, and the different ways AI could help teach our own kids. Claudette's is a neurospicy household, and while the kids are in mainstream school, they were getting bored pretty easily.",
+     "While we were working our day jobs, volunteering in canteens across Sydney and raising our small tribe of humans, the idea sat on the shelf for a few years. Then Claudette was made redundant, and Bel said, \"Hey, I have an idea I've been wanting to float past you.\" That day, Unfussy was born.",
+     "We love AI and we love what it can do for people. We want to take the mystery out of it and show you all the amazing things it can do. It goes a long way past writing your emails."
+    ],
+    "side": "left"
+   },
+   {
+    "type": "rows",
+    "bg": "W",
+    "title": "The two of us",
+    "items": [
+     {
+      "h": "Claudette",
+      "b": "Claudette's home ground is organisation, operations and small business. She has owned a few businesses of one to five people, so she knows the day to day grunt work from the inside. And she loves watching an efficient plan come together."
+     },
+     {
+      "h": "Bel",
+      "b": "Bel brings the tech and customer experience know-how. She also owns Trusst AI, where she helps contact centres put AI to work in their customer conversations. She has spent years bringing AI into enterprise-level businesses, and she uses AI agents every day herself."
+     }
+    ],
+    "cols": 2,
+    "side": "top",
+    "hand": null
+   },
+   {
+    "type": "rows",
+    "bg": "SEA",
+    "title": "What we stand for",
+    "items": [
+     {
+      "h": "Plain words.",
+      "b": "If we can't explain it simply, we keep working until we can."
+     },
+     {
+      "h": "Every question is welcome.",
+      "b": "We do the hand holding."
+     },
+     {
+      "h": "You stay in charge.",
+      "b": "What we build is yours, and it only does what you allow."
+     }
+    ],
+    "cols": 2,
+    "side": "left",
+    "hand": null
+   },
+   {
+    "type": "band",
+    "bg": "INK",
+    "big": "We're based on Sydney's Northern Beaches and work with small businesses across Australia.",
+    "small": null,
+    "flip": false
+   },
+   {
+    "type": "closer",
+    "bg": "CLAY",
+    "text": "Pull up a chair.",
+    "cta": "Pull up a chair",
+    "small": "Tell us what's eating your week. We'll come back to you within 24 hours.",
+    "href": "#chair"
+   }
+  ]
+ },
+ {
+  "path": "membership",
+  "title": "Unfussy AI membership | AI community for small business",
+  "description": "The Unfussy AI membership is a community for small business owners. Ten minute AI lessons, prompts and skills. Opens 15 December 2026, $19 a month.",
+  "kind": "membership",
+  "name": "Unfussy AI membership",
+  "sections": [
+   {
+    "type": "hero",
+    "h1": [
+     {
+      "hl": false,
+      "t": "The Unfussy"
+     },
+     {
+      "hl": true,
+      "t": "community"
+     }
+    ],
+    "statement": "Opening Tuesday 15 December. A home for small business owners who are short on time and want to keep getting better with AI.",
+    "cta": "Join the wait list",
+    "price": "Opening price. $19 a month.",
+    "hand": "get in early",
+    "align": "center",
+    "href": "#price",
+    "countdown": true,
+    "long": true
+   },
+   {
+    "type": "rows",
+    "bg": "SEA",
+    "title": "What's inside",
+    "items": [
+     {
+      "h": "Ten minute lessons.",
+      "b": "A growing library of short videos. Each one shows you a real job you can hand to AI, start to finish."
+     },
+     {
+      "h": "Prompts and skills, ready to copy.",
+      "b": "The same ones we use in our courses and our own business."
+     },
+     {
+      "h": "A room full of small business owners.",
+      "b": "Ask your questions and share what worked."
+     },
+     {
+      "h": "New lessons added all the time.",
+      "b": ""
+     }
+    ],
+    "cols": 2,
+    "side": "top",
+    "hand": null
+   },
+   {
+    "type": "rows",
+    "bg": "CLAY",
+    "title": "Why it works",
+    "items": [
+     {
+      "h": "Short, sharp lessons.",
+      "b": "Ten minutes each, so one fits in with a coffee, in the car park at pick-up, or between jobs."
+     },
+     {
+      "h": "Built around your time.",
+      "b": "We know you have very little of it, so every lesson is made to slot in wherever you can."
+     },
+     {
+      "h": "Something to use straight away.",
+      "b": "Each lesson ends with a job you can hand to AI that same day."
+     },
+     {
+      "h": "Plain words, clear order.",
+      "b": "One step after another, so you always know what comes next."
+     },
+     {
+      "h": "Every question is welcome.",
+      "b": "Ask in the community and we'll help you through it."
+     }
+    ],
+    "cols": 2,
+    "side": "right",
+    "hand": null
+   },
+   {
+    "type": "price",
+    "bg": "W"
+   },
+   {
+    "type": "faq",
+    "bg": "INK",
+    "title": "Got questions?",
+    "items": [
+     {
+      "q": "Where does it live?",
+      "a": "On Skool. You can use it on your phone or your laptop."
+     },
+     {
+      "q": "Do I need to have done a course first?",
+      "a": "Come as you are. The lessons start from the beginning."
+     }
+    ],
+    "flip": false
+   }
+  ]
+ }
+]

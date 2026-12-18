@@ -1,0 +1,27 @@
+@import '@fontsource/crimson-pro/300.css';
+@import '@fontsource/crimson-pro/400.css';
+@import '@fontsource/dm-sans/400.css';
+@import '@fontsource/dm-sans/600.css';
+@import '@fontsource/oooh-baby/400.css';
+
+:root {
+  --paper: #ffffff;
+  --ink: #2a221c;
+  --soft: #6f655c;
+  --sea: #0f6f69;
+  --sea-hover: #1a8a82;
+  --clay: #c4623a;
+  --sea-hl: #cdebe6;
+  --clay-hl: #f9dccb;
+  --ghost: #fbf7f2;
+  --rule: #ede5da;
+
+  --font-heading: 'Crimson Pro', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-hand: 'Oooh Baby', cursive;
+
+  --gutter: clamp(16px, 5vw, 56px);
+  --max: 1200px;
+  --radius-pill: 999px;
+  --radius-card: 20px;
+}

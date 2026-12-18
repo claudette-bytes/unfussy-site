@@ -1,0 +1,40 @@
+.site-head { position: sticky; top: 0; z-index: 40; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.site-head__row { display: flex; align-items: center; gap: 12px; min-height: 76px; }
+.logo { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: var(--ink); }
+.logo:hover { color: var(--ink); }
+.logo svg { height: 28px; width: 42px; }
+.logo__word { font-weight: 600; font-size: 0.8125rem; letter-spacing: -0.02em; line-height: 1; }
+.logo__word span { color: var(--sea); }
+
+.nav { display: none; margin-left: auto; gap: 28px; align-items: center; }
+.nav a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.9375rem; }
+.nav a:hover, .nav a[aria-current='page'] { color: var(--sea); }
+.head-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.menu-btn { background: none; border: 1.5px solid var(--rule); border-radius: var(--radius-pill); padding: 10px 16px; font: inherit; font-weight: 600; font-size: 0.9375rem; color: var(--ink); cursor: pointer; }
+.menu-panel { border-top: 1px solid var(--rule); background: var(--paper); padding: 8px 0 20px; }
+.menu-panel a { display: block; padding: 12px 0; border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none; font-weight: 600; }
+.menu-panel a[aria-current='page'] { color: var(--sea); }
+
+@media (min-width: 960px) {
+  .nav { display: flex; }
+  .head-actions { margin-left: 0; }
+  .menu-btn, .menu-panel { display: none; }
+}
+@media (max-width: 420px) {
+  .head-actions .btn { padding: 10px 14px; font-size: 0.875rem; }
+  .menu-btn { padding: 9px 13px; font-size: 0.875rem; }
+}
+
+.site-foot { background: var(--ghost); border-top: 1px solid var(--rule); padding: 56px 0 40px; }
+.foot-grid { display: grid; gap: 32px; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-bottom: 20px; }
+.foot-links a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.9375rem; }
+.foot-links a:hover { color: var(--sea); }
+.foot-meta { color: var(--soft); font-size: 0.9375rem; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+@media (min-width: 760px) { .foot-grid { grid-template-columns: 1fr 2fr; } }
+
+/* Page wipe panel */
+.wipe { position: fixed; inset: 0; z-index: 90; background: var(--sea); pointer-events: none; clip-path: inset(0 100% 0 0); display: grid; place-items: center; }
+.wipe svg { width: 84px; height: 56px; color: var(--paper); }
+
+.page-head { padding: clamp(56px, 9vw, 112px) 0 clamp(32px, 5vw, 56px); }

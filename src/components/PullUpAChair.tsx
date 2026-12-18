@@ -1,0 +1,175 @@
+import { useId, useState, type FormEvent } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { sendForm } from '../lib/forms'
+import { Reveal } from './Reveal'
+import { Hl } from './Hl'
+import { Magnetic } from './Magnetic'
+import { Bobble } from './Bobble'
+import { Glows } from './Glows'
+import { Contours } from './Contours'
+import { MoveGradient } from './MoveGradient'
+
+// Real builds from Unfussy's quotes and proposals, Sept and Oct 2026. No client names on the public site.
+const EXAMPLES = [
+  {
+    tag: 'Recruitment agency',
+    title: 'Mornings back',
+    text: 'Applications sorted before the inbox opens, LinkedIn answered in their own words, prep calls booked and follow-ups sent.',
+  },
+  {
+    tag: 'Health clinic',
+    title: 'Onboarding with a gate',
+    text: 'The signed contract becomes the gate, so nothing is set up and no licences are paid for until someone signs. A monthly check picks up anyone who has gone quiet.',
+  },
+  {
+    tag: 'NDIS provider',
+    title: 'Quotes in minutes, not hours',
+    text: 'Quotes built from the NDIS price guide, service agreements signed on a phone and filed to Teams, and staff compliance tracked from the expiry emails.',
+  },
+  {
+    tag: 'Travel business',
+    title: 'Enquiry to deposit, on its own',
+    text: 'New enquiries followed up, deposits and instalments chased on schedule, and bookings flowing through to Xero without retyping.',
+  },
+]
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']
+const TIMES = ['Morning', 'Afternoon']
+
+function Toggle({ label, on, onClick }: { label: string; on: boolean; onClick: () => void }) {
+  const reduce = useReducedMotion()
+  return (
+    <motion.button
+      type="button"
+      className="chip"
+      aria-pressed={on}
+      onClick={onClick}
+      whileTap={reduce ? undefined : { scale: 0.9 }}
+      animate={reduce ? undefined : { scale: on ? [1, 1.1, 1] : 1 }}
+      transition={{ type: 'spring', stiffness: 380, damping: 16 }}
+    >
+      {label}
+    </motion.button>
+  )
+}
+
+export default function PullUpAChair({ bg }: { bg?: boolean }) {
+  const reduce = useReducedMotion()
+  const id = useId()
+  const [days, setDays] = useState<string[]>([])
+  const [times, setTimes] = useState<string[]>([])
+  const [sent, setSent] = useState<string | null>(null)
+
+  const flip = (list: string[], set: (v: string[]) => void, v: string) =>
+    set(list.includes(v) ? list.filter((x) => x !== v) : [...list, v])
+
+  const [state, setState] = useState<'idle' | 'sending' | 'failed'>('idle')
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const data = Object.fromEntries(new FormData(e.currentTarget).entries())
+    setState('sending')
+    if (await sendForm('enquiry', { ...data, days, times })) setSent(String(data.name || '').split(' ')[0] || 'there')
+    else setState('failed')
+  }
+
+  return (
+    <section className="band chair has-glows" id="pull-up-a-chair" data-tint="var(--sea)">
+      {bg ? <><MoveGradient tone="light" /><Contours tone="sea" /></> : <Glows flip />}
+      <div className="wrap">
+        <Reveal>
+          <h2>
+            Want to know what we could <Hl clay>build for you</Hl>?
+          </h2>
+          <p className="chair__intro">
+            Every business is different, so every build is too. Here is what a build can look like.
+          </p>
+        </Reveal>
+
+        <div className="examples">
+          {EXAMPLES.map((ex, i) => (
+            <Reveal key={ex.title} pop tilt={i % 2 ? 3 : -3} delay={(i % 2) * 0.1}>
+              <Bobble className={`example example--${i + 1}`}>
+                <span className="example__tag">{ex.tag}</span>
+                <h3>{ex.title}</h3>
+                <p>{ex.text}</p>
+              </Bobble>
+            </Reveal>
+          ))}
+        </div>
+
+        <Reveal pop tilt={1} className="chair__card">
+          <AnimatePresence mode="wait">
+            {sent ? (
+              <motion.div
+                key="thanks"
+                className="thanks"
+                initial={reduce ? false : { opacity: 0, scale: 0.9, rotate: -2 }}
+                animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                transition={{ type: 'spring', stiffness: 220, damping: 16 }}
+              >
+                <svg className="thanks__tick" viewBox="0 0 60 60" aria-hidden="true">
+                  <motion.circle cx="30" cy="30" r="26" initial={reduce ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6 }} />
+                  <motion.path d="M18 31 L26 39 L43 21" initial={reduce ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.4, delay: 0.5 }} />
+                </svg>
+                <p className="hand thanks__hand">Thanks {sent}!</p>
+                <p>We'll come back to you within 24 hours. We love our AI, but two real humans still need to check their calendars.</p>
+              </motion.div>
+            ) : (
+              <motion.form key="form" className="chair__form" onSubmit={submit} exit={reduce ? undefined : { opacity: 0, y: -20 }}>
+                <div className="field">
+                  <label htmlFor={`${id}-do`}>What does your business do?</label>
+                  <textarea id={`${id}-do`} name="business" rows={2} required />
+                </div>
+
+                <div className="field">
+                  <label htmlFor={`${id}-time`}>What's taking up your time?</label>
+                  <textarea id={`${id}-time`} name="timeTakers" rows={2} />
+                </div>
+
+                <details className="chair__more">
+                <summary>More details, if you like</summary>
+                <div className="field">
+                  <label htmlFor={`${id}-use`}>What do you use now?</label>
+                  <input id={`${id}-use`} name="tools" placeholder="Xero, Gmail, a booking system" />
+                </div>
+
+                <fieldset className="field">
+                  <legend>Which days suit you?</legend>
+                  <div className="chips">
+                    {DAYS.map((d) => <Toggle key={d} label={d} on={days.includes(d)} onClick={() => flip(days, setDays, d)} />)}
+                    <span className="chips__gap" />
+                    {TIMES.map((t) => <Toggle key={t} label={t} on={times.includes(t)} onClick={() => flip(times, setTimes, t)} />)}
+                  </div>
+                </fieldset>
+                </details>
+
+                <div className="field-row">
+                  <div className="field">
+                    <label htmlFor={`${id}-name`}>Your name</label>
+                    <input id={`${id}-name`} name="name" autoComplete="name" required />
+                  </div>
+                  <div className="field">
+                    <label htmlFor={`${id}-email`}>Email</label>
+                    <input id={`${id}-email`} name="email" type="email" autoComplete="email" required />
+                  </div>
+                  <div className="field">
+                    <label htmlFor={`${id}-phone`}>Phone</label>
+                    <input id={`${id}-phone`} name="phone" type="tel" autoComplete="tel" />
+                  </div>
+                </div>
+
+                <div className="chair__send">
+                  <Magnetic>
+                    <button type="submit" className="btn" disabled={state === 'sending'}>{state === 'sending' ? 'Sending' : 'Pull up a chair'}</button>
+                  </Magnetic>
+                  <p className="chair__promise">We'll come back to you within 24 hours. We love our AI, but two real humans still need to check their calendars.</p>
+                </div>
+                <input className="sr-only" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+                {state === 'failed' && <p role="alert" className="chair__failed">That one got stuck on the way. Please email <a href="mailto:hello@unfussy.ai?subject=Enquiry">hello@unfussy.ai</a> and we'll pick it up from there.</p>}
+              </motion.form>
+            )}
+          </AnimatePresence>
+        </Reveal>
+      </div>
+    </section>
+  )
+}

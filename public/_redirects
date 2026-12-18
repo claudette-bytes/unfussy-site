@@ -1,0 +1,7 @@
+# Old addresses from the Grok site, sent to their new pages.
+/do/course       /courses/your-first-ai            301
+/do/automation   /courses/agents-and-automations   301
+/do/training     /corporate                        301
+/do/social       /#courses                         301
+/dates           /#courses                         301
+/training        /corporate                        301

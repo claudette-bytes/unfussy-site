@@ -1,0 +1,88 @@
+.calc__intro { max-width: 52ch; margin: 20px 0 0; }
+.calc { display: grid; gap: 40px; margin-top: 48px; align-items: start; }
+@media (min-width: 1040px) { .calc { grid-template-columns: 1.15fr 1fr; gap: 56px; } .calc__chart { position: sticky; top: 100px; } }
+
+/* Rate */
+.rate { display: grid; gap: 16px; padding-bottom: 28px; margin-bottom: 28px; border-bottom: 1px solid var(--rule); }
+.toggle { display: inline-flex; width: fit-content; border: 1.5px solid var(--sea); border-radius: var(--radius-pill); padding: 3px; }
+.toggle button { position: relative; font: inherit; font-weight: 600; font-size: 0.9375rem; border: 0; background: transparent; color: var(--accent); padding: 9px 18px; border-radius: var(--radius-pill); cursor: pointer; transition: color .25s; }
+.toggle button[aria-pressed='true'] { color: var(--paper); }
+.toggle__blob { position: absolute; inset: 0; background: var(--sea); border-radius: var(--radius-pill); }
+.toggle__text { position: relative; }
+@media (prefers-reduced-motion: reduce) { .toggle button[aria-pressed='true'] { background: var(--sea); } }
+.rate__field { display: grid; gap: 8px; }
+.money { display: flex; align-items: center; gap: 6px; width: 100%; max-width: 240px; border-bottom: 1.5px solid var(--ink); }
+.money span { font-family: var(--font-heading); font-size: 2rem; color: var(--accent); }
+.money input { width: 100%; border: 0; background: transparent; font-family: var(--font-heading); font-weight: 300; font-size: 2.25rem; color: var(--fg); padding: 4px 0; outline-offset: 4px; }
+
+/* Job pills */
+.jobpills { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 24px; }
+.jobpill {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: inherit; font-weight: 600; font-size: 0.9375rem; line-height: 1.2;
+  padding: 10px 18px 10px 12px; border-radius: var(--radius-pill);
+  border: 1.5px solid var(--rule); background: var(--paper); color: var(--fg); cursor: pointer;
+  transition: background .25s, border-color .25s, color .25s;
+}
+.jobpill__tick { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid currentColor; display: grid; place-items: center; flex: none; opacity: .55; transition: opacity .2s, background .2s; }
+.jobpill__tick svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.jobpill--sea:hover { border-color: var(--sea); }
+.jobpill--clay:hover { border-color: var(--clay); }
+.jobpill--sea[aria-pressed='true'] { background: var(--sea); border-color: var(--sea); color: var(--paper); }
+.jobpill--clay[aria-pressed='true'] { background: var(--clay-hl); border-color: var(--clay); color: var(--fg); }
+.jobpill[aria-pressed='true'] .jobpill__tick { opacity: 1; }
+
+/* Picked jobs, one roomy row each */
+.jobrows { display: grid; }
+.jobrow { overflow: hidden; }
+.jobrow__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 18px 0 18px 18px; border-bottom: 1px solid var(--rule); position: relative; }
+.jobrow__inner::before { content: ''; position: absolute; left: 0; top: 18px; bottom: 18px; width: 4px; border-radius: 4px; background: var(--sea); }
+.jobrow--clay .jobrow__inner::before { background: var(--clay); }
+.jobrow__name { font-family: var(--font-heading); font-weight: 400; font-size: clamp(1.3rem, 2.2vw, 1.6rem); line-height: 1.15; }
+.stepper { display: flex; align-items: center; gap: 8px; }
+.stepper button { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--sea); background: var(--paper); color: var(--accent); font: inherit; font-weight: 600; font-size: 1.25rem; line-height: 1; cursor: pointer; transition: background .2s, color .2s; }
+.stepper button:hover { background: var(--sea); color: var(--paper); }
+.jobrow--clay .stepper button { border-color: var(--clay); color: var(--clay); }
+.jobrow--clay .stepper button:hover { background: var(--clay); color: var(--paper); }
+.stepper input { width: 64px; height: 40px; text-align: center; font: inherit; font-weight: 600; font-size: 1.0625rem; color: var(--fg); border: 1px solid var(--rule); border-radius: 12px; background: var(--paper); -moz-appearance: textfield; appearance: textfield; }
+.stepper input::-webkit-outer-spin-button, .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.stepper__unit { color: var(--fg-soft); font-size: 0.875rem; margin-left: 4px; }
+.calc__empty { margin: 8px 0 0; font-size: 2rem; }
+
+/* Chart */
+.calc__chart { background: var(--ghost); border-radius: var(--radius-card); padding: clamp(18px, 2.5vw, 28px); border: 1px solid var(--rule); }
+.total { display: grid; gap: 2px; background: var(--sea); color: var(--paper); border-radius: 16px; padding: 24px 26px 26px; margin-bottom: 26px; transform-origin: 50% 50%; }
+.total .label { color: var(--sea-hl); }
+.total__figure { font-family: var(--font-heading); font-weight: 300; font-size: clamp(3rem, 7vw, 4.75rem); line-height: 1; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.total__unit { color: var(--sea-hl); }
+.total__weeks { justify-self: start; margin-top: 14px; background: var(--clay-hl); color: var(--fg); padding: 6px 14px; border-radius: var(--radius-pill); font-weight: 600; font-size: 0.9375rem; }
+.bars { list-style: none; margin: 0; padding: 0 4px; display: grid; gap: 18px; }
+.bar__head { display: flex; justify-content: space-between; gap: 12px; font-size: 0.9375rem; margin-bottom: 7px; }
+.bar__head strong { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bar__track { height: 14px; border-radius: var(--radius-pill); background: var(--paper); border: 1px solid var(--rule); overflow: hidden; }
+.bar__fill { height: 100%; border-radius: var(--radius-pill); background: var(--sea); }
+.bar__fill--clay { background: var(--clay); }
+
+.calc__soft { font-family: var(--font-heading); font-weight: 300; font-size: clamp(1.6rem, 3vw, 2.25rem); margin: 56px 0 8px; }
+.calc__note { color: var(--fg-soft); font-size: 0.9375rem; margin: 0; }
+
+/* On narrow screens the chart sits below the inputs, so keep the total in view while playing. */
+.minitotal { position: sticky; top: 77px; z-index: 5; display: flex; justify-content: space-between; gap: 12px; padding: 10px 16px; margin: 0 0 8px; background: var(--sea); color: var(--paper); border-radius: var(--radius-pill); font-size: 0.9375rem; }
+.minitotal strong { font-weight: 600; }
+@media (min-width: 1040px) { .minitotal { display: none; } }
+
+/* How we help, straight after the numbers */
+.calc__lead { font-size: 1.1875rem; margin: 8px 0 0; }
+.calc__lead strong { font-weight: 600; color: var(--accent); }
+.help { display: grid; gap: 20px; margin-top: 32px; }
+@media (min-width: 760px) { .help { grid-template-columns: 1fr 1fr; } }
+.help__card { height: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 30px; border-radius: var(--radius-card); }
+.help__card h3 { font-size: clamp(1.6rem, 2.6vw, 2rem); font-weight: 400; }
+.help__card p { margin: 4px 0 18px; }
+.help__card .btn { margin-top: auto; }
+.help__card--sea { background: var(--sea); color: var(--paper); }
+.help__card--sea h3, .help__card--sea .num { color: var(--paper); }
+.help__card--sea .btn { background: var(--paper); border-color: var(--paper); color: var(--accent); }
+.help__card--clay { background: var(--clay-hl); }
+.help__card--clay .num { color: var(--clay); }
+.calc__note--end { margin-top: 24px; }

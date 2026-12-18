@@ -1,0 +1,15 @@
+node_modules
+dist
+scratch
+*.local
+
+dist-ssr
+
+# keys and local settings
+.env
+.env.*
+!.env.example
+.dev.vars
+*.pem
+*.key
+.claude/settings.local.json
