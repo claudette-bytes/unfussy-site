@@ -11,10 +11,11 @@ import { Glows } from '../components/Glows'
 import { MoveGradient } from '../components/MoveGradient'
 import { TypeOn } from '../components/TypeOn'
 import { Rolling } from '../components/Rolling'
-import { Countdown } from '../components/Countdown'
+import { Waitlist } from '../components/Waitlist'
 import { Demo, DEMOS } from '../components/Demo'
 import { PenTick, PenArrow } from '../components/Ink'
 import { PageThread } from '../components/PageThread'
+import { BUILD_TIME, liveRow, notOver, useNow } from '../lib/live'
 import { Timeline, Baton, Shelf, Calendars, Week, Coast, TwoOfUs, Ring } from '../components/Devices'
 
 // The inner pages continue the home page: same menu, type, washes, contour lines, bobble cards and pills.
@@ -22,7 +23,7 @@ import { Timeline, Baton, Shelf, Calendars, Week, Coast, TwoOfUs, Ring } from '.
 // Every word comes from src/data/pages.json (approved by Claudette, 22 November 2026). Change words there.
 type Part = { hl: boolean; t: string }
 type Item = { h: string; b: string; tag?: string }
-type Row = { date: string; time: string; venue: string; price: string; note: string; cta: string; href: string; start: string; end: string }
+type Row = { date: string; time: string; venue: string; price: string; note: string; cta: string; href: string; start: string; end: string; earlyUntil?: string; fullPrice?: string }
 type Bg = 'W' | 'SEA' | 'CLAY' | 'INK'
 type Sec =
   | { type: 'hero'; h1: Part[]; statement: string; cta: string; price: string | null; hand: string; align: string; href: string; countdown: boolean; long: boolean }
@@ -144,7 +145,7 @@ const HERO: Record<string, HeroKind> = {
   corporate: 'center',
   builds: 'center',
   about: 'photos',
-  membership: 'countdown',
+  membership: 'center',
 }
 function Hero({ s, path }: { s: Extract<Sec, { type: 'hero' }>; path: string }) {
   const facts = (s.price ?? '').split('. ').map((f) => f.replace(/\.$/, '')).filter(Boolean)
@@ -152,9 +153,9 @@ function Hero({ s, path }: { s: Extract<Sec, { type: 'hero' }>; path: string }) 
   const prompts = PROMPTS[path]
   const page = PAGES.find((x) => x.path === path)
   const dates = page?.sections.find((x) => x.type === 'dates')
-  const next = dates && dates.type === 'dates' ? dates.rows[0] : null
+  const now = useNow()
+  const next = dates && dates.type === 'dates' ? dates.rows.find((r) => notOver(r, now)) ?? null : null
   const side =
-    kind === 'countdown' ? <Countdown /> :
     kind === 'photos' ? <Photos /> :
     kind === 'numerals' ? <Reveal now pop tilt={-4} delay={0.25}><p className="pg-numerals" aria-hidden="true"><span>9</span><span className="hand">to</span><span>4</span></p></Reveal> :
     (kind === 'chat' || kind === 'chat-left') && prompts ? <ChatCard prompts={prompts} /> : null
@@ -278,7 +279,8 @@ function Steps({ s, bg }: { s: Extract<Sec, { type: 'steps' }>; bg: Bg }) {
   )
 }
 
-export function DateRow({ r, course, i, link }: { r: Row; course: string; i: number; link?: string }) {
+export function DateRow({ r: row, course, i, link }: { r: Row; course: string; i: number; link?: string }) {
+  const r = liveRow(row, useNow())
   const [, day, mon, year] = r.date.split(' ')
   return (
     <li className="pg-date-li">
@@ -298,7 +300,9 @@ export function DateRow({ r, course, i, link }: { r: Row; course: string; i: num
   )
 }
 
-function Dates({ s }: { s: Extract<Sec, { type: 'dates' }> }) {
+function Dates({ s: sec }: { s: Extract<Sec, { type: 'dates' }> }) {
+  const now = useNow()
+  const s = { ...sec, rows: sec.rows.filter((r) => notOver(r, now)) }
   const rest = s.rows.slice(s.show)
   return (
     <Sec bg="W" id="dates" className="pg-dates flip">
@@ -408,11 +412,11 @@ function Section({ s, bg, path }: { s: Sec; bg: Bg; path: string }) {
       )
     case 'price':
       return (
-        <Sec bg="W" id="price" className="pg-closer pg-pricebig">
+        <Sec bg="W" id="waitlist" className="pg-closer pg-pricebig">
           <div className="wrap">
             <h2>Opening price. <Stroke>$<Rolling value={19} format={(v) => String(Math.round(v))} /> a month.</Stroke></h2>
             <Reveal delay={0.2}><p className="pg-lede">Join at the opening price and it stays yours for as long as you're a member. The price for new members is likely to rise as the library grows.</p></Reveal>
-            <Reveal pop delay={0.25}><Cta label="Join the wait list" href="mailto:hello@unfussy.ai?subject=Membership%20wait%20list" big /></Reveal>
+            <Reveal pop delay={0.25}><Waitlist /></Reveal>
           </div>
         </Sec>
       )
@@ -457,7 +461,8 @@ function schemaFor(p: PageData): object[] {
   if (p.kind === 'course' && dates && dates.type === 'dates') {
     out.push({
       '@type': 'Course', name: p.name, description: p.description, url, provider: { '@id': `${SITE}/#org` },
-      hasCourseInstance: dates.rows.filter((r) => r.href.startsWith('https://') && !/wait/i.test(r.cta)).map((r) => {
+      hasCourseInstance: dates.rows.filter((r) => notOver(r, BUILD_TIME) && r.href.startsWith('https://') && !/wait/i.test(r.cta)).map((row) => {
+        const r = liveRow(row, BUILD_TIME)
         const online = r.venue.startsWith('Online')
         return {
           '@type': 'CourseInstance', name: `${p.name}, ${r.date}`, startDate: r.start, endDate: r.end,

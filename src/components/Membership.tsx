@@ -6,11 +6,11 @@ import { Magnetic } from './Magnetic'
 import { WipeLink } from './PageWipe'
 import { ImageWipe } from './ImageWipe'
 import { Glows } from './Glows'
-import { Countdown } from './Countdown'
 
 // Coming soon block. Wording from the Membership page, approved by Claudette 22 November 2026.
+// 18 December 2026: the opening date is gone (Skool postponed, no new date yet), so it reads Coming soon.
 const MEMBERSHIP = {
-  heading: ['The Unfussy community.', 'Opening Tuesday 15 December.'],
+  heading: ['The Unfussy community.', 'Coming soon.'],
   text: 'A home for small business owners who are short on time and want to keep getting better with AI.',
   cta: 'Join the wait list',
   list: ['Ten minute lessons', 'Prompts and skills, ready to copy', 'A room full of small business owners'],
@@ -65,14 +65,13 @@ export default function Membership() {
             {MEMBERSHIP.heading[0]} <Hl>{MEMBERSHIP.heading[1]}</Hl>
           </h2>
           <p>{MEMBERSHIP.text}</p>
-          <Countdown />
           <ul className="member__list">
             {MEMBERSHIP.list.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
           <Magnetic>
-            <WipeLink to="/membership" className="btn">{MEMBERSHIP.cta}</WipeLink>
+            <WipeLink to="/membership#waitlist" className="btn">{MEMBERSHIP.cta}</WipeLink>
           </Magnetic>
         </Reveal>
         <div className="member__visual">
