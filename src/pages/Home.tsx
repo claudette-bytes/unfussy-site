@@ -4,6 +4,7 @@ import StatementPreview from '../components/StatementPreview'
 import Calculator from '../components/Calculator'
 import Membership from '../components/Membership'
 import PullUpAChair from '../components/PullUpAChair'
+import Reviews from '../components/Reviews'
 import { Seo } from '../components/Seo'
 
 // The home page. On 22 November 2026 Claudette called the /preview version "spot on",
@@ -19,6 +20,7 @@ export default function Home() {
       />
       <Hero />
       <WhatWeDoPreview />
+      <Reviews />
       <StatementPreview />
       <Calculator bg />
       <Membership />

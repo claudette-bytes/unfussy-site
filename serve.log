@@ -1,0 +1,110 @@
+ UPDATE  The latest version of `serve` is 14.2.8
+ INFO  Accepting connections at http://0.0.0.0:4173
+ HTTP  12/18/2026 8:09:11 AM 127.0.0.1 GET /
+ HTTP  12/18/2026 8:09:11 AM 127.0.0.1 Returned 200 in 13 ms
+ HTTP  12/18/2026 8:09:11 AM 127.0.0.1 GET /assets/index-Cbs1nEOi.js
+ HTTP  12/18/2026 8:09:11 AM 127.0.0.1 GET /assets/index-Cc7VloQI.css
+ HTTP  12/18/2026 8:09:11 AM 127.0.0.1 GET /images/bel-500.webp
+ HTTP  12/18/2026 8:09:11 AM 127.0.0.1 GET /images/claudette-500.webp
+ HTTP  12/18/2026 8:09:11 AM 127.0.0.1 GET /images/training-f.webp
+ HTTP  12/18/2026 8:09:11 AM 127.0.0.1 Returned 200 in 7 ms
+ HTTP  12/18/2026 8:09:11 AM 127.0.0.1 Returned 200 in 6 ms
+ HTTP  12/18/2026 8:09:11 AM 127.0.0.1 Returned 200 in 6 ms
+ HTTP  12/18/2026 8:09:11 AM 127.0.0.1 Returned 200 in 11 ms
+ HTTP  12/18/2026 8:09:11 AM 127.0.0.1 Returned 200 in 19 ms
+ HTTP  12/18/2026 8:09:11 AM 127.0.0.1 GET /assets/crimson-pro-latin-400-normal-B4SlG4wx.woff2
+ HTTP  12/18/2026 8:09:11 AM 127.0.0.1 GET /assets/crimson-pro-latin-300-normal-BdPotd8_.woff2
+ HTTP  12/18/2026 8:09:11 AM 127.0.0.1 GET /assets/dm-sans-latin-400-normal-CW0RaeGs.woff2
+ HTTP  12/18/2026 8:09:11 AM 127.0.0.1 GET /assets/dm-sans-latin-600-normal-Aqo67rzb.woff2
+ HTTP  12/18/2026 8:09:11 AM 127.0.0.1 GET /assets/oooh-baby-latin-400-normal-DPa9W6rJ.woff2
+ HTTP  12/18/2026 8:09:11 AM 127.0.0.1 Returned 200 in 2 ms
+ HTTP  12/18/2026 8:09:11 AM 127.0.0.1 Returned 200 in 2 ms
+ HTTP  12/18/2026 8:09:11 AM 127.0.0.1 Returned 200 in 3 ms
+ HTTP  12/18/2026 8:09:11 AM 127.0.0.1 Returned 200 in 2 ms
+ HTTP  12/18/2026 8:09:11 AM 127.0.0.1 Returned 200 in 2 ms
+ HTTP  12/18/2026 8:09:12 AM 127.0.0.1 GET /images/course-d.webp
+ HTTP  12/18/2026 8:09:12 AM 127.0.0.1 GET /images/automation-e.webp
+ HTTP  12/18/2026 8:09:12 AM 127.0.0.1 GET /images/membership-f.webp
+ HTTP  12/18/2026 8:09:12 AM 127.0.0.1 Returned 200 in 2 ms
+ HTTP  12/18/2026 8:09:12 AM 127.0.0.1 Returned 200 in 2 ms
+ HTTP  12/18/2026 8:09:12 AM 127.0.0.1 Returned 200 in 2 ms
+ HTTP  12/18/2026 8:09:14 AM 127.0.0.1 GET /
+ HTTP  12/18/2026 8:09:14 AM 127.0.0.1 Returned 200 in 1 ms
+ HTTP  12/18/2026 8:09:14 AM 127.0.0.1 GET /assets/index-Cbs1nEOi.js
+ HTTP  12/18/2026 8:09:14 AM 127.0.0.1 Returned 200 in 1 ms
+ HTTP  12/18/2026 8:09:14 AM 127.0.0.1 GET /assets/index-Cc7VloQI.css
+ HTTP  12/18/2026 8:09:14 AM 127.0.0.1 GET /images/bel-500.webp
+ HTTP  12/18/2026 8:09:14 AM 127.0.0.1 GET /images/claudette-500.webp
+ HTTP  12/18/2026 8:09:14 AM 127.0.0.1 Returned 200 in 0 ms
+ HTTP  12/18/2026 8:09:14 AM 127.0.0.1 Returned 200 in 0 ms
+ HTTP  12/18/2026 8:09:14 AM 127.0.0.1 GET /images/training-f.webp
+ HTTP  12/18/2026 8:09:14 AM 127.0.0.1 Returned 200 in 1 ms
+ HTTP  12/18/2026 8:09:14 AM 127.0.0.1 Returned 200 in 1 ms
+ HTTP  12/18/2026 8:09:14 AM 127.0.0.1 GET /assets/crimson-pro-latin-400-normal-B4SlG4wx.woff2
+ HTTP  12/18/2026 8:09:14 AM 127.0.0.1 GET /assets/crimson-pro-latin-300-normal-BdPotd8_.woff2
+ HTTP  12/18/2026 8:09:14 AM 127.0.0.1 Returned 200 in 1 ms
+ HTTP  12/18/2026 8:09:14 AM 127.0.0.1 Returned 200 in 0 ms
+ HTTP  12/18/2026 8:09:14 AM 127.0.0.1 GET /assets/dm-sans-latin-400-normal-CW0RaeGs.woff2
+ HTTP  12/18/2026 8:09:14 AM 127.0.0.1 GET /assets/dm-sans-latin-600-normal-Aqo67rzb.woff2
+ HTTP  12/18/2026 8:09:14 AM 127.0.0.1 GET /assets/oooh-baby-latin-400-normal-DPa9W6rJ.woff2
+ HTTP  12/18/2026 8:09:14 AM 127.0.0.1 Returned 200 in 0 ms
+ HTTP  12/18/2026 8:09:14 AM 127.0.0.1 Returned 200 in 1 ms
+ HTTP  12/18/2026 8:09:14 AM 127.0.0.1 Returned 200 in 1 ms
+ HTTP  12/18/2026 8:09:14 AM 127.0.0.1 GET /images/course-d.webp
+ HTTP  12/18/2026 8:09:14 AM 127.0.0.1 GET /images/automation-e.webp
+ HTTP  12/18/2026 8:09:14 AM 127.0.0.1 Returned 200 in 0 ms
+ HTTP  12/18/2026 8:09:14 AM 127.0.0.1 Returned 200 in 1 ms
+ HTTP  12/18/2026 8:09:31 AM 127.0.0.1 GET /
+ HTTP  12/18/2026 8:09:31 AM 127.0.0.1 Returned 200 in 2 ms
+ HTTP  12/18/2026 8:09:31 AM 127.0.0.1 GET /assets/index-Df1ZL3Gu.js
+ HTTP  12/18/2026 8:09:31 AM 127.0.0.1 GET /assets/index-CLaXjogQ.css
+ HTTP  12/18/2026 8:09:31 AM 127.0.0.1 GET /images/bel-500.webp
+ HTTP  12/18/2026 8:09:31 AM 127.0.0.1 GET /images/claudette-500.webp
+ HTTP  12/18/2026 8:09:31 AM 127.0.0.1 GET /images/training-f.webp
+ HTTP  12/18/2026 8:09:31 AM 127.0.0.1 Returned 200 in 2 ms
+ HTTP  12/18/2026 8:09:31 AM 127.0.0.1 Returned 200 in 4 ms
+ HTTP  12/18/2026 8:09:31 AM 127.0.0.1 Returned 200 in 2 ms
+ HTTP  12/18/2026 8:09:31 AM 127.0.0.1 Returned 200 in 3 ms
+ HTTP  12/18/2026 8:09:31 AM 127.0.0.1 Returned 200 in 9 ms
+ HTTP  12/18/2026 8:09:31 AM 127.0.0.1 GET /assets/crimson-pro-latin-400-normal-B4SlG4wx.woff2
+ HTTP  12/18/2026 8:09:31 AM 127.0.0.1 Returned 200 in 1 ms
+ HTTP  12/18/2026 8:09:31 AM 127.0.0.1 GET /assets/crimson-pro-latin-300-normal-BdPotd8_.woff2
+ HTTP  12/18/2026 8:09:31 AM 127.0.0.1 GET /assets/dm-sans-latin-400-normal-CW0RaeGs.woff2
+ HTTP  12/18/2026 8:09:31 AM 127.0.0.1 GET /assets/dm-sans-latin-600-normal-Aqo67rzb.woff2
+ HTTP  12/18/2026 8:09:31 AM 127.0.0.1 GET /assets/oooh-baby-latin-400-normal-DPa9W6rJ.woff2
+ HTTP  12/18/2026 8:09:31 AM 127.0.0.1 Returned 200 in 1 ms
+ HTTP  12/18/2026 8:09:31 AM 127.0.0.1 Returned 200 in 1 ms
+ HTTP  12/18/2026 8:09:31 AM 127.0.0.1 Returned 200 in 2 ms
+ HTTP  12/18/2026 8:09:31 AM 127.0.0.1 Returned 200 in 3 ms
+ HTTP  12/18/2026 8:09:32 AM 127.0.0.1 GET /images/course-d.webp
+ HTTP  12/18/2026 8:09:32 AM 127.0.0.1 GET /images/automation-e.webp
+ HTTP  12/18/2026 8:09:32 AM 127.0.0.1 GET /images/membership-f.webp
+ HTTP  12/18/2026 8:09:32 AM 127.0.0.1 Returned 200 in 1 ms
+ HTTP  12/18/2026 8:09:32 AM 127.0.0.1 Returned 200 in 2 ms
+ HTTP  12/18/2026 8:09:32 AM 127.0.0.1 Returned 200 in 2 ms
+ HTTP  12/18/2026 8:09:33 AM 127.0.0.1 GET /
+ HTTP  12/18/2026 8:09:33 AM 127.0.0.1 Returned 200 in 1 ms
+ HTTP  12/18/2026 8:09:33 AM 127.0.0.1 GET /assets/index-Df1ZL3Gu.js
+ HTTP  12/18/2026 8:09:33 AM 127.0.0.1 Returned 200 in 0 ms
+ HTTP  12/18/2026 8:09:33 AM 127.0.0.1 GET /assets/index-CLaXjogQ.css
+ HTTP  12/18/2026 8:09:33 AM 127.0.0.1 GET /images/bel-500.webp
+ HTTP  12/18/2026 8:09:33 AM 127.0.0.1 GET /images/claudette-500.webp
+ HTTP  12/18/2026 8:09:33 AM 127.0.0.1 GET /images/training-f.webp
+ HTTP  12/18/2026 8:09:33 AM 127.0.0.1 Returned 200 in 2 ms
+ HTTP  12/18/2026 8:09:33 AM 127.0.0.1 Returned 200 in 3 ms
+ HTTP  12/18/2026 8:09:33 AM 127.0.0.1 Returned 200 in 2 ms
+ HTTP  12/18/2026 8:09:33 AM 127.0.0.1 Returned 200 in 1 ms
+ HTTP  12/18/2026 8:09:33 AM 127.0.0.1 GET /assets/crimson-pro-latin-400-normal-B4SlG4wx.woff2
+ HTTP  12/18/2026 8:09:33 AM 127.0.0.1 GET /assets/crimson-pro-latin-300-normal-BdPotd8_.woff2
+ HTTP  12/18/2026 8:09:33 AM 127.0.0.1 Returned 200 in 0 ms
+ HTTP  12/18/2026 8:09:33 AM 127.0.0.1 GET /assets/dm-sans-latin-400-normal-CW0RaeGs.woff2
+ HTTP  12/18/2026 8:09:33 AM 127.0.0.1 Returned 200 in 2 ms
+ HTTP  12/18/2026 8:09:33 AM 127.0.0.1 GET /assets/dm-sans-latin-600-normal-Aqo67rzb.woff2
+ HTTP  12/18/2026 8:09:33 AM 127.0.0.1 GET /assets/oooh-baby-latin-400-normal-DPa9W6rJ.woff2
+ HTTP  12/18/2026 8:09:33 AM 127.0.0.1 Returned 200 in 1 ms
+ HTTP  12/18/2026 8:09:33 AM 127.0.0.1 Returned 200 in 1 ms
+ HTTP  12/18/2026 8:09:33 AM 127.0.0.1 Returned 200 in 1 ms
+ HTTP  12/18/2026 8:09:34 AM 127.0.0.1 GET /images/course-d.webp
+ HTTP  12/18/2026 8:09:34 AM 127.0.0.1 GET /images/automation-e.webp
+ HTTP  12/18/2026 8:09:34 AM 127.0.0.1 Returned 200 in 1 ms
+ HTTP  12/18/2026 8:09:34 AM 127.0.0.1 Returned 200 in 0 ms

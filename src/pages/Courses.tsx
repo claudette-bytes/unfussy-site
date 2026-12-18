@@ -4,6 +4,7 @@ import { Seo, SITE } from '../components/Seo'
 import { Reveal } from '../components/Reveal'
 import { WipeLink } from '../components/PageWipe'
 import Dates from '../components/Dates'
+import Reviews from '../components/Reviews'
 import { Staircase } from '../components/Devices'
 import { courses } from '../data/courses'
 import { Rise, Cta, WhereNext, usePageTone } from './SitePage'
@@ -76,6 +77,7 @@ export default function Courses() {
           <Dates limit={0} title={chosen ? `${chosen.title} dates` : 'Every date, soonest first'} filter={{ course: chosen?.title ?? null, mode }} />
         </div>
       </section>
+      <Reviews />
       <WhereNext path="courses" />
     </div>
   )
