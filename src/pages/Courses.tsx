@@ -15,7 +15,7 @@ const QUESTIONS = [
   { q: 'Where are you with AI right now?', a: [['Brand new, or tried it once', 'your-first-ai'], ['I use it most weeks', 'agents-and-automations'], ['I want a whole day to set it all up', 'put-ai-to-work'], ['I just want a PA', 'diy-pa']] as [string, string][] },
 ]
 const TITLE = 'AI courses for beginners and small business | Unfussy AI, Sydney and online'
-const DESC = 'Four AI courses from Unfussy AI: Your First AI, Agents & Automations, Put AI to Work and DIY PA. In person in Sydney and online, from $49.'
+const DESC = 'Four AI courses from Unfussy AI: Your First AI, Agents & Automations, Put AI to Work and DIY PA. In person in Sydney and Cairns, and online, from $49.'
 
 export default function Courses() {
   usePageTone('courses')
@@ -30,7 +30,7 @@ export default function Courses() {
         <div className="wrap pg-hero__grid">
           <div className="pg-hero__text">
             <h1 className="pg-h1"><Rise now parts={[{ hl: false, t: 'Pick your' }, { hl: true, t: 'course' }]} delay={0.1} /></h1>
-            <Reveal now delay={0.2}><p className="pg-statement">Four short courses, in person on Sydney's Northern Beaches and online. One question finds yours.</p></Reveal>
+            <Reveal now delay={0.2}><p className="pg-statement">Four courses, in person in Sydney and Cairns, and online. One question finds yours.</p></Reveal>
           </div>
           <div className="pg-hero__side">
             <Reveal now pop tilt={2} delay={0.25} className="pg-chat-wrap">

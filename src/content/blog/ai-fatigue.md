@@ -10,7 +10,7 @@ Here is what I worked out once I got up off the floor. AI is the only thing that
 
 If anyone has ever pushed new software on you at work, you know this feeling. Everyone is moving to this. You cannot afford to wait. And some part of you wants to hang back and let someone else find the bugs.
 
-That instinct has a name, status quo bias, and it gets stronger the more options you are handed and the harder they are to tell apart. There is a well known study where shoppers offered a wall of 24 jams bought less, and liked their choice less, than shoppers offered only six. More options, worse outcome, every time. Researchers have since found the brain's own decision-making activity can drop off once information crosses a certain point, like a circuit breaker tripping. Not a figure of speech. An observed shutoff.
+That instinct has a name, status quo bias, and it gets stronger the more options you are handed and the harder they are to tell apart. There is a well known study where shoppers offered a wall of 24 jams bought less, and liked their choice less, than shoppers offered only six. More options can make choosing harder. Researchers have since found the brain's own decision-making activity can drop off once information crosses a certain point, like a circuit breaker tripping. Not a figure of speech. An observed shutoff.
 
 Look at what AI has handed everyone. A dozen tools, each with three or four models, named with numbers that mean nothing to a normal person, all of it changing every few weeks, against a news cycle that swings between "this will run your business" and "this will end the species." Flinching at that is an ordinary human response to a very strange few weeks. Your brain is doing exactly what it is built to do.
 

@@ -145,7 +145,12 @@
       "start": "2027-02-11T09:00:00+11:00",
       "end": "2027-02-11T12:00:00+11:00",
       "earlyUntil": "2026-12-31",
-      "fullPrice": "$199"
+      "fullPrice": "$199",
+      "both": {
+       "price": "$429",
+       "fullPrice": "$499",
+       "href": "https://buy.stripe.com/cNicMY8it47MckT9Ht3ZK0D?prefilled_promo_code=EARLYFEBBOTH"
+      }
      },
      {
       "date": "Tue 2 Mar 2027",
@@ -169,7 +174,12 @@
       "start": "2027-03-09T09:00:00+10:00",
       "end": "2027-03-09T12:00:00+10:00",
       "earlyUntil": "2027-01-31",
-      "fullPrice": "$199"
+      "fullPrice": "$199",
+      "both": {
+       "price": "$429",
+       "fullPrice": "$499",
+       "href": "https://buy.stripe.com/28EaEQ9mx47M0Cbf1N3ZK0H?prefilled_promo_code=EARLYCAIRNSBOTH"
+      }
      },
      {
       "date": "Thu 18 Mar 2027",
@@ -182,7 +192,12 @@
       "start": "2027-03-18T09:00:00+11:00",
       "end": "2027-03-18T12:00:00+11:00",
       "earlyUntil": "2027-01-31",
-      "fullPrice": "$199"
+      "fullPrice": "$199",
+      "both": {
+       "price": "$429",
+       "fullPrice": "$499",
+       "href": "https://buy.stripe.com/00w28k7epeMqdoX06T3ZK0E?prefilled_promo_code=EARLYMARBOTH"
+      }
      },
      {
       "date": "Thu 20 May 2027",
@@ -195,7 +210,12 @@
       "start": "2027-05-20T09:00:00+10:00",
       "end": "2027-05-20T12:00:00+10:00",
       "earlyUntil": "2027-03-31",
-      "fullPrice": "$199"
+      "fullPrice": "$199",
+      "both": {
+       "price": "$429",
+       "fullPrice": "$499",
+       "href": "https://buy.stripe.com/00waEQ0Q19s6acLbPB3ZK0F?prefilled_promo_code=EARLYMAYBOTH"
+      }
      },
      {
       "date": "Tue 1 Jun 2027",
@@ -394,7 +414,12 @@
       "start": "2027-02-11T13:00:00+11:00",
       "end": "2027-02-11T16:00:00+11:00",
       "earlyUntil": "2026-12-31",
-      "fullPrice": "$349"
+      "fullPrice": "$349",
+      "both": {
+       "price": "$429",
+       "fullPrice": "$499",
+       "href": "https://buy.stripe.com/cNicMY8it47MckT9Ht3ZK0D?prefilled_promo_code=EARLYFEBBOTH"
+      }
      },
      {
       "date": "Tue 9 Mar 2027",
@@ -407,7 +432,12 @@
       "start": "2027-03-09T13:00:00+10:00",
       "end": "2027-03-09T16:00:00+10:00",
       "earlyUntil": "2027-01-31",
-      "fullPrice": "$349"
+      "fullPrice": "$349",
+      "both": {
+       "price": "$429",
+       "fullPrice": "$499",
+       "href": "https://buy.stripe.com/28EaEQ9mx47M0Cbf1N3ZK0H?prefilled_promo_code=EARLYCAIRNSBOTH"
+      }
      },
      {
       "date": "Tue 16 Mar 2027",
@@ -431,7 +461,12 @@
       "start": "2027-03-18T13:00:00+11:00",
       "end": "2027-03-18T16:00:00+11:00",
       "earlyUntil": "2027-01-31",
-      "fullPrice": "$349"
+      "fullPrice": "$349",
+      "both": {
+       "price": "$429",
+       "fullPrice": "$499",
+       "href": "https://buy.stripe.com/00w28k7epeMqdoX06T3ZK0E?prefilled_promo_code=EARLYMARBOTH"
+      }
      },
      {
       "date": "Thu 20 May 2027",
@@ -444,7 +479,12 @@
       "start": "2027-05-20T13:00:00+10:00",
       "end": "2027-05-20T16:00:00+10:00",
       "earlyUntil": "2027-03-31",
-      "fullPrice": "$349"
+      "fullPrice": "$349",
+      "both": {
+       "price": "$429",
+       "fullPrice": "$499",
+       "href": "https://buy.stripe.com/00waEQ0Q19s6acLbPB3ZK0F?prefilled_promo_code=EARLYMAYBOTH"
+      }
      },
      {
       "date": "Tue 15 Jun 2027",
@@ -881,7 +921,7 @@
      },
      {
       "date": "Thu 8 Apr 2027",
-      "time": "10am to 12pm. Mums and Bubs. Dads and carers welcome too.",
+      "time": "10am to 12pm",
       "venue": "Bangalley Bar, Avalon Beach SLSC",
       "price": "$79",
       "note": "Early bird until 28 February, then $99",
@@ -890,7 +930,8 @@
       "start": "2027-04-08T10:00:00+10:00",
       "end": "2027-04-08T12:00:00+10:00",
       "earlyUntil": "2027-02-28",
-      "fullPrice": "$99"
+      "fullPrice": "$99",
+      "extra": "Mums and Bubs. Dads and carers welcome too."
      },
      {
       "date": "Thu 27 May 2027",
@@ -920,7 +961,7 @@
      },
      {
       "date": "Thu 5 Aug 2027",
-      "time": "10am to 12pm. Mums and Bubs. Dads and carers welcome too.",
+      "time": "10am to 12pm",
       "venue": "Mona Vale, venue to be confirmed",
       "price": "$79",
       "note": "Early bird until 30 June, then $99",
@@ -929,7 +970,8 @@
       "start": "2027-08-05T10:00:00+10:00",
       "end": "2027-08-05T12:00:00+10:00",
       "earlyUntil": "2027-06-30",
-      "fullPrice": "$99"
+      "fullPrice": "$99",
+      "extra": "Mums and Bubs. Dads and carers welcome too."
      }
     ],
     "show": 3,

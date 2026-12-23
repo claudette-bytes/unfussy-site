@@ -6,13 +6,13 @@
 
 - AI consulting and builds: automations and custom AI agents made around how a business already runs. Every build is quoted to fit, lives in the client's own accounts, and is owned by the client once paid for. A care plan is available to keep it running.
 - AI training for teams and workplaces: built around the work a team does every day, run at the workplace or online, anywhere.
-- AI courses: four courses, in person in Sydney and online.
+- AI courses: four courses, in person in Sydney and Cairns, and online.
 - Membership: an online community with ten minute AI lessons, prompts and skills, $19 a month.
 
 ## Courses
 
-- [Your First AI](https://unfussy.ai/courses/your-first-ai): a beginner AI course. In person on Sydney's Northern Beaches, three hours, $199. Online, two hours, $49.
-- [Agents & Automations](https://unfussy.ai/courses/agents-and-automations): a hands-on AI automation course. In person on Sydney's Northern Beaches, three hours, $349. Online, two hours, $99.
+- [Your First AI](https://unfussy.ai/courses/your-first-ai): a beginner AI course. In person on Sydney's Northern Beaches and in Cairns, three hours, $199. Online, two hours, $49.
+- [Agents & Automations](https://unfussy.ai/courses/agents-and-automations): a hands-on AI automation course. In person on Sydney's Northern Beaches and in Cairns, three hours, $349. Online, two hours, $99.
 - [Put AI to Work](https://unfussy.ai/courses/put-ai-to-work): a full day AI course for business. Sydney CBD and Manly, 9am to 4pm, $799, lunch included.
 - [DIY PA](https://unfussy.ai/courses/diy-pa): choose and set up your own AI assistant. Two hours, $99, online or in person.
 

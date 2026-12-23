@@ -20,6 +20,7 @@ export function Waitlist({ id = 'waitlist' }: { id?: string }) {
       <input id={`${id}-email`} name="email" type="email" placeholder="Your email" autoComplete="email" required />
       <input className="sr" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <button className="btn" type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Sending' : 'Join the wait list'}</button>
+      <p className="waitlist__small">You'll also get our newsletter, every 10 days or so. You can leave any time.</p>
       {state === 'failed' && <p role="alert">That one got stuck on the way. Please email <a href="mailto:hello@unfussy.ai?subject=Community%20wait%20list">hello@unfussy.ai</a> and we'll add you.</p>}
     </form>
   )

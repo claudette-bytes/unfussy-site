@@ -11,7 +11,10 @@ export function useNow() {
   return now
 }
 
-type DateRowData = { price: string; note: string; href: string; end: string; earlyUntil?: string; fullPrice?: string }
+type DateRowData = { price: string; note: string; href: string; end: string; earlyUntil?: string; fullPrice?: string; both?: Both }
+// Both sessions on one day, booked together through one Stripe link.
+export type Both = { price: string; fullPrice: string; href: string }
+const noCode = (href: string) => href.replace(/\?prefilled_promo_code=[^&]*$/, '')
 
 // End of the early bird's last day, Sydney time (11:59pm AEDT is safe all year for these dates).
 const earlyEnds = (day: string) => new Date(`${day}T23:59:59+11:00`).getTime()
@@ -20,8 +23,11 @@ const earlyEnds = (day: string) => new Date(`${day}T23:59:59+11:00`).getTime()
 // the early bird line goes, and the Book link no longer fills in the expired code.
 export function liveRow<R extends DateRowData>(r: R, now: number): R {
   if (!r.earlyUntil || !r.fullPrice || now <= earlyEnds(r.earlyUntil)) return r
-  return { ...r, price: r.fullPrice, note: '', href: r.href.replace(/\?prefilled_promo_code=[^&]*$/, '') }
+  return { ...r, price: r.fullPrice, note: '', href: noCode(r.href), both: r.both && { ...r.both, price: r.both.fullPrice, href: noCode(r.both.href) } }
 }
+
+// The full price with no code. Google's copy of the page can sit for weeks, so the structured data never carries an early bird that may have ended.
+export const fullPriced = <R extends DateRowData>(r: R): R => ({ ...r, price: r.fullPrice ?? r.price, href: noCode(r.href) })
 
 // Dates that have not finished yet.
 export const notOver = (r: { end: string }, now: number) => new Date(r.end).getTime() > now

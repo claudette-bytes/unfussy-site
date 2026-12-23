@@ -2,6 +2,12 @@
 /do/course       /courses/your-first-ai            301
 /do/automation   /courses/agents-and-automations   301
 /do/training     /corporate                        301
-/do/social       /#courses                         301
-/dates           /#courses                         301
+/do/services     /builds                           301
+/do/social       /courses#dates                    301
+/dates           /courses#dates                    301
+/sessions        /courses#dates                    301
 /training        /corporate                        301
+/terms           /booking-terms                    301
+/blog/rss.xml    /blog                             301
+/brand           /                                 302
+/kit             /                                 302

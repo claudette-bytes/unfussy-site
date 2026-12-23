@@ -665,3 +665,8 @@ html[data-tone='dark'] .thread__dot--end { fill: var(--paper); }
 .waitlist [role='alert'] { flex-basis: 100%; margin: 6px 0 0; font-weight: 600; }
 .waitlist__done { margin-top: 18px; }
 
+
+.waitlist__small { flex-basis: 100%; margin: 4px 0 0; font-size: 1.0625rem; color: var(--fg-soft, var(--soft)); }
+/* Both sessions on one day, under a date row. */
+.pg-both { margin: 6px 0 0; }
+.pg-both a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sea); font-weight: 600; font-size: 1.0625rem; text-decoration: underline; text-underline-offset: 4px; }

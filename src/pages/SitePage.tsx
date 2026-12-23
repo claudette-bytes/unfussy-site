@@ -16,7 +16,7 @@ import { Waitlist } from '../components/Waitlist'
 import { Demo, DEMOS } from '../components/Demo'
 import { PenTick, PenArrow } from '../components/Ink'
 import { PageThread } from '../components/PageThread'
-import { BUILD_TIME, liveRow, notOver, useNow } from '../lib/live'
+import { BUILD_TIME, fullPriced, liveRow, notOver, useNow, type Both } from '../lib/live'
 import { Timeline, Baton, Shelf, Calendars, Week, Coast, TwoOfUs, Ring } from '../components/Devices'
 
 // The inner pages continue the home page: same menu, type, washes, contour lines, bobble cards and pills.
@@ -24,7 +24,7 @@ import { Timeline, Baton, Shelf, Calendars, Week, Coast, TwoOfUs, Ring } from '.
 // Every word comes from src/data/pages.json (approved by Claudette, 22 November 2026). Change words there.
 type Part = { hl: boolean; t: string }
 type Item = { h: string; b: string; tag?: string }
-type Row = { date: string; time: string; venue: string; price: string; note: string; cta: string; href: string; start: string; end: string; earlyUntil?: string; fullPrice?: string }
+type Row = { date: string; time: string; venue: string; price: string; note: string; cta: string; href: string; start: string; end: string; earlyUntil?: string; fullPrice?: string; both?: Both; extra?: string }
 type Bg = 'W' | 'SEA' | 'CLAY' | 'INK'
 type Sec =
   | { type: 'hero'; h1: Part[]; statement: string; cta: string; price: string | null; hand: string; align: string; href: string; countdown: boolean; long: boolean }
@@ -294,7 +294,9 @@ export function DateRow({ r: row, course, i, link }: { r: Row; course: string; i
           <div className="date-row__main">
             <h3 className="pg-date__name">{link ? <WipeLink to={link}>{course}</WipeLink> : r.venue}</h3>
             <p className="pg-date__facts">{r.date.split(' ')[0]}, {r.time}{link ? `, ${r.venue}` : ''}</p>
+            {r.extra && <p className="pg-date__facts">{r.extra}</p>}
             {r.note && <p className="pg-early">{r.note}</p>}
+            {r.both && <p className="pg-both"><a href={r.both.href} aria-label={`Book both sessions, ${r.date}, ${r.both.price}`}>{course === 'Your First AI' ? 'Add Agents & Automations after lunch' : 'Add Your First AI that morning'}, {r.both.price} for both</a></p>}
           </div>
           <div className="date-row__meta"><strong className="pg-date__price">{r.price}</strong></div>
           <div className="date-row__cta"><Cta label={r.cta} href={r.href} aria={`${r.cta} ${course}, ${r.date}`} /></div>
@@ -466,7 +468,7 @@ function schemaFor(p: PageData): object[] {
     out.push({
       '@type': 'Course', name: p.name, description: p.description, url, provider: { '@id': `${SITE}/#org` },
       hasCourseInstance: dates.rows.filter((r) => notOver(r, BUILD_TIME) && r.href.startsWith('https://') && !/wait/i.test(r.cta)).map((row) => {
-        const r = liveRow(row, BUILD_TIME)
+        const r = fullPriced(row)
         const online = r.venue.startsWith('Online')
         return {
           '@type': 'CourseInstance', name: `${p.name}, ${r.date}`, startDate: r.start, endDate: r.end,

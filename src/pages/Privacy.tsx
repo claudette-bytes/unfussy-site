@@ -15,6 +15,7 @@ export default function Privacy() {
           <h2>What we collect</h2>
           <p>When you send an enquiry, we keep what you type into the form, such as your name, email, phone number and what your business does.</p>
           <p>When you join the newsletter, we keep your email address and the fact that you asked to hear from us.</p>
+          <p>When you join the community wait list, we keep your email address, tell you when it opens, and add you to the newsletter.</p>
           <p>When you book a course, Stripe takes the payment. We receive your name, email, phone number, business name and what you booked. Your card details stay with Stripe.</p>
           <h2>What we use it for</h2>
           <p>We use it to reply to you, run the course you booked, and send the newsletter if you asked for it.</p>
