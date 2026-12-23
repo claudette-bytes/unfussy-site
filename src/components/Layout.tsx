@@ -121,12 +121,12 @@ function Footer() {
 
 // Scrolls to a section when the address has a hash, once the page has rendered.
 function ScrollToHash() {
-  const { pathname, hash } = useLocation()
+  const { pathname, hash, key } = useLocation()
   useEffect(() => {
     if (!hash) return
     const t = setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView(), 60)
     return () => clearTimeout(t)
-  }, [pathname, hash])
+  }, [pathname, hash, key])
   return null
 }
 

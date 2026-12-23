@@ -14,7 +14,7 @@ body {
 img, svg { display: block; max-width: 100%; }
 a { color: var(--accent); text-underline-offset: 3px; }
 a:hover { color: var(--sea-hover); }
-:focus-visible { outline: 2px solid var(--sea); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
 h1, h2, h3, h4 { font-family: var(--font-heading); font-style: normal; color: var(--fg); margin: 0; line-height: 1.08; }
 h1 { font-weight: 300; font-size: clamp(2.75rem, 7vw, 5.5rem); letter-spacing: -0.01em; }

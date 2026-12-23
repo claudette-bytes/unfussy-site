@@ -259,14 +259,14 @@ details[open] > summary .pg-plus { transform: rotate(45deg); }
    The page fades between white and teal as you scroll (ScrollTint.tsx, the same feel as /preview).
    Text colours are variables: on a white page Ink words and Sea links, on a teal page white words.
    Anything with its own background resets the variables for itself, so cards always read right. */
-:root, .surface-light, :is(.pg-chat, .pg-card, .prompt-card, .flow__card, .node, .course, .example, .chair__card, .p-offer__inner, .calc__chart, .jobrow, .minitotal, .jobpill, .chip, .stepper, .field, .toggle, .site-head, .menu-panel, .site-foot, .social, .dev-card, .p-card--builds, .example--3, .example--4, .help__card--ink, .flow__card--ink, .mcard, .total__weeks) {
+:root, .surface-light, :is(.pg-chat, .pg-card, .prompt-card, .pg-glance__col:not(.surface-sea), .flow__card, .node, .course, .example, .chair__card, .p-offer__inner, .calc__chart, .jobrow, .jobpill, .chip, .stepper, .field, .toggle, .site-head, .menu-panel, .site-foot, .social, .dev-card, .p-card--builds, .example--3, .example--4, .help__card--ink, .flow__card--ink, .mcard, .total__weeks) {
   color: var(--fg);
   --fg: var(--ink); --fg-soft: var(--soft); --accent: var(--sea); --line: var(--rule); --btn-bg: var(--sea); --btn-fg: var(--paper);
 }
-html[data-tone='dark'], .surface-sea, :is(.pg-card--sea, .course--1, .p-card--training, .example--2, .total, .help__card--sea, .p-offer--sea .p-offer__inner, .flow__card--sea, .dev-card--sea) {
+html[data-tone='dark'], .surface-sea, :is(.minitotal, .pg-card--sea, .course--1, .p-card--training, .example--2, .total, .help__card--sea, .p-offer--sea .p-offer__inner, .flow__card--sea, .dev-card--sea) {
   --fg: #ffffff; --fg-soft: rgba(255, 255, 255, .86); --accent: var(--sea-hl); --line: rgba(255, 255, 255, .3); --btn-bg: var(--paper); --btn-fg: var(--sea);
 }
-.surface-sea, :is(.pg-card--sea, .course--1, .p-card--training, .example--2, .total, .help__card--sea, .p-offer--sea .p-offer__inner, .flow__card--sea, .dev-card--sea) { color: var(--fg); }
+.surface-sea, :is(.minitotal, .pg-card--sea, .course--1, .p-card--training, .example--2, .total, .help__card--sea, .p-offer--sea .p-offer__inner, .flow__card--sea, .dev-card--sea) { color: var(--fg); }
 :root { --dark: 0; }
 html[data-tone='dark'] { --dark: 1; }
 main { color: var(--fg); transition: color .45s ease; }
@@ -670,3 +670,26 @@ html[data-tone='dark'] .thread__dot--end { fill: var(--paper); }
 /* Both sessions on one day, under a date row. */
 .pg-both { margin: 6px 0 0; }
 .pg-both a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sea); font-weight: 600; font-size: 1.0625rem; text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---- After the movement review, 23 December 2026 ---- */
+/* Reduce motion: the prerendered page carries the hidden starting styles, so show everything. */
+@media (prefers-reduced-motion: reduce) {
+  main [style*="opacity:0"], main [style*="opacity: 0"] { opacity: 1 !important; transform: none !important; }
+  main [data-tint][data-ahead] > * { opacity: 1; }
+  .dev-ring__text li { opacity: 1; transform: none; }
+}
+/* Short page tops fill the first screen, so the next section's colour waits for the scroll. */
+.pg-hero--center, .pg-hero--countdown { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+.pg-hero--center > .wrap, .pg-hero--countdown > .wrap { width: 100%; }
+h1, h2 { text-wrap: balance; }
+.head-actions .btn { min-height: 44px; }
+.demo__head, .demo__tag, .demo__day, .demo__time, .demo__booked { font-size: 1rem; }
+.demo__head { letter-spacing: .03em; }
+.demo__time { font-size: .9375rem; }
+.demo__pause { font-size: 1rem; min-height: 44px; padding: 6px 20px; }
+/* Mid glide: soft words, links and handwriting take the full word colour until the page settles. */
+html[data-glide] { --fg-soft: var(--fg); --accent: var(--fg); }
+html[data-glide] main .hand:not(:is(.pg-chat, .pg-card, .chair__card, .course, .example, .prompt-card, .demo__win) *) { color: var(--fg); }
+html main .pg-glance__col:not(.surface-sea) .ink path { stroke: var(--clay); }
+@media (max-width: 600px) { .pg-count { flex-wrap: nowrap; gap: 8px 14px; justify-content: center; } .pg-count__cell { min-width: 84px; } }
+html[data-glide] main .dev-week__big, html[data-glide] .pg-play .demo__pause, html[data-glide] .pg-play .demo__note { color: var(--fg); }

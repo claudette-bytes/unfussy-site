@@ -29,9 +29,14 @@ export function ScrollTint() {
       }
       const tint = next ? `color-mix(in srgb, ${next} ${(p * 100).toFixed(1)}%, ${cur})` : cur
       root.style.setProperty('--tint', tint)
-      const showing = next && p > 0.5 ? next : cur
-      const dark = DARK.test(showing)
+      // White words need about four fifths colour behind them, Ink words the rest. Halfway was too early for both.
+      const curDark = DARK.test(cur)
+      const nextDark = next ? DARK.test(next) : curDark
+      const dark = nextDark === curDark ? curDark : (nextDark ? p : 1 - p) > 0.8
       root.dataset.tone = dark ? 'dark' : 'light'
+      // Mid glide, the softer words and accents use the full word colour, so every line stays readable
+      if (next && nextDark !== curDark && p > 0.08 && p < 0.92) root.dataset.glide = ''
+      else delete root.dataset.glide
       // A section below the midline whose colour is not the page's yet waits faint, so its words never sit on the wrong colour
       secs.forEach((s) => {
         const ahead = s.getBoundingClientRect().top > mid && DARK.test(s.dataset.tint || '') !== dark

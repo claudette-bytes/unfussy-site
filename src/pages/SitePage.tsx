@@ -107,15 +107,18 @@ function ChatCard({ prompts }: { prompts: Prompt[] }) {
   const [i, setI] = useState(0)
   const [copied, setCopied] = useState(false)
   const reduce = useReducedMotion()
+  const card = useRef<HTMLDivElement>(null)
+  const seen = useInView(card, { once: true })
   const p = prompts[i]
   const wait = reduce ? 0 : 0.5 + p.ask.length * 0.024
   return (
     <Reveal now pop tilt={3} delay={0.25} className="pg-chat-wrap">
       <Bobble className="pg-chat">
+        <div ref={card} aria-hidden="true" />
         <span className="hand">try this one</span>
         <p className="pg-chat__ask" key={`a${i}`}><TypeOn text={p.ask} delay={0.5} speed={22} /></p>
         <AnimatePresence mode="wait">
-          <motion.p className="pg-chat__reply" key={`r${i}`} initial={reduce ? false : { opacity: 0, y: 14, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ type: 'spring', stiffness: 220, damping: 18, delay: wait }}>{p.reply}</motion.p>
+          <motion.p className="pg-chat__reply" key={`r${i}`} initial={reduce ? false : { opacity: 0, y: 14, scale: 0.96 }} animate={seen || reduce ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 14, scale: 0.96 }} transition={{ type: 'spring', stiffness: 220, damping: 18, delay: wait }}>{p.reply}</motion.p>
         </AnimatePresence>
         {p.note && <p className="pg-chat__note" key={`n${i}`}>{p.note}</p>}
         <div className="pg-chat__row">

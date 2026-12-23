@@ -61,7 +61,7 @@ export function Timeline({ title, hand, start, end, stops, kind, marker }: {
             <div className="dev-line__rail" aria-hidden="true"><div className="dev-line__fill" /></div>
             <div className="dev-line__dot" aria-hidden="true">
               {kind === 'clock' ? (
-                <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" /><motion.line x1="20" y1="20" x2="20" y2="8" style={{ rotate: turn, originX: '20px', originY: '20px' }} /><line x1="20" y1="20" x2="27" y2="20" /></svg>
+                <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" /><motion.line x1="20" y1="20" x2="20" y2="8" style={{ rotate: turn, originX: '0px', originY: '12px' }} /><line x1="20" y1="20" x2="27" y2="20" /></svg>
               ) : (
                 <svg viewBox="0 0 56 28"><rect x="2" y="3" width="52" height="20" rx="10" /><circle cx="15" cy="24" r="3" /><circle cx="41" cy="24" r="3" /></svg>
               )}
@@ -108,7 +108,7 @@ export function Baton({ title, intro, stations, after }: { title: string; intro:
     const len = el.getTotalLength()
     const pt = el.getPointAtLength(Math.max(0, Math.min(1, t)) * len)
     const r = box.getBoundingClientRect()
-    setPos({ x: (pt.x / 1200) * r.width, y: (pt.y / 600) * r.height })
+    setPos({ x: Math.max(130, Math.min(r.width - 130, (pt.x / 1200) * r.width)), y: (pt.y / 600) * r.height })
     setDone(Math.floor(Math.max(0, Math.min(0.999, t)) * stations.length + 0.15))
   }
   useMotionValueEvent(p, 'change', (t) => place(reduce ? 1 : t * 1.05))
@@ -310,7 +310,7 @@ export function Coast({ line }: { line: string }) {
         <svg className="dev-coast__map" viewBox="0 0 400 620" aria-hidden="true">
           <motion.path d={D} className="dev-coast__line" style={{ pathLength: reduce ? 1 : draw }} />
           <motion.path d="M 120 120 C 160 140 170 200 150 250" className="dev-coast__water" style={{ pathLength: reduce ? 1 : draw }} />
-          <motion.g initial={false} animate={seen ? { scale: 1, opacity: 1 } : { scale: 0, opacity: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 14, delay: 0.6 }} style={{ originX: '214px', originY: '104px' }}>
+          <motion.g initial={false} animate={seen ? { scale: 1, opacity: 1 } : { scale: 0, opacity: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 14, delay: 0.6 }} style={{ originX: 0.5, originY: 0.5 }}>
             <circle cx="214" cy="104" r="9" className="dev-coast__pin" />
             <circle cx="214" cy="104" r="20" className="dev-coast__pulse" />
           </motion.g>
@@ -356,7 +356,7 @@ export function Ring({ title, items }: { title: string; items: DevItem[] }) {
     const t0 = performance.now()
     let raf = 0
     const tick = (t: number) => {
-      const s = Math.max(0, 600 - ((t - t0) / 10000) * 600)
+      const s = Math.max(0, 600 - ((t - t0) / 4000) * 600)
       setLeft(s)
       if (s > 0) raf = requestAnimationFrame(tick)
     }

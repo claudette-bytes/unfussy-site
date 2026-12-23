@@ -18,7 +18,7 @@
 
 /* On a phone, the two of you come straight after the headline, not at the bottom of the screen. */
 @media (max-width: 899px) {
-  .home .hero__grid { display: flex; flex-direction: column; gap: 20px; }
+  .home .hero__grid { display: flex; flex-direction: column; align-items: stretch; gap: 20px; }
   .home .hero__text { display: contents; }
   .home .hero h1 { order: 0; }
   .home .hero__photo-wrap { order: 1; padding: 0; }
@@ -45,7 +45,7 @@
 /* 4. Shorter on a phone: the jobs sit two to a row. */
 @media (max-width: 899px) {
   .home .jobpills { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .home .jobpill { justify-content: flex-start; text-align: left; font-size: .9375rem; padding: 10px 12px; }
+  .home .jobpill { justify-content: flex-start; text-align: left; font-size: 1rem; padding: 10px 12px; }
 }
 
 /* 5. Pull up a chair: the extra questions fold away. */
@@ -57,7 +57,7 @@
 .chair__more[open] > summary { margin-bottom: 8px; }
 
 /* 6. The logo, big, at the foot of every page. */
-.foot-brand { display: grid; gap: 14px; align-content: start; }
+.foot-brand { display: grid; gap: 14px; align-content: start; justify-items: start; }
 .foot-mark { display: block; width: clamp(140px, 18vw, 220px); color: var(--fg); }
 .foot-mark svg { width: 100%; height: auto; display: block; }
 
@@ -72,3 +72,14 @@
 .home .hero__actions { flex-wrap: wrap; align-items: center; }
 .home .hero__also { flex-basis: 100%; margin-top: 4px; font-size: 1.05rem; color: var(--sea); text-decoration: underline; text-underline-offset: 3px; }
 .home .home-dates { background: var(--paper); padding: clamp(56px, 8vw, 96px) 0; }
+
+/* 23 December 2026: every home section has its own background, so it carries its own word colours too.
+   Without this the words followed the page colour and went white on white as the next section arrived. */
+.home section[data-tint='var(--paper)'] { color: var(--fg); --fg: var(--ink); --fg-soft: var(--soft); --accent: var(--sea); --line: var(--rule); --btn-bg: var(--sea); --btn-fg: var(--paper); }
+.home section:is([data-tint='var(--sea)'], [data-tint='var(--clay)']) { color: var(--fg); --fg: #ffffff; --fg-soft: rgba(255, 255, 255, .86); --accent: var(--sea-hl); --line: rgba(255, 255, 255, .3); --btn-bg: var(--paper); --btn-fg: var(--sea); }
+.home [data-tint][data-ahead] > * { opacity: 1 !important; }
+html[data-tone='dark'] main .home section[data-tint='var(--paper)'] .hand { color: var(--clay); }
+html main .home section[data-tint='var(--sea)'] .member__text .hand { color: var(--sea-hl); }
+.home .mcard__name { font-size: 2.1rem; white-space: nowrap; }
+html[data-tone='dark'] main .home .member .hl { background-image: linear-gradient(178deg, transparent 60%, var(--clay) 60%, var(--clay) 97%, transparent 97%); }
+html[data-tone='dark'] main .home section[data-tint='var(--paper)'] .hl { background-image: linear-gradient(178deg, transparent 63%, var(--clay) 63%, var(--clay) 99%, transparent 99%); }

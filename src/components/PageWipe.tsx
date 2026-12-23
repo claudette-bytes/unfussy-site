@@ -24,13 +24,13 @@ export function WipeProvider({ children }: { children: ReactNode }) {
       if (busy.current) return
       if (reduce || !el || target === location.pathname) {
         navigate(to)
-        if (!to.includes('#')) window.scrollTo(0, 0)
+        if (!to.includes('#')) window.scrollTo({ top: 0, behavior: 'instant' })
         return
       }
       busy.current = true
       await animate(el, { clipPath: ['inset(0 100% 0 0)', 'inset(0 0% 0 0)'] }, { duration: 0.5, ease: EASE })
       navigate(to)
-      window.scrollTo(0, 0)
+      window.scrollTo({ top: 0, behavior: 'instant' })
       await new Promise((r) => setTimeout(r, 120))
       await animate(el, { clipPath: ['inset(0 0% 0 0)', 'inset(0 0% 0 100%)'] }, { duration: 0.5, ease: EASE })
       el.style.clipPath = 'inset(0 100% 0 0)'

@@ -24,7 +24,7 @@ export function PageThread({ host }: { host: React.RefObject<HTMLElement | null>
       const ys = secs.map((s) => s.getBoundingClientRect().top + window.scrollY - top + 70)
       // The main line wanders gently down the margin, a little S between each section.
       // It lands on a dot beside the last Book button on the page (Claudette, 30 November 2026).
-      const btn = el.querySelector<HTMLElement>('.pg-closer .btn')
+      const btn = el.querySelector<HTMLElement>('.pg-closer:not(.pg-pricebig) .btn')
       // Measured from layout, not from the screen, so a card still springing in does not throw it off.
       const pos = (n: HTMLElement) => { let x = 0, y = 0, c: HTMLElement | null = n; while (c && c !== el) { x += c.offsetLeft; y += c.offsetTop; c = c.offsetParent as HTMLElement | null } return { x, y } }
       const bp = btn ? pos(btn) : null

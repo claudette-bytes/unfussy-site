@@ -239,3 +239,13 @@ Claudette asked for the Desktop copy and the GitHub copy to be made one. This is
 - Kept from GitHub: `src/lib/live.ts` (early bird prices end on their own through `earlyUntil` and `fullPrice` in pages.json, finished dates drop off) and `src/components/Waitlist.tsx` (the community wait list form).
 - Left out: the extra reviews block on Home and Courses, because the reviews already sit on Builds and Your First AI.
 - Cairns, 9 March 2027, carries its early bird until 31 January (code EARLYCAIRNS). All 25 Book links checked against Stripe that day for price, product and code.
+
+## Two reviews and their fixes, 23 December 2026
+
+Two separate reviewers (movement and look, then a customer's eye) swept the combined site. Clear faults fixed:
+- Home: each section carries its own word colours (end of `home-a.css`), so words never go white on white.
+- The glide swaps word colour when the page is four fifths teal (`ScrollTint.tsx`), and `html[data-glide]` keeps soft words readable part way.
+- Reduce motion shows everything (`pages.css`). Short page tops fill the first screen. The wipe opens at the top of the new page. "Pull up a chair" works every time.
+- Both sessions on one day can be booked from the date rows (`both` in pages.json). Prices given to Google are always the full price.
+- Wait list form says it includes the newsletter, and Privacy says the same.
+- Waiting on Claudette: the side line (`PageThread.tsx`) and the layout, which she rates about 85%.
