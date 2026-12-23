@@ -249,7 +249,7 @@ function Steps({ s, bg }: { s: Extract<Sec, { type: 'steps' }>; bg: Bg }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 80%', 'end 55%'] })
   const spring = useSpring(scrollYProgress, { stiffness: 80, damping: 22 })
   const p = useTransform(spring, (v) => (reduce ? 1 : v))
-  const d = 'M20 0 C 38 90, 2 150, 20 240 S 38 400, 20 490 S 2 650, 20 740 S 38 900, 20 1000'
+  const d = 'M20 0 L 20 1000'
   return (
     <Sec bg={bg} className="pg-steps">
       <div className="wrap pg-steps__grid">

@@ -629,8 +629,8 @@ html[data-tone='dark'] main .dev-week__big, html[data-tone='dark'] main .hl--cla
 /* The line down the margin (PageThread.tsx). */
 .pg { position: relative; }
 .thread { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 2; overflow: visible; }
-.thread__base { fill: none; stroke: var(--rule); stroke-width: 2; stroke-dasharray: 3 7; }
-.thread__line { fill: none; stroke: var(--sea); stroke-width: 3; stroke-linecap: round; }
+.thread__base { fill: none; stroke: var(--rule); stroke-width: 1.5; }
+.thread__line { fill: none; stroke: var(--sea); stroke-width: 2; }
 .thread__dot { fill: var(--sea); transform-box: fill-box; transform-origin: center; }
 html[data-tone='dark'] .thread__line { stroke: var(--sea-hl); }
 html[data-tone='dark'] .thread__dot { fill: var(--sea-hl); }

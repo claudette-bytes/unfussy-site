@@ -248,4 +248,5 @@ Two separate reviewers (movement and look, then a customer's eye) swept the comb
 - Reduce motion shows everything (`pages.css`). Short page tops fill the first screen. The wipe opens at the top of the new page. "Pull up a chair" works every time.
 - Both sessions on one day can be booked from the date rows (`both` in pages.json). Prices given to Google are always the full price.
 - Wait list form says it includes the newsletter, and Privacy says the same.
-- Waiting on Claudette: the side line (`PageThread.tsx`) and the layout, which she rates about 85%.
+- The side line (`PageThread.tsx`) is straight, fine and has no branches, and the line beside the steps is straight too (Claudette, 23 December: the squiggle "looks more kindy than fun"). Never bring the wobble back.
+- Waiting on Claudette: the layout, which she rates about 85%.
