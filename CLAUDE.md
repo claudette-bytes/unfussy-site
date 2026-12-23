@@ -1,6 +1,6 @@
 # unfussy.ai website, build brief
 
-Owner: Claudette Good (claudette@good.id.au), with business partner Bel. Written 16 October 2026 from decisions Claudette made that day. Where anything here is unclear, ask Claudette one short question. Fill no gaps with your own taste.
+Owner: Claudette Good, with business partner Bel. Written 16 October 2026 from decisions Claudette made that day. Where anything here is unclear, ask Claudette one short question. Fill no gaps with your own taste.
 
 ## What this is
 
@@ -71,7 +71,7 @@ Framed as "want to know what we could build for you?". Every business is differe
 - Which days suit (Mon to Fri pills) and morning or afternoon.
 - Name, email, phone.
 - Reply promise: "We'll come back to you within 24 hours. We love our AI, but two real humans still need to check their calendars."
-- On send: the request goes to the Unfussy CRM and emails hello@unfussy.ai, belodwyer@gmail.com and claudette@good.id.au.
+- On send: the request goes to the Unfussy CRM and emails hello@unfussy.ai.
 
 ## Forms, how they connect
 
@@ -231,3 +231,11 @@ Approved by Claudette in a side chat. Keep as is.
 - Cairns courses moved to Tuesday 9 March 2027: Your First AI 9 to 12, Agents & Automations 1 to 4, wait list until the Stripe links come from the Courses session.
 - Footer line: "Worldwide from the lovely Northern Beaches of Sydney, with courses in Cairns too."
 - "In their words" sections hold Google reviews, used with each person's yes: Anna, Artist and Casey, Spain travel specialist on Builds; Casey's workshop lines on Your First AI. No review markup (Google does not allow a business to mark up its own reviews).
+
+## Two versions combined, 23 December 2026
+
+Claudette asked for the Desktop copy and the GitHub copy to be made one. This is the only live version of the new site (branch `v2`).
+- Kept from the Desktop (18 December, evening): all wording, the Google reviews on Builds and Your First AI, the community opening on Friday 22 January 2027 and its countdown.
+- Kept from GitHub: `src/lib/live.ts` (early bird prices end on their own through `earlyUntil` and `fullPrice` in pages.json, finished dates drop off) and `src/components/Waitlist.tsx` (the community wait list form).
+- Left out: the extra reviews block on Home and Courses, because the reviews already sit on Builds and Your First AI.
+- Cairns, 9 March 2027, carries its early bird until 31 January (code EARLYCAIRNS). All 25 Book links checked against Stripe that day for price, product and code.
