@@ -657,3 +657,11 @@ html[data-tone='dark'] .thread__dot--end { fill: var(--paper); }
 
 /* 18 Dec 2026: full name and role under each handwritten name on About. */
 .dev-two__role { display: block; font-weight: 600; font-size: 1rem; color: var(--soft); margin: 0 0 12px; }
+
+/* Skool wait list form (src/components/Waitlist.tsx), same shape as the footer newsletter form. */
+.waitlist { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 520px; margin: 18px auto 0; }
+.waitlist input[type='email'] { flex: 1 1 220px; padding: 14px 20px; border: 1.5px solid var(--rule); border-radius: var(--radius-pill); font: inherit; color: var(--ink); background: var(--paper); }
+.waitlist .sr { position: absolute; left: -9999px; }
+.waitlist [role='alert'] { flex-basis: 100%; margin: 6px 0 0; font-weight: 600; }
+.waitlist__done { margin-top: 18px; }
+

@@ -143,7 +143,9 @@
       "cta": "Book",
       "href": "https://buy.stripe.com/7sY28kdCNbAefx5g5R3ZK0f?prefilled_promo_code=EARLYFEB",
       "start": "2027-02-11T09:00:00+11:00",
-      "end": "2027-02-11T12:00:00+11:00"
+      "end": "2027-02-11T12:00:00+11:00",
+      "earlyUntil": "2026-12-31",
+      "fullPrice": "$199"
      },
      {
       "date": "Tue 2 Mar 2027",
@@ -176,7 +178,9 @@
       "cta": "Book",
       "href": "https://buy.stripe.com/9B628kbuF7jY70z8Dp3ZK0l?prefilled_promo_code=EARLYMAR",
       "start": "2027-03-18T09:00:00+11:00",
-      "end": "2027-03-18T12:00:00+11:00"
+      "end": "2027-03-18T12:00:00+11:00",
+      "earlyUntil": "2027-01-31",
+      "fullPrice": "$199"
      },
      {
       "date": "Thu 20 May 2027",
@@ -187,7 +191,9 @@
       "cta": "Book",
       "href": "https://buy.stripe.com/28E5kw8itawa3OnbPB3ZK0k?prefilled_promo_code=EARLYMAY",
       "start": "2027-05-20T09:00:00+10:00",
-      "end": "2027-05-20T12:00:00+10:00"
+      "end": "2027-05-20T12:00:00+10:00",
+      "earlyUntil": "2027-03-31",
+      "fullPrice": "$199"
      },
      {
       "date": "Tue 1 Jun 2027",
@@ -384,7 +390,9 @@
       "cta": "Book",
       "href": "https://buy.stripe.com/14AcMYfKV1ZEfx5g5R3ZK0i?prefilled_promo_code=EARLYFEB",
       "start": "2027-02-11T13:00:00+11:00",
-      "end": "2027-02-11T16:00:00+11:00"
+      "end": "2027-02-11T16:00:00+11:00",
+      "earlyUntil": "2026-12-31",
+      "fullPrice": "$349"
      },
      {
       "date": "Tue 9 Mar 2027",
@@ -417,7 +425,9 @@
       "cta": "Book",
       "href": "https://buy.stripe.com/6oU4gs6al9s62Kj9Ht3ZK0h?prefilled_promo_code=EARLYMAR",
       "start": "2027-03-18T13:00:00+11:00",
-      "end": "2027-03-18T16:00:00+11:00"
+      "end": "2027-03-18T16:00:00+11:00",
+      "earlyUntil": "2027-01-31",
+      "fullPrice": "$349"
      },
      {
       "date": "Thu 20 May 2027",
@@ -428,7 +438,9 @@
       "cta": "Book",
       "href": "https://buy.stripe.com/28E6oA56h33IbgPcTF3ZK0j?prefilled_promo_code=EARLYMAY",
       "start": "2027-05-20T13:00:00+10:00",
-      "end": "2027-05-20T16:00:00+10:00"
+      "end": "2027-05-20T16:00:00+10:00",
+      "earlyUntil": "2027-03-31",
+      "fullPrice": "$349"
      },
      {
       "date": "Tue 15 Jun 2027",
@@ -658,7 +670,9 @@
       "cta": "Book",
       "href": "https://buy.stripe.com/3cI7sEfKVgUyckTg5R3ZK0m?prefilled_promo_code=EARLYFEB",
       "start": "2027-02-25T09:00:00+11:00",
-      "end": "2027-02-25T16:00:00+11:00"
+      "end": "2027-02-25T16:00:00+11:00",
+      "earlyUntil": "2026-12-31",
+      "fullPrice": "$799"
      },
      {
       "date": "Thu 4 Mar 2027",
@@ -669,7 +683,9 @@
       "cta": "Book",
       "href": "https://buy.stripe.com/fZu00c9mxdIm3On3j53ZK0o?prefilled_promo_code=EARLYMAR",
       "start": "2027-03-04T09:00:00+11:00",
-      "end": "2027-03-04T16:00:00+11:00"
+      "end": "2027-03-04T16:00:00+11:00",
+      "earlyUntil": "2027-01-31",
+      "fullPrice": "$799"
      },
      {
       "date": "Thu 12 Aug 2027",
@@ -680,7 +696,9 @@
       "cta": "Book",
       "href": "https://buy.stripe.com/9B6aEQ7ep47MbgP2f13ZK0n?prefilled_promo_code=EARLYAUG",
       "start": "2027-08-12T09:00:00+10:00",
-      "end": "2027-08-12T16:00:00+10:00"
+      "end": "2027-08-12T16:00:00+10:00",
+      "earlyUntil": "2027-06-30",
+      "fullPrice": "$799"
      },
      {
       "date": "Thu 19 Aug 2027",
@@ -691,7 +709,9 @@
       "cta": "Book",
       "href": "https://buy.stripe.com/3cI28kbuFfQuet14n93ZK0p?prefilled_promo_code=EARLYAUG",
       "start": "2027-08-19T09:00:00+10:00",
-      "end": "2027-08-19T16:00:00+10:00"
+      "end": "2027-08-19T16:00:00+10:00",
+      "earlyUntil": "2027-06-30",
+      "fullPrice": "$799"
      }
     ],
     "show": 4,
@@ -851,7 +871,9 @@
       "cta": "Book",
       "href": "https://buy.stripe.com/fZu14g9mx7jY5WvcTF3ZK0q?prefilled_promo_code=EARLYFEBPA",
       "start": "2027-02-18T19:00:00+11:00",
-      "end": "2027-02-18T21:00:00+11:00"
+      "end": "2027-02-18T21:00:00+11:00",
+      "earlyUntil": "2026-12-31",
+      "fullPrice": "$99"
      },
      {
       "date": "Thu 8 Apr 2027",
@@ -862,7 +884,9 @@
       "cta": "Book",
       "href": "https://buy.stripe.com/bJe00c1U55bQ5WvaLx3ZK0t?prefilled_promo_code=EARLYAPR",
       "start": "2027-04-08T10:00:00+10:00",
-      "end": "2027-04-08T12:00:00+10:00"
+      "end": "2027-04-08T12:00:00+10:00",
+      "earlyUntil": "2027-02-28",
+      "fullPrice": "$99"
      },
      {
       "date": "Thu 27 May 2027",
@@ -873,7 +897,9 @@
       "cta": "Book",
       "href": "https://buy.stripe.com/eVqeV642d9s684DaLx3ZK0r?prefilled_promo_code=EARLYMAYPA",
       "start": "2027-05-27T19:00:00+10:00",
-      "end": "2027-05-27T21:00:00+10:00"
+      "end": "2027-05-27T21:00:00+10:00",
+      "earlyUntil": "2027-03-31",
+      "fullPrice": "$99"
      },
      {
       "date": "Thu 10 Jun 2027",
@@ -884,7 +910,9 @@
       "cta": "Book",
       "href": "https://buy.stripe.com/eVq7sEbuFawa3OnaLx3ZK0s?prefilled_promo_code=EARLYJUNPA",
       "start": "2027-06-10T19:00:00+10:00",
-      "end": "2027-06-10T21:00:00+10:00"
+      "end": "2027-06-10T21:00:00+10:00",
+      "earlyUntil": "2027-04-30",
+      "fullPrice": "$99"
      },
      {
       "date": "Thu 5 Aug 2027",
@@ -895,7 +923,9 @@
       "cta": "Book",
       "href": "https://buy.stripe.com/fZu7sEaqB0VA84Df1N3ZK0u?prefilled_promo_code=EARLYAUGPA",
       "start": "2027-08-05T10:00:00+10:00",
-      "end": "2027-08-05T12:00:00+10:00"
+      "end": "2027-08-05T12:00:00+10:00",
+      "earlyUntil": "2027-06-30",
+      "fullPrice": "$99"
      }
     ],
     "show": 3,
@@ -1637,8 +1667,8 @@
     "price": "Opening price. $19 a month.",
     "hand": "get in early",
     "align": "center",
-    "href": "#price",
-    "countdown": true,
+    "href": "#waitlist",
+    "countdown": false,
     "long": true
    },
    {

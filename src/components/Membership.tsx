@@ -6,9 +6,9 @@ import { Magnetic } from './Magnetic'
 import { WipeLink } from './PageWipe'
 import { ImageWipe } from './ImageWipe'
 import { Glows } from './Glows'
-import { Countdown } from './Countdown'
 
 // Coming soon block. Wording from the Membership page, approved by Claudette 22 November 2026.
+// Opens Friday 22 January 2027 (Claudette, 17 December 2026).
 const MEMBERSHIP = {
   heading: ['The Unfussy community.', 'Opening Friday 22 January.'],
   text: 'A home for small business owners who are short on time and want to keep getting better with AI.',
@@ -49,7 +49,7 @@ function MemberCard() {
       </div>
       <span className="mcard__name">your name here</span>
       <div className="mcard__foot">
-        <span>Since 2026</span>
+        <span>Since 2027</span>
       </div>
     </motion.div>
   )
@@ -65,14 +65,13 @@ export default function Membership() {
             {MEMBERSHIP.heading[0]} <Hl>{MEMBERSHIP.heading[1]}</Hl>
           </h2>
           <p>{MEMBERSHIP.text}</p>
-          <Countdown />
           <ul className="member__list">
             {MEMBERSHIP.list.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
           <Magnetic>
-            <WipeLink to="/membership" className="btn">{MEMBERSHIP.cta}</WipeLink>
+            <WipeLink to="/membership#waitlist" className="btn">{MEMBERSHIP.cta}</WipeLink>
           </Magnetic>
         </Reveal>
         <div className="member__visual">

@@ -13,3 +13,4 @@ dist-ssr
 *.pem
 *.key
 .claude/settings.local.json
+serve.log

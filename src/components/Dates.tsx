@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
 import { Reveal } from './Reveal'
 import { WipeLink } from './PageWipe'
 import { DateRow, PAGES } from '../pages/SitePage'
+import { useNow } from '../lib/live'
 
 // Upcoming dates across every course, soonest first, straight from the course pages' own dates.
 export function upcoming(limit?: number, now = 0) {
@@ -9,7 +9,7 @@ export function upcoming(limit?: number, now = 0) {
     const d = p.sections.find((s) => s.type === 'dates')
     return d && d.type === 'dates' ? d.rows.map((r) => ({ r, course: d.course, link: `/${p.path}` })) : []
   })
-    .filter((x) => new Date(x.r.start).getTime() > now)
+    .filter((x) => new Date(x.r.end).getTime() > now)
     .sort((a, b) => a.r.start.localeCompare(b.r.start))
   return limit ? rows.slice(0, limit) : rows
 }
@@ -18,8 +18,7 @@ export type DateFilter = { course?: string | null; mode?: 'all' | 'in' | 'online
 const isOnline = (venue: string) => /online/i.test(venue)
 
 export default function Dates({ limit = 5, title = 'Upcoming dates', filter }: { limit?: number; title?: string; filter?: DateFilter }) {
-  const [now, setNow] = useState(0)
-  useEffect(() => setNow(Date.now()), [])
+  const now = useNow()
   const rows = upcoming(filter ? 0 : limit, now)
     .filter((x) => !filter?.course || x.course === filter.course)
     .filter((x) => !filter?.mode || filter.mode === 'all' || (filter.mode === 'online') === isOnline(x.r.venue))
