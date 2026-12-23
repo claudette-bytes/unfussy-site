@@ -109,7 +109,9 @@ function Footer() {
             <a href="mailto:hello@unfussy.ai">hello@unfussy.ai</a>
             <WipeLink to="/privacy">Privacy</WipeLink>
             <WipeLink to="/booking-terms">Booking terms</WipeLink>
-            <span>Based on Sydney's Northern Beaches, working with small businesses across Australia.</span>
+            <WipeLink to="/northern-beaches">AI training Northern Beaches</WipeLink>
+            <WipeLink to="/cairns">AI training in Cairns</WipeLink>
+            <span>Worldwide from the lovely Northern Beaches of Sydney, with courses in Cairns too.</span>
           </div>
         </div>
       </div>

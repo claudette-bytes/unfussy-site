@@ -433,7 +433,7 @@ html[data-tone='dark'] .page-contours path { stroke: rgba(255, 255, 255, .12); }
 .dev-cal__ask { font-family: var(--font-heading); font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
 .dev-cal__people input[type='range'] { width: 100%; accent-color: var(--paper); height: 32px; }
 .dev-cal__dots { display: flex; flex-wrap: wrap; gap: 18px; min-height: 40px; }
-.dev-cal__group { display: grid; grid-template-columns: repeat(3, 12px); gap: 6px; }
+.dev-cal__group { display: grid; grid-template-columns: repeat(5, 12px); gap: 6px; }
 .dev-cal__group span { width: 12px; height: 12px; border-radius: 50%; background: var(--paper); }
 .dev-cal__answer { margin: 0; font-size: 1.25rem; }
 .dev-cal__answer strong { font: 300 2.4rem/1 var(--font-heading); }
@@ -654,3 +654,6 @@ html[data-tone='dark'] .thread__dot--end { fill: var(--paper); }
 .pg-play .demo__dot { background: var(--paper); }
 .pg-play .demo__note { color: var(--paper); }
 .pg-play .demo__pause { background: transparent; color: var(--paper); border-color: rgba(255,255,255,.6); }
+
+/* 18 Dec 2026: full name and role under each handwritten name on About. */
+.dev-two__role { display: block; font-weight: 600; font-size: 1rem; color: var(--soft); margin: 0 0 12px; }

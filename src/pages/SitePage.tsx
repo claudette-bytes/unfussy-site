@@ -2,7 +2,7 @@ import { useRef, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react'
 import pagesJson from '../data/pages.json'
 import { PROMPTS, type Prompt } from '../data/prompts'
-import { Seo, SITE } from '../components/Seo'
+import { Seo, SITE, AREAS } from '../components/Seo'
 import { WipeLink } from '../components/PageWipe'
 import { Reveal } from '../components/Reveal'
 import { Magnetic } from '../components/Magnetic'
@@ -143,6 +143,8 @@ const HERO: Record<string, HeroKind> = {
   'courses/diy-pa': 'center',
   corporate: 'center',
   builds: 'center',
+  cairns: 'center',
+  'northern-beaches': 'center',
   about: 'photos',
   membership: 'countdown',
 }
@@ -424,7 +426,7 @@ const DOORS = [
   { to: '/courses', name: 'Courses', line: 'Short classes, in person and online.' },
   { to: '/corporate', name: 'Team training', line: 'We come to you, or run it online.' },
   { to: '/builds', name: 'Builds', line: 'Automations and agents, built around how you work.' },
-  { to: '/membership', name: 'Membership', line: 'Ten minute lessons, opening 15 December.' },
+  { to: '/membership', name: 'Membership', line: 'Ten minute lessons, opening 22 January.' },
   { to: '/about', name: 'About us', line: 'Bel and Claudette, on Sydney\'s Northern Beaches.' },
 ]
 export function WhereNext({ path }: { path: string }) {
@@ -468,7 +470,7 @@ function schemaFor(p: PageData): object[] {
       }),
     })
   }
-  if (p.kind === 'service') out.push({ '@type': 'Service', name: p.name, description: p.description, url, provider: { '@id': `${SITE}/#org` }, areaServed: 'Australia' })
+  if (p.kind === 'service') out.push({ '@type': 'Service', name: p.name, description: p.description, url, provider: { '@id': `${SITE}/#org` }, areaServed: AREAS })
   if (p.kind === 'about') out.push({ '@type': 'AboutPage', url, name: p.title })
   return out
 }

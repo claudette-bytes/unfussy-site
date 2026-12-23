@@ -195,8 +195,8 @@ export function Shelf({ title, names, steps, line }: { title: string; names: str
 ------------------------------------------------------------------------------------------------ */
 const DAYS = ['M', 'T', 'W', 'T', 'F']
 export function Calendars({ title, first, one, two, last }: { title: string; first: DevItem; one: DevItem; two: DevItem; last: DevItem }) {
-  const [people, setPeople] = useState(14)
-  const groups = Math.ceil(people / 6)
+  const [people, setPeople] = useState(26)
+  const groups = Math.ceil(people / 20)
   return (
     <section className="pg-sec dev-cal" data-tint="var(--sea)" data-bg="SEA">
       <div className="wrap">
@@ -227,18 +227,18 @@ export function Calendars({ title, first, one, two, last }: { title: string; fir
             <p>{two.b}</p>
           </Reveal>
         </div>
-        {/* NOT YET APPROVED: the slider's two lines of wording. */}
+        {/* Slider wording approved by Claudette 18 Dec 2026: groups of up to 20, bigger on request. */}
         <div className="dev-cal__people">
           <label htmlFor="team-size" className="dev-cal__ask">How many people in your team?</label>
-          <input id="team-size" type="range" min={1} max={48} value={people} onChange={(e) => setPeople(Number(e.target.value))} />
+          <input id="team-size" type="range" min={6} max={100} value={people} onChange={(e) => setPeople(Number(e.target.value))} />
           <div className="dev-cal__dots" aria-hidden="true">
             {Array.from({ length: groups }, (_, g) => (
               <motion.span key={g} className="dev-cal__group" layout initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
-                {Array.from({ length: Math.min(6, people - g * 6) }, (_, k) => <span key={k} />)}
+                {Array.from({ length: Math.min(20, people - g * 20) }, (_, k) => <span key={k} />)}
               </motion.span>
             ))}
           </div>
-          <p className="dev-cal__answer" aria-live="polite"><strong>{people}</strong> {people === 1 ? 'person' : 'people'}, so <strong>{groups}</strong> {groups === 1 ? 'group' : 'groups'} of up to six.</p>
+          <p className="dev-cal__answer" aria-live="polite"><strong>{people}</strong> people, so <strong>{groups}</strong> {groups === 1 ? 'group' : 'groups'} of up to 20. Bigger groups work too.</p>
         </div>
         <p className="dev-cal__last"><strong>{last.h}</strong> {last.b}</p>
       </div>
@@ -332,6 +332,7 @@ export function TwoOfUs({ title, people }: { title: string; people: DevItem[] })
           {people.map((p, i) => (
             <Reveal key={p.h} delay={i * 0.12} className={`dev-two__one dev-two__one--${i}`}>
               <span className="dev-two__name">{p.h}</span>
+              {p.tag && <span className="dev-two__role">{p.tag}</span>}
               <p>{p.b}</p>
             </Reveal>
           ))}

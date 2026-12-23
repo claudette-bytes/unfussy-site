@@ -89,15 +89,17 @@ export default function Hero() {
 
           <Reveal delay={0.55} className="hero__subwrap">
             <p className="hero__sub">We teach you AI. We train your team. We build the automations that give you your time back.</p>
+            <p className="hero__where">AI consultants and trainers, worldwide from the lovely Northern Beaches of Sydney.</p>
           </Reveal>
 
           <Reveal delay={0.85} className="hero__actions">
             <Magnetic>
-              <WipeLink to="/#pull-up-a-chair" className="btn">Pull up a chair</WipeLink>
+              <WipeLink to="/corporate" className="btn">Train my team</WipeLink>
             </Magnetic>
             <Magnetic>
-              <WipeLink to="/courses" className="btn btn--ghost">See the courses</WipeLink>
+              <WipeLink to="/builds" className="btn btn--ghost">Build it for me</WipeLink>
             </Magnetic>
+            <WipeLink to="/courses" className="hero__also">or come to a course</WipeLink>
           </Reveal>
 
           <Reveal delay={0.5} pop tilt={-3} className="hero__cardwrap">

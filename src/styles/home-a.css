@@ -66,3 +66,9 @@
 .home section[data-tint='var(--sea)'] { background: var(--sea); }
 .home section[data-tint='var(--clay)'] { background: var(--clay); }
 .foot-brand .logo svg { display: none; }
+
+/* 18 Dec 2026: the where line under the headline, the course link under the two buttons, and the dates band. */
+.home .hero__where { margin: 14px 0 0; font-size: 1.05rem; color: var(--soft); max-width: 36ch; }
+.home .hero__actions { flex-wrap: wrap; align-items: center; }
+.home .hero__also { flex-basis: 100%; margin-top: 4px; font-size: 1.05rem; color: var(--sea); text-decoration: underline; text-underline-offset: 3px; }
+.home .home-dates { background: var(--paper); padding: clamp(56px, 8vw, 96px) 0; }

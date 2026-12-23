@@ -20,6 +20,8 @@ export function AppRoutes() {
         <Route path="builds" element={<SitePage path="builds" />} />
         <Route path="corporate" element={<SitePage path="corporate" />} />
         <Route path="membership" element={<SitePage path="membership" />} />
+        <Route path="cairns" element={<SitePage path="cairns" />} />
+        <Route path="northern-beaches" element={<SitePage path="northern-beaches" />} />
         <Route path="courses/your-first-ai" element={<SitePage path="courses/your-first-ai" />} />
         <Route path="courses/agents-and-automations" element={<SitePage path="courses/agents-and-automations" />} />
         <Route path="courses/put-ai-to-work" element={<SitePage path="courses/put-ai-to-work" />} />

@@ -1,7 +1,6 @@
 import { Reveal } from './Reveal'
 import { Bobble } from './Bobble'
 import { WipeLink } from './PageWipe'
-import Dates from './Dates'
 import { Contours } from './Contours'
 import { MoveGradient } from './MoveGradient'
 import { Hl } from './Hl'
@@ -68,7 +67,6 @@ export default function WhatWeDoPreview() {
           </Reveal>
         </div>
 
-        <Dates />
       </div>
     </section>
   )

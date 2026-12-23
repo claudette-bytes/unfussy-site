@@ -28,7 +28,7 @@ export const courses: Course[] = [
   {
     "slug": "put-ai-to-work",
     "title": "Put AI to Work",
-    "blurb": "A full day. Learn it, build it, leave with it working.",
+    "blurb": "For anyone ready to set AI up across their whole business. A full day of more detailed material, with your own dashboard by 4pm.",
     "facts": [
       "9am to 4pm, $799",
       "Lunch is included"

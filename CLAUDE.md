@@ -215,3 +215,19 @@ Claudette chose A from the home page review (B, "the kitchen table", is hers to 
 - Pictures served as WebP (public/images/*.webp), the two hero photos with phone and computer sizes.
 - Still to come: proof near the top (needs Claudette's quotes and numbers) and the Instagram strip (needs the Meta app).
 - Old copies in `scratch/replaced-2026-12-01`.
+
+## Search and AI answers, 18 December 2026
+
+Claudette: Unfussy are AI consultants and AI trainers, and the site must be found for both in Google and in AI answers.
+- `Seo.tsx`: the organisation is marked up as a professional service, with Sydney's Northern Beaches, Sydney and Australia as areas served (`AREAS`, also used by service pages), topics it knows, Facebook added, founders with roles, and four services (AI consulting, automation builds, team training, courses).
+- `public/llms.txt`: a plain summary of Unfussy, courses and pages for AI assistants, built only from facts already on the site.
+- Wording drafts waiting for approval are in `drafts/seo-aeo-wording-2026-12-18.md`: titles and descriptions with "AI consultants" and "AI trainers", a line under the home headline, bios (needs Bel's surname and both LinkedIn links), home questions and answers, a possible named consulting offer, and the past membership opening date.
+
+## Local pages, bios and reviews, 18 December 2026 (evening)
+
+Approved by Claudette in a side chat. Keep as is.
+- About: even bios for Claudette Good and Bel Roets, each with a role line under the handwritten name (`tag` on the item, `.dev-two__role`). No personal LinkedIn links anywhere, in the page or the markup.
+- New local pages in pages.json, not in the menu, linked from the footer: `/cairns` (training first, "the old-fashioned way", Claudette's Tropical North Queensland story, answers "Why pay when there are free AI courses?") and `/northern-beaches`. Cairns is in the markup's areas served. The Northern Beaches page types its course dates into the wording, so change it when a Beaches date moves.
+- Cairns courses moved to Tuesday 9 March 2027: Your First AI 9 to 12, Agents & Automations 1 to 4, wait list until the Stripe links come from the Courses session.
+- Footer line: "Worldwide from the lovely Northern Beaches of Sydney, with courses in Cairns too."
+- "In their words" sections hold Google reviews, used with each person's yes: Anna, Artist and Casey, Spain travel specialist on Builds; Casey's workshop lines on Your First AI. No review markup (Google does not allow a business to mark up its own reviews).

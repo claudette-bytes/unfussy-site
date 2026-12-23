@@ -4,6 +4,7 @@ import StatementPreview from '../components/StatementPreview'
 import Calculator from '../components/Calculator'
 import Membership from '../components/Membership'
 import PullUpAChair from '../components/PullUpAChair'
+import Dates from '../components/Dates'
 import { Seo } from '../components/Seo'
 
 // The home page. On 22 November 2026 Claudette called the /preview version "spot on",
@@ -12,8 +13,8 @@ export default function Home() {
   return (
     <div className="home preview">
       <Seo
-        title="Unfussy AI | AI training and automation for small business, Sydney"
-        description="AI training, team workshops and automation builds for small businesses without an IT team. Unfussy AI, based on Sydney's Northern Beaches."
+        title="AI consultants and AI trainers for small business, Sydney | Unfussy AI"
+        description="Unfussy AI are AI consultants and trainers for small business. Team training, AI courses and automations built for you, worldwide from Sydney's Northern Beaches."
         path="/"
         schema={[{ '@type': 'WebSite', name: 'Unfussy AI', url: 'https://unfussy.ai', inLanguage: 'en-AU' }]}
       />
@@ -21,6 +22,10 @@ export default function Home() {
       <WhatWeDoPreview />
       <StatementPreview />
       <Calculator bg />
+      {/* Dates moved below the calculator, Claudette 18 Dec 2026, so the top leads with team training and builds. */}
+      <section className="band home-dates" data-tint="var(--paper)">
+        <div className="wrap"><Dates /></div>
+      </section>
       <Membership />
       <PullUpAChair bg />
     </div>

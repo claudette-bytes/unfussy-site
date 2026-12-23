@@ -10,7 +10,7 @@ import { Countdown } from './Countdown'
 
 // Coming soon block. Wording from the Membership page, approved by Claudette 22 November 2026.
 const MEMBERSHIP = {
-  heading: ['The Unfussy community.', 'Opening Tuesday 15 December.'],
+  heading: ['The Unfussy community.', 'Opening Friday 22 January.'],
   text: 'A home for small business owners who are short on time and want to keep getting better with AI.',
   cta: 'Join the wait list',
   list: ['Ten minute lessons', 'Prompts and skills, ready to copy', 'A room full of small business owners'],

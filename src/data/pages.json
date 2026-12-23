@@ -32,6 +32,20 @@
     "long": false
    },
    {
+    "type": "rows",
+    "bg": "W",
+    "title": "In their words",
+    "items": [
+     {
+      "h": "Casey, Spain travel specialist",
+      "b": "“I have now attended 3 workshops with Unfussy AI, and every single one was mind-blowing. I learnt so much, they were so practical and everything was explained so clearly.”"
+     }
+    ],
+    "cols": 1,
+    "side": "top",
+    "hand": null
+   },
+   {
     "type": "glance",
     "bg": "W",
     "cols": [
@@ -121,17 +135,6 @@
     ],
     "rows": [
      {
-      "date": "Tue 12 Jan 2027",
-      "time": "9am to 12pm",
-      "venue": "Cairns, venue to be confirmed",
-      "price": "$199",
-      "note": "",
-      "cta": "Join the waitlist",
-      "href": "https://buy.stripe.com/eVqcMY6al6fUacL5rd3ZK0g",
-      "start": "2027-01-12T09:00:00+10:00",
-      "end": "2027-01-12T12:00:00+10:00"
-     },
-     {
       "date": "Thu 11 Feb 2027",
       "time": "9am to 12pm",
       "venue": "Bangalley Bar, Avalon Beach SLSC",
@@ -152,6 +155,17 @@
       "href": "https://buy.stripe.com/4gM14gbuF9s60CbaLx3ZK0v",
       "start": "2027-03-02T19:00:00+11:00",
       "end": "2027-03-02T21:00:00+11:00"
+     },
+     {
+      "date": "Tue 9 Mar 2027",
+      "time": "9am to 12pm",
+      "venue": "Cairns, venue to be confirmed",
+      "price": "$199",
+      "note": "",
+      "cta": "Book",
+      "href": "https://buy.stripe.com/bJeeV6gOZbAe2Kj7zl3ZK0G",
+      "start": "2027-03-09T09:00:00+10:00",
+      "end": "2027-03-09T12:00:00+10:00"
      },
      {
       "date": "Thu 18 Mar 2027",
@@ -373,6 +387,17 @@
       "end": "2027-02-11T16:00:00+11:00"
      },
      {
+      "date": "Tue 9 Mar 2027",
+      "time": "1pm to 4pm",
+      "venue": "Cairns, venue to be confirmed",
+      "price": "$349",
+      "note": "",
+      "cta": "Book",
+      "href": "https://buy.stripe.com/8x28wI6alawadoX5rd3ZK0I",
+      "start": "2027-03-09T13:00:00+10:00",
+      "end": "2027-03-09T16:00:00+10:00"
+     },
+     {
       "date": "Tue 16 Mar 2027",
       "time": "7pm to 9pm",
       "venue": "Online, replay included",
@@ -480,7 +505,7 @@
  {
   "path": "courses/put-ai-to-work",
   "title": "Put AI to Work | Full day AI course for business, Sydney CBD and Manly",
-  "description": "Put AI to Work is a full day AI course for business from Unfussy AI. Sydney CBD and Manly, 9am to 4pm, $799, lunch included. Bring your laptop.",
+  "description": "Put AI to Work is a full day AI course for business owners ready to set AI up across their whole business. More detailed than our short courses. Sydney CBD and Manly, 9am to 4pm, $799, lunch included.",
   "kind": "course",
   "name": "Put AI to Work",
   "sections": [
@@ -496,7 +521,7 @@
       "t": "Work"
      }
     ],
-    "statement": "A full day. Learn it, build it, leave with it working.",
+    "statement": "For anyone ready to set AI up across their whole business. A full day of more detailed material. Learn it, build it, leave with it working.",
     "cta": "Book a date",
     "price": "9am to 4pm, $799. Lunch is included.",
     "hand": "start here",
@@ -681,6 +706,10 @@
      {
       "q": "Do I need the basics first?",
       "a": "Come as you are. If you can write a text message, you're qualified."
+     },
+     {
+      "q": "How is this different from Your First AI and Agents & Automations?",
+      "a": "Those are short sessions, each on one part. Put AI to Work is a full day with more detailed material. Your business set up in your AI, your email, calendar and files connected, a skill in your own voice, and real work on a schedule, with your own dashboard by 4pm."
      },
      {
       "q": "Is my information safe?",
@@ -905,8 +934,8 @@
  },
  {
   "path": "corporate",
-  "title": "AI training for teams and workplaces | Unfussy AI, Sydney and Australia wide",
-  "description": "AI training for teams and workplaces, built around the work your people do every day. Unfussy AI trains teams in Sydney and across Australia.",
+  "title": "Corporate AI training for teams | Sydney and worldwide | Unfussy AI",
+  "description": "Friendly, hands-on AI training for teams of 6 or more. We come to your workplace, or run it online, and show your team how to hand everyday jobs to AI.",
   "kind": "service",
   "name": "AI training for teams",
   "sections": [
@@ -919,10 +948,10 @@
      },
      {
       "hl": true,
-      "t": "your team"
+      "t": "your whole team"
      }
     ],
-    "statement": "We come to you, or run it online, and teach your people to put AI to work on the jobs they already do.",
+    "statement": "Training tailored to your business. We come to your workplace, or run it online, and show your people how to hand the everyday jobs to AI. No tech talk, just their own work, done faster.",
     "cta": "Pull up a chair",
     "price": null,
     "hand": "tell us about your team",
@@ -934,8 +963,8 @@
    {
     "type": "band",
     "bg": "SEA",
-    "big": "Most of the teams we train run without an IT department.",
-    "small": "We're the AI people they call.",
+    "big": "Built for teams of 6, 26 or more.",
+    "small": "Everyone gets hands-on help, whatever they know today.",
     "flip": false
    },
    {
@@ -945,19 +974,19 @@
     "items": [
      {
       "h": "We start with a chat.",
-      "b": "How your business runs, and where the time goes. Then we shape the training to fit."
+      "b": "How your team works and where the time goes. Then we tailor the training to your business, your tools and your jobs."
      },
      {
-      "h": "Format one, two sessions a week apart.",
-      "b": "About two and a half hours each, with time between to try things on real work. Small groups of up to six, so everyone gets hands-on help. You finish with a written report on where AI can take more work off your team next."
+      "h": "The workshop series.",
+      "b": "Two sessions a week apart, about two and a half hours each. Your team tries it on real work in between, and you finish with a short report on where AI can help next."
      },
      {
-      "h": "Format two, a training day at your place.",
-      "b": "Your whole team in one room for a course run just for your business, built around your own work."
+      "h": "The training day.",
+      "b": "Your whole team together for a day built around your own work. Everyone leaves having done real jobs from their own week."
      },
      {
-      "h": "A monthly check-in, if you'd like one.",
-      "b": "It keeps the momentum going."
+      "h": "Then we stay close.",
+      "b": "After the training we run a drop-in session, so your team can bring any questions once they've had a go. Everyone we train also gets three months free in the Unfussy community, with ten minute lessons and prompts ready to copy. A monthly check-in too, if you'd like one."
      }
     ],
     "cols": 2,
@@ -985,16 +1014,24 @@
     "title": "Got questions?",
     "items": [
      {
-      "q": "How much is it?",
-      "a": "Every team is different, so every quote is too. Tell us about yours and we'll come back to you within 24 hours."
+      "q": "How much does AI training for a team cost?",
+      "a": "Every session is tailored to your business, so every quote is made for yours. It depends on how many people, which format, and how much we build around your own work. As a guide, it's $895 a person, for teams of 6 or more. Tell us about your team and we'll come back to you within 24 hours."
+     },
+     {
+      "q": "Does my team need to know anything about AI first?",
+      "a": "Not a thing. We start from wherever each person is, and nobody gets left behind. No silly questions here."
      },
      {
       "q": "Where do you run it?",
-      "a": "At your workplace or online, anywhere in Australia."
+      "a": "At your workplace or online, worldwide from the lovely Northern Beaches of Sydney."
      },
      {
-      "q": "We have more than six people.",
-      "a": "Lovely. We run more than one group."
+      "q": "What if we have a big team?",
+      "a": "Lovely. We run as many groups as you need, so everyone gets hands-on help."
+     },
+     {
+      "q": "What happens after the training?",
+      "a": "We come back for a drop-in session to answer your team's questions, and everyone gets three months free in the Unfussy community to keep learning."
      },
      {
       "q": "Do we need anything set up first?",
@@ -1015,8 +1052,8 @@
  },
  {
   "path": "builds",
-  "title": "AI automation and custom AI agents for small business | Unfussy AI",
-  "description": "AI automation and custom AI agents for small businesses without an IT team. Unfussy AI builds it, trains your team, and can manage it for you.",
+  "title": "AI consultants for small business | Automations and AI agents | Unfussy AI",
+  "description": "AI consultants who build automations and AI agents for businesses without an IT team. We build it, train your team, and look after it with a care plan. Worldwide from Sydney's Northern Beaches.",
   "kind": "service",
   "name": "AI automations and agents",
   "sections": [
@@ -1032,7 +1069,7 @@
       "t": "your business"
      }
     ],
-    "statement": "We're the AI people for small businesses that run without an IT team.",
+    "statement": "We're the AI consultants for businesses that run without an IT team. We build it, teach you to run it, and look after it.",
     "cta": "Pull up a chair",
     "price": null,
     "hand": "tell us what's eating your week",
@@ -1044,9 +1081,49 @@
    {
     "type": "band",
     "bg": "CLAY",
-    "big": "Automations and agents made around how your business already runs.",
-    "small": "Every business is different, so every build is quoted to fit.",
+    "big": "Made around how your business already runs.",
+    "small": "Every business is different, so every build is tailored to yours.",
     "flip": true
+   },
+   {
+    "type": "rows",
+    "bg": "W",
+    "title": "Is this you?",
+    "items": [
+     {
+      "h": "The same jobs eat your week.",
+      "b": "Emails, quotes, bookings, chasing. You know there's a better way."
+     },
+     {
+      "h": "You're busy, not techy.",
+      "b": "You want it working, not a new hobby."
+     },
+     {
+      "h": "You want it done properly.",
+      "b": "Built once, around your business, and looked after."
+     }
+    ],
+    "cols": 2,
+    "side": "top",
+    "hand": null
+   },
+   {
+    "type": "rows",
+    "bg": "W",
+    "title": "In their words",
+    "items": [
+     {
+      "h": "Anna, Artist",
+      "b": "“Such an incredible coaching experience to take me from zero clues to zero stress. The automations in my business are life changing, especially the connectors help and social media dashboard.”"
+     },
+     {
+      "h": "Casey, Spain travel specialist",
+      "b": "“I have now attended 3 workshops with Unfussy AI, and every single one was mind-blowing. I learnt so much, they were so practical and everything was explained so clearly. I am now midway through a project to completely overhaul the entire backend of my business and again, every step of the way has been incredibly smooth.”"
+     }
+    ],
+    "cols": 2,
+    "side": "top",
+    "hand": null
    },
    {
     "type": "steps",
@@ -1081,26 +1158,12 @@
    {
     "type": "rows",
     "bg": "SEA",
-    "title": "What you can count on",
+    "title": "We look after it for you",
     "items": [
      {
-      "h": "It's yours.",
-      "b": "Once the build is paid for, you own it."
+      "h": "",
+      "b": "Every build can come with a care plan."
      },
-     {
-      "h": "You're trained to run it.",
-      "b": "Every build comes with a training session."
-     }
-    ],
-    "cols": 2,
-    "side": "top",
-    "hand": null
-   },
-   {
-    "type": "rows",
-    "bg": "SEA",
-    "title": "We can manage it for you",
-    "items": [
      {
       "h": "",
       "b": "Once your build is running, the care plan keeps it that way."
@@ -1125,6 +1188,24 @@
     "cols": 2,
     "side": "right",
     "hand": "the care plan"
+   },
+   {
+    "type": "rows",
+    "bg": "SEA",
+    "title": "What you can count on",
+    "items": [
+     {
+      "h": "It's yours.",
+      "b": "Once the build is paid for, you own it."
+     },
+     {
+      "h": "You're trained to run it.",
+      "b": "Every build comes with a training session."
+     }
+    ],
+    "cols": 2,
+    "side": "top",
+    "hand": null
    },
    {
     "type": "rows",
@@ -1168,12 +1249,16 @@
     "title": "Got questions?",
     "items": [
      {
-      "q": "How much is it?",
-      "a": "Every build is quoted to fit. Tell us about yours and we'll come back to you within 24 hours."
+      "q": "How much does an AI build cost?",
+      "a": "Every quote is made for your business. We look at what needs connecting, how your work flows from one step to the next, and what you'd like it to do, then price it to fit. As a guide, a single automation, like enquiries followed up on their own, starts from $6,000. A build that runs a whole part of your business, joining up your inbox, bookings and accounts, starts from $15,000. Software and AI running costs, like your Claude or Zapier plan, are paid separately, and your quote shows what they come to. Tell us about yours and we'll come back to you within 24 hours."
      },
      {
       "q": "How long does a build take?",
       "a": "Most builds run two to three months from go-ahead to go-live."
+     },
+     {
+      "q": "What's a care plan?",
+      "a": "It keeps your build running as your apps and tools change. Small changes each month, a monthly check-in, and a reply within one business day. It runs for at least three months, then month to month."
      },
      {
       "q": "What happens after handover?",
@@ -1182,6 +1267,14 @@
      {
       "q": "Do I need to be technical?",
       "a": "Come as you are. We handle the tech and explain it in plain words."
+     },
+     {
+      "q": "Rather learn to build it yourself?",
+      "a": "Lovely. Agents & Automations shows you how to hand real work to AI in an afternoon. Put AI to Work goes further, a full day setting AI up across your whole business. Both are on our courses page."
+     },
+     {
+      "q": "Where do you work?",
+      "a": "Worldwide from the lovely Northern Beaches of Sydney. We meet in person or online, whatever suits you."
      }
     ],
     "flip": true
@@ -1198,7 +1291,7 @@
  },
  {
   "path": "about",
-  "title": "About Unfussy AI | Bel and Claudette, Northern Beaches Sydney",
+  "title": "About Unfussy AI | Bel Roets and Claudette Good, AI consultants and trainers, Sydney",
   "description": "Unfussy AI is Bel and Claudette, two business owners on Sydney's Northern Beaches who teach AI in plain words and build automations for small business.",
   "kind": "about",
   "name": "About Unfussy AI",
@@ -1242,11 +1335,13 @@
     "items": [
      {
       "h": "Claudette",
-      "b": "Claudette's home ground is organisation, operations and small business. She has owned a few businesses of one to five people, so she knows the day to day grunt work from the inside. And she loves watching an efficient plan come together."
+      "tag": "Claudette Good, co-founder, AI consultant and trainer",
+      "b": "Claudette has spent more than 20 years in small business, owning one and two person businesses, so she knows the daily grind from the inside. The 10pm invoicing, the juggle of running it all, and the hunt for a real work life balance. From planning weddings in Tropical North Queensland to selling luxury homes on the Northern Beaches, she gets the hustle. At Unfussy she finds the efficiencies and the clear path to get you moving, builds it, and teaches you to run it with confidence."
      },
      {
       "h": "Bel",
-      "b": "Bel brings the tech and customer experience know-how. She also owns Trusst AI, where she helps contact centres put AI to work in their customer conversations. She has spent years bringing AI into enterprise-level businesses, and she uses AI agents every day herself."
+      "tag": "Bel Roets, co-founder, AI consultant and trainer",
+      "b": "Bel has more than 30 years of leadership in global organisations, specialising in customer experience and contact centres. She co-founded Quality Connex, has led large customer experience programmes, and owns Trusst AI, where she helps contact centres put AI to work in their customer conversations. She knows what big teams need to get AI working, from the boardroom to the front line. At Unfussy she brings that big business know-how to teams of every size, in plain words."
      }
     ],
     "cols": 2,
@@ -1293,9 +1388,235 @@
   ]
  },
  {
+  "path": "northern-beaches",
+  "title": "AI training Northern Beaches | Courses, team training and AI consultants | Unfussy AI",
+  "description": "AI courses, team training and automation builds on Sydney's Northern Beaches, from Bel and Claudette. Courses in Avalon, Dee Why, Manly and Mona Vale. In person, in plain words.",
+  "kind": "service",
+  "name": "AI training on the Northern Beaches",
+  "sections": [
+   {
+    "type": "hero",
+    "h1": [
+     {
+      "hl": false,
+      "t": "AI training on the"
+     },
+     {
+      "hl": true,
+      "t": "Northern Beaches"
+     }
+    ],
+    "statement": "We live here, we work here, and our courses run here. Bel and Claudette teach AI in plain words and build the automations that give you your time back, from Avalon to Manly and everywhere in between.",
+    "cta": "See the courses",
+    "price": null,
+    "hand": "see you at the beach",
+    "align": "left",
+    "href": "/courses",
+    "countdown": false,
+    "long": true
+   },
+   {
+    "type": "prose",
+    "bg": "W",
+    "title": "Our courses, close to home",
+    "paras": [
+     "Your First AI and Agents & Automations run on the same day, morning and afternoon, at Bangalley Bar in Avalon on Thursday 11 February, Dee Why on Thursday 18 March and Manly on Thursday 20 May 2027.",
+     "Put AI to Work, the full day, comes to Manly on Thursday 4 March and Thursday 19 August. DIY PA has morning sessions in Avalon on Thursday 8 April and Mona Vale on Thursday 5 August, with little ones welcome."
+    ],
+    "side": "left"
+   },
+   {
+    "type": "rows",
+    "bg": "W",
+    "title": "Why local helps",
+    "items": [
+     {
+      "h": "We're around the corner.",
+      "b": "Coffee in Avalon or a catch-up in Manly, whatever suits you."
+     },
+     {
+      "h": "We know the businesses here.",
+      "b": "Cafes, trades, health, real estate, retail and the rest."
+     },
+     {
+      "h": "We turn up.",
+      "b": "Team training at your place, in person."
+     },
+     {
+      "h": "We stay close.",
+      "b": "A drop-in session afterwards, and three months in the Unfussy community."
+     }
+    ],
+    "cols": 2,
+    "side": "top",
+    "hand": null
+   },
+   {
+    "type": "band",
+    "bg": "SEA",
+    "big": "Train your whole team, without leaving the Beaches.",
+    "small": "For teams of 6, 26 or more, built around your own work. As a guide, $895 a person.",
+    "flip": false
+   },
+   {
+    "type": "faq",
+    "bg": "W",
+    "title": "Got questions?",
+    "items": [
+     {
+      "q": "Do you run AI courses on the Northern Beaches?",
+      "a": "Yes. Our courses run in Avalon, Dee Why, Manly and Mona Vale, with dates through 2027 on our courses page."
+     },
+     {
+      "q": "Can you train our team at our office?",
+      "a": "Yes. We come to you anywhere on the Northern Beaches and across Sydney, for teams of 6, 26 or more. As a guide, it's $895 a person."
+     },
+     {
+      "q": "Can you build automations for a Northern Beaches business?",
+      "a": "Yes. We build automations and AI agents made for your business, and we're happy to meet in person along the way. Our builds page has more."
+     },
+     {
+      "q": "Where are you based?",
+      "a": "Sydney's Northern Beaches, working worldwide, with courses in Cairns too."
+     }
+    ],
+    "flip": false
+   },
+   {
+    "type": "closer",
+    "bg": "SEA",
+    "text": "Let's have a chat about your business.",
+    "cta": "Pull up a chair",
+    "small": "Tell us what's eating your week. We'll come back to you within 24 hours.",
+    "href": "#chair"
+   }
+  ]
+ },
+ {
+  "path": "cairns",
+  "title": "AI training in Cairns | Team training and AI courses, in person | Unfussy AI",
+  "description": "AI training in Cairns from Claudette, who ran three small businesses in Tropical North Queensland. Team training at your place, AI courses, and real follow-up. In person, in plain words.",
+  "kind": "service",
+  "name": "AI training in Cairns",
+  "sections": [
+   {
+    "type": "hero",
+    "h1": [
+     {
+      "hl": false,
+      "t": "AI training in Cairns,"
+     },
+     {
+      "hl": true,
+      "t": "the old-fashioned way"
+     }
+    ],
+    "statement": "Claudette ran three small businesses in Tropical North Queensland, so she knows how business works up here. We turn up, learn how you run things, and teach your team to hand the everyday jobs to AI. Real people, real service, in plain words.",
+    "cta": "Pull up a chair",
+    "price": null,
+    "hand": "come and say hello",
+    "align": "left",
+    "href": "#chair",
+    "countdown": false,
+    "long": true
+   },
+   {
+    "type": "prose",
+    "bg": "W",
+    "title": "She's been where you are",
+    "paras": [
+     "Weddings across the Far North, sporting events, and a small hire business on the side. Busy seasons, quiet seasons, and the 10pm invoicing in between. Claudette knows the juggle, and she knows how much a few hours back each week can change."
+    ],
+    "side": "right"
+   },
+   {
+    "type": "rows",
+    "bg": "W",
+    "title": "How we work up here",
+    "items": [
+     {
+      "h": "We turn up.",
+      "b": "In person, at your place."
+     },
+     {
+      "h": "You talk to us.",
+      "b": "Never a call centre or a chatbot."
+     },
+     {
+      "h": "We learn your business first.",
+      "b": "How you run things, before we teach a thing."
+     },
+     {
+      "h": "We come back.",
+      "b": "A drop-in session to answer the questions that come up later."
+     },
+     {
+      "h": "You're never stuck.",
+      "b": "Three months in the Unfussy community, free for everyone we train."
+     }
+    ],
+    "cols": 2,
+    "side": "top",
+    "hand": null
+   },
+   {
+    "type": "band",
+    "bg": "SEA",
+    "big": "Train your whole team, at your place.",
+    "small": "For teams of 6, 26 or more, built around your own work. Tourism, hospitality, health, trades, whatever you do. As a guide, $895 a person.",
+    "flip": false
+   },
+   {
+    "type": "prose",
+    "bg": "W",
+    "title": "Our courses come to Cairns",
+    "paras": [
+     "Tuesday 9 March 2027, venue to be confirmed. Your First AI runs in the morning, three hours on your own laptop getting AI set up properly the first time. Agents & Automations runs in the afternoon, where AI starts doing the jobs for you. Come to one, or stay for both. Book on either course page."
+    ],
+    "side": "left"
+   },
+   {
+    "type": "faq",
+    "bg": "W",
+    "title": "Got questions?",
+    "items": [
+     {
+      "q": "Do you run AI training in Cairns?",
+      "a": "Yes. Team training at your workplace, plus Your First AI and Agents & Automations in Cairns on Tuesday 9 March 2027. Claudette comes up in person."
+     },
+     {
+      "q": "Why pay when there are free AI courses?",
+      "a": "Free courses are a great start. Ours is one morning on your own business, your own work and your own laptop, with a drop-in session afterwards and three months of help in the community."
+     },
+     {
+      "q": "How much is team training in Cairns?",
+      "a": "Every session is tailored to your business, so every quote is made for yours. As a guide, it's $895 a person, for teams of 6 or more. Tell us about your team and we'll come back to you within 24 hours."
+     },
+     {
+      "q": "Can you build something for our business too?",
+      "a": "Yes. We build automations and AI agents for businesses anywhere, and work on them with you online. Our builds page has more."
+     },
+     {
+      "q": "Where are you based?",
+      "a": "Worldwide from the lovely Northern Beaches of Sydney, with courses in Cairns too. Claudette's Tropical North Queensland roots run deep."
+     }
+    ],
+    "flip": false
+   },
+   {
+    "type": "closer",
+    "bg": "SEA",
+    "text": "Let's have a chat about your business.",
+    "cta": "Pull up a chair",
+    "small": "Tell us what's eating your week. We'll come back to you within 24 hours.",
+    "href": "#chair"
+   }
+  ]
+ },
+ {
   "path": "membership",
   "title": "Unfussy AI membership | AI community for small business",
-  "description": "The Unfussy AI membership is a community for small business owners. Ten minute AI lessons, prompts and skills. Opens 15 December 2026, $19 a month.",
+  "description": "The Unfussy AI membership is a community for small business owners. Ten minute AI lessons, prompts and skills. Opens 22 January 2027, $19 a month.",
   "kind": "membership",
   "name": "Unfussy AI membership",
   "sections": [
@@ -1311,7 +1632,7 @@
       "t": "community"
      }
     ],
-    "statement": "Opening Tuesday 15 December. A home for small business owners who are short on time and want to keep getting better with AI.",
+    "statement": "Opening Friday 22 January. A home for small business owners who are short on time and want to keep getting better with AI.",
     "cta": "Join the wait list",
     "price": "Opening price. $19 a month.",
     "hand": "get in early",
