@@ -167,18 +167,16 @@
       "date": "Tue 9 Mar 2027",
       "time": "9am to 12pm",
       "venue": "Cairns, venue to be confirmed",
-      "price": "$149",
-      "note": "Early bird until 31 January, then $199",
+      "price": "$199",
+      "note": "",
       "cta": "Book",
-      "href": "https://buy.stripe.com/bJeeV6gOZbAe2Kj7zl3ZK0G?prefilled_promo_code=EARLYCAIRNS",
+      "href": "https://buy.stripe.com/bJeeV6gOZbAe2Kj7zl3ZK0G",
       "start": "2027-03-09T09:00:00+10:00",
       "end": "2027-03-09T12:00:00+10:00",
-      "earlyUntil": "2027-01-31",
-      "fullPrice": "$199",
       "both": {
-       "price": "$429",
+       "price": "$499",
        "fullPrice": "$499",
-       "href": "https://buy.stripe.com/28EaEQ9mx47M0Cbf1N3ZK0H?prefilled_promo_code=EARLYCAIRNSBOTH"
+       "href": "https://buy.stripe.com/28EaEQ9mx47M0Cbf1N3ZK0H"
       }
      },
      {
@@ -425,18 +423,16 @@
       "date": "Tue 9 Mar 2027",
       "time": "1pm to 4pm",
       "venue": "Cairns, venue to be confirmed",
-      "price": "$299",
-      "note": "Early bird until 31 January, then $349",
+      "price": "$349",
+      "note": "",
       "cta": "Book",
-      "href": "https://buy.stripe.com/8x28wI6alawadoX5rd3ZK0I?prefilled_promo_code=EARLYCAIRNS",
+      "href": "https://buy.stripe.com/8x28wI6alawadoX5rd3ZK0I",
       "start": "2027-03-09T13:00:00+10:00",
       "end": "2027-03-09T16:00:00+10:00",
-      "earlyUntil": "2027-01-31",
-      "fullPrice": "$349",
       "both": {
-       "price": "$429",
+       "price": "$499",
        "fullPrice": "$499",
-       "href": "https://buy.stripe.com/28EaEQ9mx47M0Cbf1N3ZK0H?prefilled_promo_code=EARLYCAIRNSBOTH"
+       "href": "https://buy.stripe.com/28EaEQ9mx47M0Cbf1N3ZK0H"
       }
      },
      {

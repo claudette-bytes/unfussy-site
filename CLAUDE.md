@@ -238,7 +238,7 @@ Claudette asked for the Desktop copy and the GitHub copy to be made one. This is
 - Kept from the Desktop (18 December, evening): all wording, the Google reviews on Builds and Your First AI, the community opening on Friday 22 January 2027 and its countdown.
 - Kept from GitHub: `src/lib/live.ts` (early bird prices end on their own through `earlyUntil` and `fullPrice` in pages.json, finished dates drop off) and `src/components/Waitlist.tsx` (the community wait list form).
 - Left out: the extra reviews block on Home and Courses, because the reviews already sit on Builds and Your First AI.
-- Cairns, 9 March 2027, carries its early bird until 31 January (code EARLYCAIRNS). All 25 Book links checked against Stripe that day for price, product and code.
+- Cairns, 9 March 2027, has no early bird, because of the travel (Claudette, 23 December 2026). It is $199, $349, or $499 for both. All 25 Book links checked against Stripe that day for price, product and code.
 
 ## Two reviews and their fixes, 23 December 2026
 
