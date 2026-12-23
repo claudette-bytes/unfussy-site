@@ -3,8 +3,6 @@ import { sendForm } from '../lib/forms'
 import { Outlet, useLocation } from 'react-router-dom'
 import { Logo, LogoMark } from './Logo'
 import { WipeLink, WipeProvider } from './PageWipe'
-import { ScrollTint } from './ScrollTint'
-import { PageContours } from './PageContours'
 import { Social } from './Social'
 
 const NAV = [
@@ -135,8 +133,6 @@ export default function Layout() {
     <WipeProvider>
       <a className="skip" href="#main">Skip to content</a>
       <ScrollToHash />
-      <ScrollTint />
-      <PageContours />
       <Header />
       <main id="main">
         <Outlet />

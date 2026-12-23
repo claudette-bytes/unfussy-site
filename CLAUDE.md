@@ -250,3 +250,14 @@ Two separate reviewers (movement and look, then a customer's eye) swept the comb
 - Wait list form says it includes the newsletter, and Privacy says the same.
 - The side line (`PageThread.tsx`) is straight, fine and has no branches, and the line beside the steps is straight too (Claudette, 23 December: the squiggle "looks more kindy than fun"). Never bring the wobble back.
 - Waiting on Claudette: the layout, which she rates about 85%.
+
+## The big tidy and real photos, 23 December 2026 (evening)
+
+Claudette said yes to every idea from two designers, so the site stops looking AI-built. Old copies in `scratch/replaced-2026-12-23b`.
+- Every section has its own solid colour and a clean edge. The colour glide (`ScrollTint.tsx`), the side line (`PageThread.tsx`), pen arrows, contour lines, word-by-word fades and typing text are off the pages. Never bring them back.
+- The highlighter is only on "fuss." on the home page. Handwriting (`.hand--name`, name tags, the About names) is only for people's names, plus "lunch" on the train line. Headings sit left; centred only on the Agents & Automations top and the closing sections.
+- Real photos and footage only. The made-up portraits, lecture hall, armchair and kitchen pictures are no longer used on any live page (`/preview` aside). `room-back`, `room-wide` and `room-ocean` are the 30 July 2026 course at Bangalley Bar, cropped so guests are mostly seen from behind. `us-table` is Bel and Claudette. `video/laugh.mp4` (IMG_5049) and `video/avalon.mp4` are ours, silent, with a pause button (`Clip.tsx`).
+- The laughing clip holds the main spot on Home until Claudette's photo of the two of them dressed up at the beach arrives.
+- `Says.tsx` holds their exact words from the garden reel. `Monday.tsx` is the Hub's 6am email with test names and numbers only. Never put a real client in it.
+- "Ask Bel, ask Claudette" on Builds and Training signs the approved answers. Who signs which is a first guess (`SIGNED` in SitePage.tsx).
+- Not yet approved wording: "Our real Monday" and its two lines, "You'll speak AI by lunch", "What AI says / What it means", the photo captions.

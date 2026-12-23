@@ -259,7 +259,7 @@ export default function Calculator({ bg }: { bg?: boolean }) {
         <div className="help">
           <Reveal pop tilt={-3}>
             <Bobble className="help__card help__card--sea">
-              <ImageWipe src="/images/course-d.webp" alt="Arms in the air, the pile of admin finally done" tone="clay" className="help__img" ratio="16 / 9" />
+              <ImageWipe src="/images/room-back.webp" alt="Three guests on their laptops at one of our Avalon courses" tone="clay" className="help__img" ratio="16 / 9" />
               <h3>Learn to do it yourself</h3>
               <p>Come to a course and learn how to hand that job to AI yourself.</p>
               <WipeLink to="/courses" className="btn btn--small">See the courses</WipeLink>
@@ -267,7 +267,7 @@ export default function Calculator({ bg }: { bg?: boolean }) {
           </Reveal>
           <Reveal pop tilt={3} delay={0.12}>
             <Bobble className="help__card help__card--ink">
-              <ImageWipe src="/images/automation-e.webp" alt="Relaxing with a cup of tea while the laptop does the work" tone="sea" className="help__img" ratio="16 / 9" />
+              <ImageWipe src="/images/us-table.webp" alt="Bel and Claudette planning a build at the table" tone="sea" className="help__img" ratio="16 / 9" />
               <h3>Have us build it</h3>
               <p>Tell us what's eating your week. We build it around how you already work, so it runs on its own.</p>
               <WipeLink to="/#pull-up-a-chair" className="btn btn--small">Pull up a chair</WipeLink>

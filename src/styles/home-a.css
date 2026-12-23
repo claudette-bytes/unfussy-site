@@ -78,8 +78,22 @@
 .home section[data-tint='var(--paper)'] { color: var(--fg); --fg: var(--ink); --fg-soft: var(--soft); --accent: var(--sea); --line: var(--rule); --btn-bg: var(--sea); --btn-fg: var(--paper); }
 .home section:is([data-tint='var(--sea)'], [data-tint='var(--clay)']) { color: var(--fg); --fg: #ffffff; --fg-soft: rgba(255, 255, 255, .86); --accent: var(--sea-hl); --line: rgba(255, 255, 255, .3); --btn-bg: var(--paper); --btn-fg: var(--sea); }
 .home [data-tint][data-ahead] > * { opacity: 1 !important; }
-html[data-tone='dark'] main .home section[data-tint='var(--paper)'] .hand { color: var(--clay); }
 html main .home section[data-tint='var(--sea)'] .member__text .hand { color: var(--sea-hl); }
 .home .mcard__name { font-size: 2.1rem; white-space: nowrap; }
-html[data-tone='dark'] main .home .member .hl { background-image: linear-gradient(178deg, transparent 60%, var(--clay) 60%, var(--clay) 97%, transparent 97%); }
-html[data-tone='dark'] main .home section[data-tint='var(--paper)'] .hl { background-image: linear-gradient(178deg, transparent 63%, var(--clay) 63%, var(--clay) 99%, transparent 99%); }
+
+/* 23 December 2026: the two of you, for real, in place of the two made-up portraits. The highlighter stays on "fuss." only. */
+.home .hl, .home .member .hl { background-image: none; padding: 0; }
+.home .hero .hl { background-image: linear-gradient(176deg, transparent 50%, var(--clay) 50%, var(--clay) 92%, transparent 92%); padding: 0 .06em; }
+.hero__us { position: relative; rotate: 2deg; max-width: 480px; margin-left: auto; }
+.hero__us .clip { border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 5; }
+.hero__us .nametag { position: absolute; z-index: 3; }
+.hero__us .nametag:nth-of-type(1) { left: 6%; bottom: -22px; }
+.hero__us .nametag:nth-of-type(2) { right: 4%; top: -26px; }
+@media (max-width: 899px) { .hero__us { margin: 10px auto 26px; max-width: 420px; } }
+.home .statement--a { min-height: 56vh; }
+.hero__us .nametag:nth-of-type(2) { left: auto; right: 5%; top: auto; bottom: -22px; }
+.hero__us .clip__btn { right: 14px; top: 14px; bottom: auto; }
+@media (min-width: 900px) { .home .hero__photo-wrap { padding-top: 150px; margin-left: 0; } }
+.home .example--3 { border: 1.5px solid var(--sea); }
+.home .p-card--builds { justify-content: center; }
+.home .chair .hl, .home section .hl--anim { color: inherit; }

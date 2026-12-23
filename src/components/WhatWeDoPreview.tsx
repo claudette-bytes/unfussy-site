@@ -3,7 +3,6 @@ import { Bobble } from './Bobble'
 import { WipeLink } from './PageWipe'
 import { Contours } from './Contours'
 import { MoveGradient } from './MoveGradient'
-import { Hl } from './Hl'
 import { FlowLine } from './FlowLine'
 
 // Mixed card sizes and the flow line. Card wording approved by Claudette 21 November 2026.
@@ -21,21 +20,20 @@ export default function WhatWeDoPreview() {
       <div className="wrap">
         <Reveal>
           <h2>
-            Learn it with us, or have it <Hl>built for you</Hl>
+            Learn it with us, or have it built for you
           </h2>
         </Reveal>
 
         <div className="p-flow">
           <Reveal className="p-card p-card--training">
-            <div className="p-card__img"><img src="/images/training-f.webp" alt="Claudette teaching a room of people on their laptops" /></div>
+            <div className="p-card__img"><img src="/images/room-wide.webp" alt="Guests at high tables with laptops, Bel teaching at the front of the room" /></div>
             <div className="p-card__body">
-              <span className="hand">learn it</span>
               <h3>Training</h3>
               <p>AI courses and team training in plain words. Bring a real job from your week and we'll show you how AI handles it.</p>
+              <p className="shot__note">Bangalley Bar, Avalon Beach, 30 July 2026</p>
             </div>
           </Reveal>
           <Reveal delay={0.1} className="p-card p-card--builds">
-            <span className="hand">or hand it over</span>
             <h3>Builds</h3>
             <p>We're the AI people for small businesses that run without an IT team.</p>
           </Reveal>

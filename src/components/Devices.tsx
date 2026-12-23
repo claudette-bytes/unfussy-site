@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
-import { AnimatePresence, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react'
+import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react'
 import { Reveal } from './Reveal'
 
 // One idea per page, built from that page's own content (approved by Claudette, 23 November 2026).
@@ -88,57 +88,25 @@ export function Timeline({ title, hand, start, end, stops, kind, marker }: {
 }
 
 /* ------------------------------------------------------------------------------------------------
-   Agents & Automations: one real job is handed along, from you to your helper to done.
+   Agents & Automations: four steps on one straight line.
 ------------------------------------------------------------------------------------------------ */
-// NOT YET APPROVED: the job's label on the travelling card.
-const BATON_JOB = 'Friday: chase the unpaid invoices'
-export function Baton({ title, intro, stations, after }: { title: string; intro: DevItem; stations: DevItem[]; after?: string | null }) {
-  const narrow = useNarrow()
+export function Path({ title, intro, stations, after }: { title: string; intro: DevItem; stations: DevItem[]; after?: string | null }) {
+  const ref = useRef<HTMLOListElement>(null)
   const reduce = useReducedMotion()
-  const { ref, p } = useStickyProgress(narrow)
-  const path = useRef<SVGPathElement>(null)
-  const svg = useRef<SVGSVGElement>(null)
-  const [pos, setPos] = useState({ x: 0, y: 0 })
-  const [done, setDone] = useState(0)
-  const D = 'M 40 520 C 260 520 260 380 420 360 S 640 200 780 210 S 1020 60 1160 70'
-  const place = (t: number) => {
-    const el = path.current
-    const box = svg.current
-    if (!el || !box) return
-    const len = el.getTotalLength()
-    const pt = el.getPointAtLength(Math.max(0, Math.min(1, t)) * len)
-    const r = box.getBoundingClientRect()
-    setPos({ x: Math.max(130, Math.min(r.width - 130, (pt.x / 1200) * r.width)), y: (pt.y / 600) * r.height })
-    setDone(Math.floor(Math.max(0, Math.min(0.999, t)) * stations.length + 0.15))
-  }
-  useMotionValueEvent(p, 'change', (t) => place(reduce ? 1 : t * 1.05))
-  useEffect(() => { place(reduce ? 1 : p.get()) }, [narrow]) // eslint-disable-line react-hooks/exhaustive-deps
-  const at = (i: number) => (i + 0.6) / stations.length
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 85%', 'end 55%'] })
+  const scale = useTransform(scrollYProgress, (v) => (reduce ? 1 : v))
   return (
-    <section ref={ref} className="pg-sec dev-baton" data-tint="var(--paper)" data-bg="W">
-      <div className="dev-baton__sticky">
-        <div className="wrap">
-          <div className="dev-baton__head">
-            <h2>{title}</h2>
-            <div className="dev-baton__intro"><h3>{intro.h}</h3>{intro.b && <p>{intro.b}</p>}</div>
-          </div>
-          <div className="dev-baton__stage">
-            <svg ref={svg} className="dev-baton__svg" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
-              <path ref={path} d={D} className="dev-baton__path" />
-            </svg>
-            {stations.map((s, i) => (
-              <div key={s.h} className={`dev-station${done > i ? ' is-done' : ''}`} style={v({ '--i': i, '--at': at(i) })}>
-                <span className="dev-station__ring" aria-hidden="true" />
-                <h3>{s.h}</h3>
-                {s.b && <p>{s.b}</p>}
-              </div>
-            ))}
-            <motion.div className="dev-baton__job" style={{ x: pos.x, y: pos.y }} aria-hidden="true">
-              <span className="hand">{BATON_JOB}</span>
-            </motion.div>
-          </div>
-          {after && <p className="dev-baton__after">{after}</p>}
+    <section className="pg-sec dev-path" data-tint="var(--paper)" data-bg="W">
+      <div className="wrap">
+        <div className="dev-path__head">
+          <h2>{title}</h2>
+          <div><h3>{intro.h}</h3>{intro.b && <p>{intro.b}</p>}</div>
         </div>
+        <ol ref={ref} className="dev-path__steps">
+          <motion.span className="dev-path__fill" aria-hidden="true" style={{ ['--p' as string]: scale }} />
+          {stations.map((s) => <li key={s.h}><h3>{s.h}</h3>{s.b && <p>{s.b}</p>}</li>)}
+        </ol>
+        {after && <p className="pg-after">{after}</p>}
       </div>
     </section>
   )
@@ -174,7 +142,7 @@ export function Shelf({ title, names, steps, line }: { title: string; names: str
           <div className="dev-shelf__board" aria-hidden="true" />
         </div>
         <AnimatePresence mode="wait">
-          <motion.p key={out ?? 'none'} className="dev-shelf__line hand" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
+          <motion.p key={out ?? 'none'} className="dev-shelf__line" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
             {out ? `${out}? ${line}` : 'tap one'}
           </motion.p>
         </AnimatePresence>
@@ -212,7 +180,7 @@ export function Calendars({ title, first, one, two, last }: { title: string; fir
                   {DAYS.map((d, i) => <span key={i} className={`dev-cal__day${i === 1 ? ' is-on' : ''}`}>{d}</span>)}
                 </div>
               ))}
-              <span className="dev-cal__gap hand">try it on real work</span>
+              <span className="dev-cal__gap">try it on real work</span>
             </div>
             <h3>{one.h}</h3>
             <p>{one.b}</p>
@@ -288,35 +256,6 @@ export function Week() {
             </div>
           ))}
         </div>
-      </div>
-    </section>
-  )
-}
-
-/* ------------------------------------------------------------------------------------------------
-   About: the Northern Beaches coastline draws itself, with a pin for us.
------------------------------------------------------------------------------------------------- */
-export function Coast({ line }: { line: string }) {
-  const ref = useRef<HTMLElement>(null)
-  const reduce = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 80%', 'center 50%'] })
-  const draw = useTransform(scrollYProgress, [0, 1], [0, 1])
-  const seen = useInView(ref, { once: true, margin: '0px 0px -30% 0px' })
-  // A hand-drawn peninsula, Palm Beach at the top, running south.
-  const D = 'M 210 30 C 196 60 232 78 214 104 C 196 130 228 150 220 176 C 212 204 244 224 236 252 C 228 282 262 300 252 332 C 242 364 276 382 266 414 C 256 446 288 470 280 506 C 274 534 300 556 292 590'
-  return (
-    <section ref={ref} className="pg-sec dev-coast" data-tint="var(--sea)" data-bg="SEA">
-      <div className="wrap dev-coast__grid">
-        <svg className="dev-coast__map" viewBox="0 0 400 620" aria-hidden="true">
-          <motion.path d={D} className="dev-coast__line" style={{ pathLength: reduce ? 1 : draw }} />
-          <motion.path d="M 120 120 C 160 140 170 200 150 250" className="dev-coast__water" style={{ pathLength: reduce ? 1 : draw }} />
-          <motion.g initial={false} animate={seen ? { scale: 1, opacity: 1 } : { scale: 0, opacity: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 14, delay: 0.6 }} style={{ originX: 0.5, originY: 0.5 }}>
-            <circle cx="214" cy="104" r="9" className="dev-coast__pin" />
-            <circle cx="214" cy="104" r="20" className="dev-coast__pulse" />
-          </motion.g>
-          <text x="244" y="110" className="dev-coast__us">us</text>
-        </svg>
-        <p className="dev-coast__line-text">{line}</p>
       </div>
     </section>
   )

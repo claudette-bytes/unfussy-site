@@ -1,5 +1,5 @@
 import { useRef, useState, type ReactNode } from 'react'
-import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react'
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react'
 import pagesJson from '../data/pages.json'
 import { PROMPTS, type Prompt } from '../data/prompts'
 import { Seo, SITE, AREAS } from '../components/Seo'
@@ -7,17 +7,15 @@ import { WipeLink } from '../components/PageWipe'
 import { Reveal } from '../components/Reveal'
 import { Magnetic } from '../components/Magnetic'
 import { Bobble } from '../components/Bobble'
-import { Glows } from '../components/Glows'
-import { MoveGradient } from '../components/MoveGradient'
-import { TypeOn } from '../components/TypeOn'
+import { Clip } from '../components/Clip'
+import { Says } from '../components/Says'
+import { Monday } from '../components/Monday'
 import { Rolling } from '../components/Rolling'
 import { Countdown } from '../components/Countdown'
 import { Waitlist } from '../components/Waitlist'
-import { Demo, DEMOS } from '../components/Demo'
-import { PenTick, PenArrow } from '../components/Ink'
-import { PageThread } from '../components/PageThread'
+import { PenTick } from '../components/Ink'
 import { BUILD_TIME, fullPriced, liveRow, notOver, useNow, type Both } from '../lib/live'
-import { Timeline, Baton, Shelf, Calendars, Week, Coast, TwoOfUs, Ring } from '../components/Devices'
+import { Timeline, Path, Shelf, Calendars, Week, TwoOfUs, Ring } from '../components/Devices'
 
 // The inner pages continue the home page: same menu, type, washes, contour lines, bobble cards and pills.
 // Mostly white, with one or two full-colour sections a page that the scroll tint glides into.
@@ -45,40 +43,29 @@ export const PAGES = pagesJson as unknown as PageData[]
 export const TINT: Record<Bg, string> = { W: 'var(--paper)', SEA: 'var(--sea)', CLAY: 'var(--sea)', INK: 'var(--sea)' }
 const tone = (bg: Bg): 'W' | 'SEA' => (bg === 'W' ? 'W' : 'SEA')
 
-// A section sets the page colour while it sits mid-screen (ScrollTint), so colours glide into each other.
+// Every section carries its own solid colour and scrolls past with a clean edge (23 December 2026).
 function Sec({ bg, id, className = '', children }: { bg: Bg; id?: string; className?: string; children: ReactNode }) {
   return (
     <section id={id} className={`pg-sec has-glows ${className}`} data-tint={TINT[bg]} data-bg={tone(bg)}>
-      {bg === 'W' ? <Glows flip={className.includes('flip')} /> : <MoveGradient tone="sea" />}
       {children}
     </section>
   )
 }
 
-// The highlighter stroke swipes in when its words scroll into view.
+// The highlighter now belongs to "fuss." on the home page only, so inner headings are plain words.
 export function Stroke({ children }: { children: ReactNode }) {
-  const ref = useRef<HTMLSpanElement>(null)
-  const seen = useInView(ref, { once: true, margin: '0px 0px -10% 0px' })
-  return <span ref={ref} className={`pg-hl${seen ? ' is-in' : ''}`}>{children}</span>
+  return <>{children}</>
 }
 
-// Heading words rise out of a mask, one after another. "now" (top of a page) plays in CSS straight away.
+// The top heading of a page still rises in (now). Every other heading is simply there.
 export function Rise({ parts, delay = 0, now }: { parts: Part[]; delay?: number; now?: boolean }) {
-  const reduce = useReducedMotion()
-  let n = 0
+  const text = parts.map((p) => p.t).join(' ')
+  if (!now) return <>{text}</>
   return (
     <>
-      {parts.map((p, i) => {
-        const words = p.t.split(' ').map((w, j, arr) => {
-          const d = delay + n++ * 0.08
-          return (
-            <span key={j}><span className="pg-word">
-              {now ? <span className="rise-now" style={{ animationDelay: `${d}s` }}>{w}</span> : reduce ? <span>{w}</span> : <motion.span initial={{ y: '108%', rotate: 6 }} whileInView={{ y: 0, rotate: 0 }} viewport={{ once: true }} transition={{ type: 'spring', stiffness: 210, damping: 17, delay: d }}>{w}</motion.span>}
-            </span>{j < arr.length - 1 ? ' ' : ''}</span>
-          )
-        })
-        return <span key={i}>{p.hl ? <Stroke>{words}</Stroke> : words}{' '}</span>
-      })}
+      {text.split(' ').map((w, j) => (
+        <span key={j}><span className="pg-word"><span className="rise-now" style={{ animationDelay: `${delay + j * 0.08}s` }}>{w}</span></span>{' '}</span>
+      ))}
     </>
   )
 }
@@ -92,33 +79,19 @@ export function Cta({ label, href, big, aria }: { label: string; href: string; b
   )
 }
 
-function Arrow() {
-  const reduce = useReducedMotion()
-  return (
-    <svg className="pg-arrow" aria-hidden="true" viewBox="0 0 120 60">
-      <motion.path d="M4 14 C 40 -6, 78 6, 104 40 M104 40 L 86 36 M104 40 L 102 21" initial={reduce ? false : { pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 0.9, delay: 0.7, ease: 'easeInOut' }} />
-    </svg>
-  )
-}
-
-// The moving card at the top of a page: a request types itself, the answer arrives, and you can
+// A real request and its answer. You can
 // flick to another one or copy the request to try it yourself.
 function ChatCard({ prompts }: { prompts: Prompt[] }) {
   const [i, setI] = useState(0)
   const [copied, setCopied] = useState(false)
   const reduce = useReducedMotion()
-  const card = useRef<HTMLDivElement>(null)
-  const seen = useInView(card, { once: true })
   const p = prompts[i]
-  const wait = reduce ? 0 : 0.5 + p.ask.length * 0.024
   return (
     <Reveal now pop tilt={3} delay={0.25} className="pg-chat-wrap">
       <Bobble className="pg-chat">
-        <div ref={card} aria-hidden="true" />
-        <span className="hand">try this one</span>
-        <p className="pg-chat__ask" key={`a${i}`}><TypeOn text={p.ask} delay={0.5} speed={22} /></p>
+        <p className="pg-chat__ask">{p.ask}</p>
         <AnimatePresence mode="wait">
-          <motion.p className="pg-chat__reply" key={`r${i}`} initial={reduce ? false : { opacity: 0, y: 14, scale: 0.96 }} animate={seen || reduce ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 14, scale: 0.96 }} transition={{ type: 'spring', stiffness: 220, damping: 18, delay: wait }}>{p.reply}</motion.p>
+          <motion.p className="pg-chat__reply" key={`r${i}`} initial={reduce || i === 0 ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>{p.reply}</motion.p>
         </AnimatePresence>
         {p.note && <p className="pg-chat__note" key={`n${i}`}>{p.note}</p>}
         <div className="pg-chat__row">
@@ -130,45 +103,45 @@ function ChatCard({ prompts }: { prompts: Prompt[] }) {
   )
 }
 
-function Photos() {
+// Our own photos, with where and when in plain words.
+export function Shot({ src, alt, note, className = '', w, h }: { src: string; alt: string; note?: string; className?: string; w: number; h: number }) {
   return (
-    <div className="pg-photos">
-      <Reveal now pop tilt={-8} delay={0.2}><figure className="pg-photo pg-photo--a"><img src="/images/bel.webp" alt="Bel smiling in a white shirt" /><figcaption className="hand">Bel</figcaption></figure></Reveal>
-      <Reveal now pop tilt={8} delay={0.35}><figure className="pg-photo pg-photo--b"><img src="/images/claudette.webp" alt="Claudette smiling in a white shirt" /><figcaption className="hand">Claudette</figcaption></figure></Reveal>
-    </div>
+    <figure className={`shot ${className}`}>
+      <img src={`/images/${src}.webp`} alt={alt} width={w} height={h} loading={className.includes('now') ? undefined : 'lazy'} />
+      {note && <figcaption>{note}</figcaption>}
+    </figure>
   )
 }
+const ROOM = 'Bangalley Bar, Avalon Beach, 30 July 2026'
 
 // Each page's top is laid out its own way, so no two pages open the same.
-type HeroKind = 'chat' | 'chat-left' | 'wide' | 'numerals' | 'photos' | 'countdown' | 'center'
+type HeroKind = 'photo' | 'under' | 'plain' | 'numerals' | 'photos' | 'countdown' | 'center'
 const HERO: Record<string, HeroKind> = {
-  'courses/your-first-ai': 'center',
+  'courses/your-first-ai': 'photo',
   'courses/agents-and-automations': 'center',
   'courses/put-ai-to-work': 'numerals',
-  'courses/diy-pa': 'center',
-  corporate: 'center',
-  builds: 'center',
-  cairns: 'center',
-  'northern-beaches': 'center',
+  'courses/diy-pa': 'plain',
+  corporate: 'under',
+  builds: 'plain',
+  cairns: 'plain',
+  'northern-beaches': 'under',
   about: 'photos',
   membership: 'countdown',
 }
 function Hero({ s, path }: { s: Extract<Sec, { type: 'hero' }>; path: string }) {
   const facts = (s.price ?? '').split('. ').map((f) => f.replace(/\.$/, '')).filter(Boolean)
-  const kind = HERO[path] ?? 'chat'
-  const prompts = PROMPTS[path]
+  const kind = HERO[path] ?? 'plain'
   const page = PAGES.find((x) => x.path === path)
   const dates = page?.sections.find((x) => x.type === 'dates')
   const now = useNow()
   const next = dates && dates.type === 'dates' ? dates.rows.find((r) => notOver(r, now)) ?? null : null
   const side =
-    kind === 'photos' ? <Photos /> :
+    kind === 'photo' ? <Shot className="now" src="room-back" w={1400} h={876} alt="Bel teaching from behind the bar while three guests follow along on their laptops" note={ROOM} /> :
+    kind === 'photos' ? <Shot className="now" src="us-table" w={1400} h={1051} alt="Bel and Claudette side by side at the table, working through a page of notes" note="Bel and Claudette, planning day" /> :
     kind === 'numerals' ? <Reveal now pop tilt={-4} delay={0.25}><p className="pg-numerals" aria-hidden="true"><span>9</span><span className="hand">to</span><span>4</span></p></Reveal> :
-    kind === 'countdown' ? <Countdown /> :
-    (kind === 'chat' || kind === 'chat-left') && prompts ? <ChatCard prompts={prompts} /> : null
+    kind === 'countdown' ? <Countdown /> : null
   return (
     <section className={`pg-sec pg-hero pg-hero--${kind}${s.long ? ' pg-hero--long' : ''}`} data-tint="var(--paper)" data-bg="W">
-      <div className="hero__wash hero__wash--sea" aria-hidden="true" />
       <div className="wrap pg-hero__grid">
         <div className="pg-hero__text">
           <h1 className="pg-h1"><Rise now parts={s.h1} delay={0.05} /></h1>
@@ -179,38 +152,24 @@ function Hero({ s, path }: { s: Extract<Sec, { type: 'hero' }>; path: string }) 
           )}
           <Reveal now delay={0.4} className="pg-hero__cta">
             <Cta label={s.cta} href={s.href} big />
-            {kind === 'chat' && <Arrow />}
-            <span className="hand pg-hand pg-hand--pen">{s.hand}{kind === 'center' && <PenArrow kind="side" className="pg-hero__pen" delay={1.1} />}</span>
           </Reveal>
         </div>
 
         {side && <div className="pg-hero__side">{side}</div>}
       </div>
+      {path === 'corporate' && <div className="wrap"><Shot className="now shot--wide" src="room-wide" w={1400} h={788} alt="Eight guests at high tables with laptops, Bel teaching at the front of the room" note={ROOM} /></div>}
+      {path === 'northern-beaches' && <div className="wrap"><Clip className="clip--wide" src="/video/avalon.mp4" poster="/images/avalon.webp" label="Morning waves rolling in at Avalon Beach" /></div>}
     </section>
   )
 }
 
-function FillWord({ word, i, total, progress }: { word: string; i: number; total: number; progress: MotionValue<number> }) {
-  const opacity = useTransform(progress, [i / total, (i + 1) / total], [0.2, 1])
-  const y = useTransform(progress, [i / total, (i + 1) / total], [14, 0])
-  return <motion.span className="pg-fill__word" style={{ opacity, y }}>{word}</motion.span>
-}
-
-// A big line that fills in word by word as you scroll, the way the home page statement does.
-function Band({ s }: { s: Extract<Sec, { type: 'band' }> }) {
-  const ref = useRef<HTMLElement>(null)
-  const reduce = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 55%', 'end end'] })
-  const words = s.big.split(' ')
-  const small = useTransform(scrollYProgress, [0.8, 1], [0, 1])
+// A short solid band with one big line. It is all there from the start.
+function Band({ s, white }: { s: Extract<Sec, { type: 'band' }>; white?: boolean }) {
   return (
-    <section ref={ref} className={`pg-sec pg-fill${s.flip ? ' pg-fill--flip' : ''}`} data-tint={TINT[s.bg]} data-bg="SEA">
-      <div className="pg-fill__sticky">
-        <MoveGradient tone="sea" />
-        <div className="wrap">
-          <p className="pg-fill__line" aria-label={s.big}>{reduce ? s.big : words.map((w, i) => <span key={i}><FillWord word={w} i={i} total={words.length} progress={scrollYProgress} />{' '}</span>)}</p>
-          {s.small && <motion.p className="pg-fill__small" style={{ opacity: reduce ? 1 : small }}>{s.small}</motion.p>}
-        </div>
+    <section className="pg-sec pg-fill" data-tint={white ? TINT.W : TINT[s.bg]} data-bg={white ? 'W' : 'SEA'}>
+      <div className="wrap">
+        <p className="pg-fill__line">{s.big}</p>
+        {s.small && <p className="pg-fill__small">{s.small}</p>}
       </div>
     </section>
   )
@@ -230,11 +189,11 @@ function Glance({ s, bg }: { s: Extract<Sec, { type: 'glance' }>; bg: Bg }) {
       <div className="wrap">
         <div className="pg-glance__grid">
           {s.cols.map((c, i) => (
-            <Reveal key={c.title} pop tilt={[-3, 0, 3][i % 3]} delay={0.08 * i} className="pg-glance__cell">
-              <Bobble className={`pg-glance__col pg-glance__col--${i}${i === 1 ? ' surface-sea pg-glance__col--sea' : ''}`}>
+            <Reveal key={c.title} delay={0.06 * i} className="pg-glance__cell">
+              <div className={`pg-glance__col pg-glance__col--${i}${i === 2 ? ' surface-sea pg-glance__col--sea' : ''}`}>
                 <h2 className="pg-glance__title">{c.title}</h2>
-                <ul className="pg-glance__list">{c.items.map((t, j) => <li key={t}><PenTick delay={0.25 + 0.08 * i + 0.12 * j} />{t}</li>)}</ul>
-              </Bobble>
+                <ul className="pg-glance__list">{c.items.map((t, j) => <li key={t}>{i === 2 && <PenTick delay={0.2 + 0.12 * j} />}{t}</li>)}</ul>
+              </div>
             </Reveal>
           ))}
         </div>
@@ -254,7 +213,6 @@ function Steps({ s, bg }: { s: Extract<Sec, { type: 'steps' }>; bg: Bg }) {
     <Sec bg={bg} className="pg-steps">
       <div className="wrap pg-steps__grid">
         <Reveal className="pg-steps__head">
-          {s.hand && <span className="hand pg-hand">{s.hand}</span>}
           <h2>{s.title}</h2>
           {s.after && <p className="pg-after">{s.after}</p>}
         </Reveal>
@@ -291,7 +249,7 @@ export function DateRow({ r: row, course, i, link }: { r: Row; course: string; i
   const [, day, mon, year] = r.date.split(' ')
   return (
     <li className="pg-date-li">
-      <Reveal delay={i * 0.06}>
+      <Reveal delay={Math.min(i, 4) * 0.05}>
         <div className="date-row pg-date">
           <div className="date-row__date"><span className="date-row__day">{day}</span><span className="date-row__month">{mon} {year}</span></div>
           <div className="date-row__main">
@@ -314,10 +272,10 @@ function Dates({ s: sec }: { s: Extract<Sec, { type: 'dates' }> }) {
   const s = { ...sec, rows: sec.rows.filter((r) => notOver(r, now)) }
   const rest = s.rows.slice(s.show)
   return (
-    <Sec bg="W" id="dates" className="pg-dates flip">
+    <Sec bg="W" id="dates" className="pg-dates">
       <div className="wrap">
-        <h2 className="pg-right"><Rise parts={s.title} /></h2>
-        <p className="pg-terms pg-right">Move to the next course any time. Full refund up to 72 hours before. <WipeLink to="/booking-terms">Booking terms</WipeLink></p>
+        <h2><Rise parts={s.title} /></h2>
+        <p className="pg-terms">Move to the next course any time. Full refund up to 72 hours before. <WipeLink to="/booking-terms">Booking terms</WipeLink></p>
         <ol className="dates__list">{s.rows.slice(0, s.show).map((r, i) => <DateRow key={r.date} r={r} course={s.course} i={i} />)}</ol>
         {rest.length > 0 && (
           <details className="pg-more">
@@ -331,17 +289,25 @@ function Dates({ s: sec }: { s: Extract<Sec, { type: 'dates' }> }) {
   )
 }
 
-function Faq({ s, bg }: { s: Extract<Sec, { type: 'faq' }>; bg: Bg }) {
+// On Builds and Training the answers are signed. The words are the approved ones; who signs which is a first guess
+// for Claudette and Bel to swap (23 December 2026).
+const SIGNED: Record<string, ('Bel' | 'Claudette')[]> = {
+  builds: ['Claudette', 'Claudette', 'Bel', 'Claudette', 'Bel', 'Claudette', 'Bel'],
+  corporate: ['Bel', 'Claudette', 'Bel', 'Bel', 'Claudette', 'Claudette'],
+}
+function Faq({ s, bg, path }: { s: Extract<Sec, { type: 'faq' }>; bg: Bg; path: string }) {
+  const signed = SIGNED[path]
   return (
-    <Sec bg={bg} className={`pg-faq${s.flip ? ' pg-faq--flip' : ''}`}>
+    <Sec bg={bg} className="pg-faq">
       <div className="wrap pg-split">
-        <Reveal className="pg-split__head"><h2>{s.title}</h2></Reveal>
+        <Reveal className="pg-split__head"><h2>{signed ? 'Ask Bel, ask Claudette' : s.title}</h2></Reveal>
         <div className="pg-faq__list">
           {s.items.map((it, i) => (
             <Reveal key={it.q} delay={i * 0.05}>
               <details className="pg-q">
                 <summary><h3>{it.q}</h3><span className="pg-plus" aria-hidden="true">+</span></summary>
                 <p>{it.a}</p>
+                {signed && <p className="pg-q__by hand hand--name">{signed[i % signed.length]}</p>}
               </details>
             </Reveal>
           ))}
@@ -352,54 +318,97 @@ function Faq({ s, bg }: { s: Extract<Sec, { type: 'faq' }>; bg: Bg }) {
 }
 
 // The one idea per page (approved 23 November 2026). Returns a device in place of a section, or null.
+function Beach({ line }: { line: string }) {
+  return (
+    <section className="beach" aria-label="Where we are">
+      <Clip src="/video/avalon.mp4" poster="/images/avalon.webp" label="Morning waves rolling in at Avalon Beach" />
+      <div className="wrap"><p className="beach__line">{line}</p></div>
+    </section>
+  )
+}
+
+// Reviews at the size they deserve: her line first, the whole review under it. The big line is cut from the review, never reworded.
+const PULL: Record<string, string> = {
+  Casey: 'every single one was mind-blowing.',
+  Anna: 'from zero clues to zero stress.',
+}
+function Quotes({ items }: { items: Item[] }) {
+  return (
+    <section className="pg-sec quotes" data-tint="var(--paper)" data-bg="W" aria-label="In their words">
+      <div className="wrap">
+        {items.map((it) => (
+          <figure key={it.h} className="quote">
+            <blockquote><p className="quote__big">“…{PULL[it.h.split(',')[0]]}”</p><p className="quote__all">{it.b}</p></blockquote>
+            <figcaption>{it.h}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 function deviceFor(path: string, s: Sec): ReactNode | null {
-  if (s.type === 'steps' && path === 'courses/your-first-ai') return <Timeline kind="clock" title={s.title} hand={s.hand} start="Start" end="Finish" stops={s.items} />
+  if (s.type === 'steps' && path === 'courses/your-first-ai') return <Timeline kind="clock" title={s.title} start="Start" end="Finish" stops={s.items} />
   if (s.type === 'steps' && path === 'courses/put-ai-to-work') return <Timeline kind="train" title={s.title} start="9am" end="4pm" stops={s.items} marker={{ at: 0.6, label: 'lunch' }} />
-  if (s.type === 'steps' && path === 'courses/agents-and-automations') return <Baton title={s.title} intro={s.items[0]} stations={s.items.slice(1)} after={s.after} />
+  if (s.type === 'steps' && path === 'courses/agents-and-automations') return <><Path title={s.title} intro={s.items[0]} stations={s.items.slice(1)} after={s.after} /><Monday /></>
   if (s.type === 'steps' && path === 'courses/diy-pa') {
     const names = s.items[0].b.split(/,\s*and what|\./)[0].split(/,\s*|\s+and\s+/).map((n) => n.trim()).filter(Boolean)
     return <Shelf title={s.title} names={names} steps={s.items} line="We'll point you to the one that fits." />
   }
   if (s.type === 'rows' && path === 'corporate' && s.items.length >= 4) return <Calendars title={s.title} first={s.items[0]} one={s.items[1]} two={s.items[2]} last={s.items[3]} />
-  if (s.type === 'band' && path === 'about') return <Coast line={s.big} />
+  if (s.type === 'band' && path === 'about') return <Beach line={s.big} />
   if (s.type === 'rows' && path === 'about' && s.title === 'The two of us') return <TwoOfUs title={s.title} people={s.items} />
+  if (s.type === 'rows' && s.title === 'In their words') return <Quotes items={s.items} />
+  if (s.type === 'play' && path === 'courses/your-first-ai') return (
+    <Sec bg="SEA" className="pg-play pg-says">
+      <div className="wrap"><h2 className="pg-play__title">You'll speak AI by lunch</h2><Says /></div>
+    </Sec>
+  )
   if (s.type === 'rows' && path === 'membership' && s.title === "What's inside") return <Ring title={s.title} items={s.items} />
   return null
 }
 
+// Lists on one page take different shapes, so Builds is not the same heading-and-hairlines six times.
+const SHAPE: Record<string, 'three' | 'care' | 'two' | 'cases'> = {
+  'builds/Is this you?': 'three',
+  'builds/We look after it for you': 'care',
+  'builds/What you can count on': 'two',
+  'builds/What a build can look like': 'cases',
+  'about/What we stand for': 'three',
+  'northern-beaches/Why local helps': 'two',
+}
 function Section({ s, bg, path }: { s: Sec; bg: Bg; path: string }) {
   switch (s.type) {
     case 'hero': return <Hero s={s} path={path} />
-    case 'band': return <Band s={s} />
+    case 'band': return <Band s={s} white={path === 'corporate'} />
     case 'steps': return <Steps s={s} bg={bg} />
     case 'glance': return <Glance s={s} bg={bg} />
     case 'play': return PROMPTS[path] ? (
       <Sec bg={bg} className="pg-play">
         <div className="wrap pg-play__inner">
           <Reveal><h2 className="pg-play__title">{s.title}</h2><p className="pg-play__lede">{s.lede}</p></Reveal>
-          {DEMOS[path] && <Reveal className="pg-play__demo"><Demo path={path} /></Reveal>}
           <ChatCard prompts={PROMPTS[path]} />
         </div>
       </Sec>
     ) : null
     case 'dates': return <Dates s={s} />
-    case 'faq': return <Faq s={s} bg={bg} />
+    case 'faq': return <Faq s={s} bg={bg} path={path} />
     case 'closer':
       return (
         <Sec bg={bg} className="pg-closer">
           <div className="wrap">
             <h2><Rise parts={[{ hl: false, t: s.text }]} /></h2>
             {s.small && <Reveal delay={0.2}><p className="pg-lede">{s.small}</p></Reveal>}
-            <Reveal pop delay={0.25} className="pg-closer__cta"><PenArrow kind="side" className="pg-closer__pen" delay={0.5} /><Cta label={s.cta} href={s.href} big /></Reveal>
+            <Reveal pop delay={0.25} className="pg-closer__cta"><Cta label={s.cta} href={s.href} big /></Reveal>
           </div>
         </Sec>
       )
     case 'rows':
       // A plain list with hairlines. Each item is a heading and a line, never a box.
       return (
-        <Sec bg={bg} className={`pg-rows pg-rows--${s.side}`}>
+        <Sec bg={SHAPE[`${path}/${s.title}`] === 'care' ? 'SEA' : bg} className={`pg-rows pg-rows--${SHAPE[`${path}/${s.title}`] ?? 'list'}`}>
           <div className="wrap pg-split">
-            <Reveal className="pg-split__head">{s.hand && <span className="hand pg-hand">{s.hand}</span>}<h2>{s.title}</h2></Reveal>
+            <Reveal className="pg-split__head"><h2>{s.title}</h2></Reveal>
             <ul className="pg-list">
               {s.items.map((it, i) => (
                 <li key={it.h + it.b}>
@@ -415,7 +424,7 @@ function Section({ s, bg, path }: { s: Sec; bg: Bg; path: string }) {
       )
     case 'prose':
       return (
-        <Sec bg={bg} className={`pg-prose pg-prose--${s.side}`}>
+        <Sec bg={bg} className={`pg-prose`}>
           <div className="wrap pg-split"><Reveal className="pg-split__head"><h2>{s.title}</h2></Reveal><div>{s.paras.map((p, i) => <Reveal key={p} delay={i * 0.08}><p className="pg-para">{p}</p></Reveal>)}</div></div>
         </Sec>
       )
@@ -447,7 +456,7 @@ export function WhereNext({ path }: { path: string }) {
     <nav className="pg-sec pg-next" aria-label="Where to next" data-tint="var(--paper)" data-bg="W">
       <div className="wrap">
         <Reveal>
-          <span className="hand pg-hand">where to next</span>
+          <p className="pg-next__label">Where to next</p>
           <p className="pg-next__line">{doors.map((d) => <WipeLink key={d.to} to={d.to}>{d.name}</WipeLink>)}</p>
         </Reveal>
       </div>
@@ -489,7 +498,6 @@ function schemaFor(p: PageData): object[] {
 
 export default function SitePage({ path }: { path: string }) {
   const p = PAGES.find((x) => x.path === path)
-  const root = useRef<HTMLDivElement>(null)
   usePageTone(path)
   if (!p) return null
   // Colour mix: the fill-in line and the closing section keep their colour. Everything else sits on white
@@ -498,8 +506,7 @@ export default function SitePage({ path }: { path: string }) {
   const lead = hasBand ? null : p.sections.find((s) => s.type === 'steps' || s.type === 'rows')
   const closerAt = p.sections.findIndex((s) => s.type === 'closer')
   return (
-    <div className="pg" ref={root}>
-      <PageThread host={root} />
+    <div className="pg">
       <Seo title={p.title} description={p.description} path={p.path} schema={schemaFor(p)} />
       {p.sections.map((s, i) => {
         const bg: Bg = s.type === 'hero' ? 'W' : s.type === 'play' || s.type === 'band' || s.type === 'closer' || s === lead ? s.bg : 'W'

@@ -6,7 +6,7 @@ import { WipeLink } from '../components/PageWipe'
 import Dates from '../components/Dates'
 import { Staircase } from '../components/Devices'
 import { courses } from '../data/courses'
-import { Rise, Cta, WhereNext, usePageTone } from './SitePage'
+import { Rise, Cta, Shot, WhereNext, usePageTone } from './SitePage'
 
 // The courses page: a little picker that points you to the right course, the four courses, then every date.
 // NOT YET APPROVED by Claudette: the heading, the picker questions and the page description are new (22 November 2026).
@@ -26,16 +26,15 @@ export default function Courses() {
     <div className="pg">
       <Seo title={TITLE} description={DESC} path="courses" schema={[{ '@type': 'ItemList', name: 'Unfussy AI courses', itemListElement: courses.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.title, url: `${SITE}/courses/${c.slug}` })) }]} />
       <section className="pg-sec pg-hero" data-tint="var(--paper)" data-bg="W">
-        <div className="hero__wash hero__wash--sea" aria-hidden="true" />
+        
         <div className="wrap pg-hero__grid">
           <div className="pg-hero__text">
             <h1 className="pg-h1"><Rise now parts={[{ hl: false, t: 'Pick your' }, { hl: true, t: 'course' }]} delay={0.1} /></h1>
             <Reveal now delay={0.2}><p className="pg-statement">Four courses, in person in Sydney and Cairns, and online. One question finds yours.</p></Reveal>
           </div>
           <div className="pg-hero__side">
-            <Reveal now pop tilt={2} delay={0.25} className="pg-chat-wrap">
+            <Reveal now delay={0.2} className="pg-chat-wrap">
               <div className="pg-chat pg-picker">
-                <span className="hand">find my course</span>
                 <p className="pg-chat__ask">{QUESTIONS[0].q}</p>
                 <div className="pg-picker__opts">
                   {QUESTIONS[0].a.map(([label, slug]) => (
@@ -63,6 +62,7 @@ export default function Courses() {
           {chosen && <p className="dev-stairs__go"><WipeLink to={`/courses/${chosen.slug}`} className="btn">All about {chosen.title}</WipeLink></p>}
         </div>
       </section>
+      <div className="wrap"><Shot className="shot--wide shot--ocean" src="room-ocean" w={1600} h={984} alt="Guests by the glass doors with the surf rolling in behind them" note="The view from our Avalon courses, Bangalley Bar" /></div>
       <section className="pg-sec pg-dates" data-tint="var(--paper)" data-bg="W" id="dates">
         <div className="wrap">
           {/* NOT YET APPROVED: the filter labels and the empty line. */}

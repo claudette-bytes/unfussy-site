@@ -1,7 +1,6 @@
 import { useRef } from 'react'
 import { motion, useMotionTemplate, useReducedMotion, useSpring, useTransform } from 'motion/react'
 import { Reveal } from './Reveal'
-import { Hl } from './Hl'
 import { Magnetic } from './Magnetic'
 import { WipeLink } from './PageWipe'
 import { ImageWipe } from './ImageWipe'
@@ -62,7 +61,7 @@ export default function Membership() {
       <div className="wrap member__grid">
         <Reveal className="member__text">
           <h2>
-            {MEMBERSHIP.heading[0]} <Hl>{MEMBERSHIP.heading[1]}</Hl>
+            {MEMBERSHIP.heading[0]} {MEMBERSHIP.heading[1]}
           </h2>
           <p>{MEMBERSHIP.text}</p>
           <ul className="member__list">
@@ -75,7 +74,7 @@ export default function Membership() {
           </Magnetic>
         </Reveal>
         <div className="member__visual">
-          <ImageWipe src="/images/membership-f.webp" alt="Four people laughing around a table with laptops and coffee" tone="sea" className="member__img" ratio="4 / 3" />
+          <ImageWipe src="/images/room-ocean.webp" alt="The view from our Avalon course, waves rolling in past the glass doors" tone="sea" className="member__img" ratio="4 / 3" />
           <Reveal pop tilt={-8} delay={0.5} className="member__stage">
             <MemberCard />
           </Reveal>

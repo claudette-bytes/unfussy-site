@@ -8,9 +8,6 @@ export default function StatementPreview() {
   return (
     <section className="statement statement--a" data-tint="var(--clay)">
       <div className="wrap">
-        <Reveal now={false}>
-          <span className="hand statement__hand">the whole point</span>
-        </Reveal>
         <Reveal delay={0.1}>
           <p className="statement__line p-statement">
             Give the <em>fussy jobs</em> to AI. Keep the work only <em>you</em> can do.

@@ -15,7 +15,7 @@ export function Social() {
       <div className="wrap">
         <Reveal>
           <p className="social__line">
-            <span className="hand">come and say hello</span>
+            <span className="social__hello">Come and say hello</span>
             <a className="social__ig" href="https://www.instagram.com/unfussy.ai/" target="_blank" rel="noopener noreferrer">@unfussy.ai on Instagram</a>
           </p>
           <p className="social__more">{SOCIALS.map((s) => <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer">{s.name}</a>)}</p>
