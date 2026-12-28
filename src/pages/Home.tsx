@@ -75,7 +75,7 @@ export default function Home() {
       {/* 3. Courses: pick a course, see what you get, then the day and the price. */}
       <section className="hp-sec hp-courses" id="courses" data-tint="var(--paper)">
         <div className="hp-wrap">
-          <Reveal><span className="hand">a hands-on course</span><h2>Courses and <Hl>dates</Hl></h2></Reveal>
+          <Reveal><h2>Courses and <Hl>dates</Hl></h2></Reveal>
           <CourseCalendar />
           <div className="hp-after"><MiniReview /><WipeLink to="/courses" className="hp-link">See every course and date</WipeLink></div>
         </div>
@@ -86,7 +86,6 @@ export default function Home() {
         <div className="hp-wrap">
           <div className="hp-split">
             <Reveal>
-              <span className="hand">train my team</span>
               <h2>AI training for <Hl>your team</Hl></h2>
               <p className="hp-lead">We come to you, or run it online, and teach your people to put AI to work on the jobs they already do.</p>
               <p className="hp-note">Most of the teams we train run without an IT department. We're the AI people they call.</p>
@@ -128,7 +127,6 @@ export default function Home() {
         <div className="hp-wrap">
           <div className="hp-split hp-split--flip">
             <Reveal>
-              <span className="hand">have it built for me</span>
               <h2>Automations and agents, built for <Hl>your business</Hl></h2>
               <p className="hp-lead">The jobs you dread, running on their own. No IT team needed.</p>
               <p className="hp-note">Made around how your business already runs. It lives in your own accounts, and once it's paid for, you own it.</p>
@@ -169,15 +167,14 @@ export default function Home() {
       {/* 4. The whole point, one line on teal. */}
       <section className="hp-sec hp-statement" data-tint="var(--sea)">
         <div className="hp-wrap">
-          <Reveal><span className="hand">the whole point</span></Reveal>
-          <Reveal delay={0.1}><p className="hp-statement__line">Give the <em>fussy jobs</em> to AI. Keep the work only <em>you</em> can do.</p></Reveal>
+          <Reveal delay={0.1}><p className="hp-statement__line">Give the fussy jobs to AI. Keep the work only <span className="hp-fuss hp-fuss--late">you</span> can do.</p></Reveal>
         </div>
       </section>
 
       {/* 5. Proof: one lead review, one supporting. */}
       <section className="hp-sec" aria-labelledby="hp-rev" data-tint="var(--paper)">
         <div className="hp-wrap">
-          <Reveal><span className="hand">in their words</span><h2 id="hp-rev">What people <Hl>say after</Hl></h2></Reveal>
+          <Reveal><h2 id="hp-rev">What people <Hl>say after</Hl></h2></Reveal>
           <div className="hp-reviews">
             {REVIEWS.map((r, i) => (
               <Reveal key={r.name} delay={i * 0.1} className={`hp-review${i === 1 ? ' hp-review--lead' : ''}`}>
