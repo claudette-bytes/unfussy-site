@@ -155,3 +155,9 @@ html[data-tone='dark'] .minirev, html[data-tone='dark'] .minirev__who { color: i
 .what2__shot { margin: 22px 0 0; border: 1px solid var(--rule); }
 .what2__shot img { display: block; width: 100%; height: auto; }
 .what2__shot figcaption { font-size: 1rem; color: var(--fg-soft); padding: 10px 12px; border-top: 1px solid var(--rule); }
+/* 28 December 2026 (Claudette): the Clay highlighter made the word unreadable. Home headings now use
+   the pale Sea highlighter stroke the inner pages use, so the word stays dark. On teal sections the
+   white word gets a thin pale stroke underneath instead, never behind it. */
+.home .hl, .home .hero .hl, .home .member .hl { background-image: linear-gradient(178deg, transparent 58%, var(--sea-hl) 58%, var(--sea-hl) 92%, transparent 92%) !important; color: inherit; }
+.home [data-tint="var(--sea)"] .hl, .home .chair .hl, .keep .hl { background-image: linear-gradient(178deg, transparent 90%, var(--sea-hl) 90%, var(--sea-hl) 97%, transparent 97%) !important; color: var(--paper) !important; }
+.home .statement--a .statement__line em { background-image: linear-gradient(178deg, transparent 90%, var(--sea-hl) 90%, var(--sea-hl) 97%, transparent 97%); }
