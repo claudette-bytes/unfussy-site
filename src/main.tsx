@@ -13,6 +13,7 @@ import './styles/home-new.css'
 import './styles/home-q.css'
 import './styles/home-odd.css'
 import './styles/home-odd-opts.css'
+import './styles/odd-pages.css'
 import App from './App'
 
 // Pages are prerendered at build time, so the browser picks up that HTML rather than drawing it again.

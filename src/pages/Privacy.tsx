@@ -1,16 +1,15 @@
 import { Seo } from '../components/Seo'
-import { usePageTone } from './SitePage'
+import { OddShell, TopA } from '../components/Odd'
 
 // Wording approved by Claudette, 23 November 2026. It states only what the site and the booking flow do,
 // and covers what the OAIC lists for a privacy policy (who we are, what and why, who it goes to, overseas, access, complaints).
 export default function Privacy() {
-  usePageTone('privacy')
   return (
-    <div className="pg">
+    <OddShell className="oddp--legal">
       <Seo title="Privacy | Unfussy AI" description="What Unfussy AI collects when you book, enquire or join the newsletter, and how to have it changed or removed." path="privacy" />
-      <article className="pg-sec pg-article" data-tint="var(--paper)" data-bg="W">
-        <div className="wrap pg-article__in">
-          <h1 className="pg-article__title">Privacy</h1>
+      <TopA h1={[{ hl: false, t: 'Privacy' }]} />
+      <article className="oarticle">
+        <div className="oarticle__in">
           <p>Unfussy AI is run by Bel and Claudette. This page says what we collect and what we do with it.</p>
           <h2>What we collect</h2>
           <p>When you send an enquiry, we keep what you type into the form, such as your name, email, phone number and what your business does.</p>
@@ -29,6 +28,6 @@ export default function Privacy() {
           <p>If you are unhappy with how we have handled your details, email <a href="mailto:hello@unfussy.ai">hello@unfussy.ai</a> first. If we cannot sort it out, you can contact the Office of the Australian Information Commissioner.</p>
         </div>
       </article>
-    </div>
+    </OddShell>
   )
 }

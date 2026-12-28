@@ -54,83 +54,66 @@ const Book = ({ x, red }: { x: Row; red?: boolean }) => (
   <a className={`obtn obtn--first${red || x.r.cta === 'Book' ? ' obtn--red' : ''}`} href={x.r.href} target="_blank" rel="noopener">{x.r.cta} <b>→</b></a>
 )
 
-function Calendar({ rows }: { rows: Row[] }) {
-  const first = rows[0] ? new Date(rows[0].r.start) : new Date()
+function WhatsOn({ rows }: { rows: Row[] }) {
+  const F = ['All', ...Object.keys(COURSES), 'Online']
+  const [f, setF] = useState('All')
+  const fit = (x: Row) => f === 'All' || x.course === f || (f === 'Online' && /online/i.test(x.r.venue))
+  const shown = rows.filter(fit)
+  const first = shown[0] ? new Date(shown[0].r.start) : new Date()
   const [ym, setYm] = useState({ y: first.getFullYear(), m: first.getMonth() })
   const key = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`
   const byDay = useMemo(() => {
     const m = new Map<string, Row[]>()
-    rows.forEach((x) => { const k = key(new Date(x.r.start)); m.set(k, [...(m.get(k) || []), x]) })
+    shown.forEach((x) => { const k = key(new Date(x.r.start)); m.set(k, [...(m.get(k) || []), x]) })
     return m
-  }, [rows])
-  const inMonth = rows.filter((x) => { const d = new Date(x.r.start); return d.getFullYear() === ym.y && d.getMonth() === ym.m })
+  }, [shown])
   const [sel, setSel] = useState<string | null>(null)
-  const selKey = sel && inMonth.some((x) => key(new Date(x.r.start)) === sel) ? sel : inMonth[0] ? key(new Date(inMonth[0].r.start)) : null
+  const inMonth = shown.filter((x) => { const d = new Date(x.r.start); return d.getFullYear() === ym.y && d.getMonth() === ym.m })
   const lead = (new Date(ym.y, ym.m, 1).getDay() + 6) % 7
   const days = new Date(ym.y, ym.m + 1, 0).getDate()
-  const move = (n: number) => setYm(({ y, m }) => { const d = new Date(y, m + n, 1); return { y: d.getFullYear(), m: d.getMonth() } })
-  const picked = selKey ? byDay.get(selKey) || [] : []
+  const move = (n: number) => { setSel(null); setYm(({ y, m }) => { const d = new Date(y, m + n, 1); return { y: d.getFullYear(), m: d.getMonth() } }) }
+  const pickF = (x: string) => {
+    setF(x); setSel(null)
+    const n = rows.find((r) => x === 'All' || r.course === x || (x === 'Online' && /online/i.test(r.r.venue)))
+    if (n) { const d = new Date(n.r.start); setYm({ y: d.getFullYear(), m: d.getMonth() }) }
+  }
   return (
-    <div className="calw">
-      <div className="calsheet rise">
-        <div className="calsheet__top">
-          <button type="button" onClick={() => move(-1)} aria-label="Previous month">←</button>
-          <h3>{MONTHS[ym.m]} <I>{String(ym.y)}</I></h3>
-          <button type="button" onClick={() => move(1)} aria-label="Next month">→</button>
+    <section className="calsec" id="whats-on">
+      <Opt style={{ left: 'var(--o-edge)', top: 40 }}>What's on, the calendar and the list together</Opt>
+      <h2 className="h rise">What's <I>on</I><Ast style={{ position: 'relative', display: 'inline-block', verticalAlign: 'middle', width: 56, height: 56, marginLeft: 12 }} /></h2>
+      <ul className="filt filt--light">{F.map((x) => <li key={x}><button type="button" aria-pressed={f === x} onClick={() => pickF(x)}>{x}</button></li>)}</ul>
+      <div className="calw">
+        <div className="calsheet rise">
+          <div className="calsheet__top">
+            <button type="button" onClick={() => move(-1)} aria-label="Previous month">←</button>
+            <h3>{MONTHS[ym.m]} <I>{String(ym.y)}</I></h3>
+            <button type="button" onClick={() => move(1)} aria-label="Next month">→</button>
+          </div>
+          <div className="calgrid">
+            {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => <span key={d} className="dow">{d}</span>)}
+            {Array.from({ length: lead }, (_, i) => <span key={'x' + i} />)}
+            {Array.from({ length: days }, (_, i) => {
+              const k = `${ym.y}-${ym.m}-${i + 1}`, has = byDay.get(k)
+              return has
+                ? <button key={k} type="button" className={`cday has${k === sel ? ' sel' : ''}`} onClick={() => setSel(k === sel ? null : k)} aria-label={`${i + 1} ${MONTHS[ym.m]}, ${has.map((h) => h.course).join(' and ')}`}>{i + 1}<i /></button>
+                : <span key={k} className="cday">{i + 1}</span>
+            })}
+          </div>
+          <Mark className="sheet__mark" />
         </div>
-        <div className="calgrid">
-          {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => <span key={d} className="dow">{d}</span>)}
-          {Array.from({ length: lead }, (_, i) => <span key={'x' + i} />)}
-          {Array.from({ length: days }, (_, i) => {
-            const k = `${ym.y}-${ym.m}-${i + 1}`, has = byDay.get(k)
-            return has
-              ? <button key={k} type="button" className={`cday has${k === selKey ? ' sel' : ''}`} onClick={() => setSel(k)} aria-label={`${i + 1} ${MONTHS[ym.m]}, ${has.map((h) => h.course).join(' and ')}`}>{i + 1}<i /></button>
-              : <span key={k} className="cday">{i + 1}</span>
+        <div className="mlist" aria-live="polite">
+          {inMonth.length === 0 && <p className="read">Nothing on in {MONTHS[ym.m]}. Try the arrows.</p>}
+          {inMonth.map((x) => {
+            const d = new Date(x.r.start), on = sel === key(d)
+            return (
+              <div className={`bl${on ? ' bl--on' : ''}${sel && !on ? ' bl--dim' : ''}`} key={x.course + x.r.start}>
+                <div className="bl__d"><b>{NUM.format(d)}</b><span>{MON.format(d)} {WD.format(d)}</span></div>
+                <div className="bl__t"><h3>{x.course}</h3><p className="read">{x.r.time}, {x.r.venue}</p>{x.r.note && <p className="early">{x.r.note}</p>}</div>
+                <div className="bl__end"><div className="bl__p">{x.r.price}</div><Book x={x} /></div>
+              </div>
+            )
           })}
         </div>
-        <Mark className="sheet__mark" />
-      </div>
-      <div className="calpick">
-        {picked.length === 0 && <p className="read">Nothing on this month. Try the arrows.</p>}
-        {picked.map((x, i) => (
-          <article className="case rise on" key={x.course + x.r.start} style={{ transform: `rotate(${i % 2 ? 1 : -1}deg)` }}>
-            <div className="case__ph"><img src={COURSES[x.course]?.img} alt="" loading="lazy" /></div>
-            <div className="case__t">
-              <h3>{x.course}</h3>
-              <span className="tag">{DAY.format(new Date(x.r.start))} · {x.r.time}</span>
-              <p className="read">{x.r.venue}<br /><b className="price">{x.r.price}</b>{x.r.note && <><br /><em className="early">{x.r.note}</em></>}</p>
-              <Book x={x} />
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-function BigList({ rows }: { rows: Row[] }) {
-  const F = ['All', ...Object.keys(COURSES), 'Online']
-  const [f, setF] = useState('All')
-  const list = rows.filter((x) => f === 'All' || x.course === f || (f === 'Online' && /online/i.test(x.r.venue))).slice(0, 7)
-  return (
-    <section className="cases biglist">
-      <Opt style={{ left: 'var(--o-edge)', top: -26 }}>Option 3, the big list</Opt>
-      <div className="cases__l"><div>
-        <h2 className="h rise">Every date, <I>soonest</I> first<Ast /></h2>
-        <ul className="filt">{F.map((x) => <li key={x}><button type="button" aria-pressed={f === x} onClick={() => setF(x)}>{x}</button></li>)}</ul>
-      </div></div>
-      <div className="cases__r">
-        {list.map((x) => {
-          const d = new Date(x.r.start)
-          return (
-            <div className="bl rise on" key={x.course + x.r.start}>
-              <div className="bl__d"><b>{NUM.format(d)}</b><span>{MON.format(d)} {WD.format(d)}</span></div>
-              <div className="bl__t"><h3>{x.course}</h3><p className="read">{x.r.time}, {x.r.venue}</p>{x.r.note && <p className="early">{x.r.note}</p>}</div>
-              <div className="bl__p">{x.r.price}</div>
-              <Book x={x} />
-            </div>
-          )
-        })}
       </div>
     </section>
   )
@@ -240,7 +223,6 @@ export default function Options() {
   const now = useNow()
   const root = useRef<HTMLDivElement>(null)
   const rows = upcoming(0, now)
-  const strip = rows.slice(0, 6)
   const [clock, setClock] = useState('')
 
   useEffect(() => {
@@ -259,13 +241,14 @@ export default function Options() {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target) } }), { threshold: 0.15 })
     el.querySelectorAll('.rise, .big').forEach((x) => io.observe(x))
     const nav = el.querySelector<HTMLElement>('.odd-nav')!
-    const ch = el.querySelector<HTMLElement>('.ch')!
-    const track = el.querySelector<HTMLElement>('.ch__track')!
-    const str = el.querySelector<SVGSVGElement>('.ch__string')!
+    const ch = el.querySelector<HTMLElement>('.ch')
+    const track = el.querySelector<HTMLElement>('.ch__track')
+    const str = el.querySelector<SVGSVGElement>('.ch__string')
     const bands = [...el.querySelectorAll<HTMLElement>('.oband')]
     const sway = [...el.querySelectorAll<HTMLElement>('[data-sway]')].map((x) => ({ x, base: Number(x.dataset.sway) }))
     const spins = [...el.querySelectorAll<SVGElement>('[data-spin]')]
     const size = () => {
+      if (!ch || !track || !str) return
       if (phone()) { ch.style.height = ''; return }
       ch.style.height = innerHeight + track.scrollWidth - innerWidth + 'px'
       const w = track.scrollWidth, y = innerHeight * 0.2 - 4
@@ -280,7 +263,7 @@ export default function Options() {
       if (Math.abs(dy) > 2) nav.classList.toggle('hide', dy > 0 && y > innerHeight)
       if (!reduce) {
         vel += (dy - vel) * 0.12
-        if (!phone()) {
+        if (ch && track && !phone()) {
           const p = Math.min(1, Math.max(0, (y - ch.offsetTop) / (ch.offsetHeight - innerHeight)))
           track.style.transform = `translateX(${-p * (track.scrollWidth - innerWidth)}px)`
         }
@@ -325,8 +308,8 @@ export default function Options() {
 
       {/* TOP B: a shorter photo */}
       <section className="ohero otop-b">
-        <img src="/images/ex/x-ch1.jpg" alt="" />
-        <Opt style={{ left: 'var(--o-edge)', top: 100, zIndex: 4 }}>Top, option B, a shorter photo</Opt>
+        <img src="/images/class-avalon.webp" alt="A class at Avalon" />
+        <Opt style={{ left: 'var(--o-edge)', top: 100, zIndex: 4 }}>Top, option B, a shorter photo (a real class)</Opt>
         <div className="ohero__in">
           <h1 className="h"><span style={{ animationDelay: '.1s' }}>Pick</span> <span style={{ animationDelay: '.2s' }}><I>your</I></span> <span style={{ animationDelay: '.3s' }}>course</span></h1>
           <p>Four short courses, in person on Sydney's Northern Beaches and online. One question finds yours.</p>
@@ -357,55 +340,7 @@ export default function Options() {
         </div>
       </section>
 
-      {/* WHAT'S ON 1: the string */}
-      <section className="ch" id="whats-on">
-        <div className="ch__pin">
-          <div className="ch__track">
-            <svg className="ch__string" aria-hidden="true"><path /></svg>
-            <div className="panel panel--intro">
-              <Opt style={{ position: 'relative', left: 0, top: 0, marginBottom: 30, alignSelf: 'flex-start' }}>What's on, option 1, the string</Opt>
-              <h2 className="h">What's <I>on</I></h2>
-              <p className="small">The next six, soonest first. Scroll and they slide past.</p>
-            </div>
-            {strip.map((x, i) => {
-              const d = new Date(x.r.start)
-              return (
-                <article className="panel panel--ch panel--date" key={x.course + x.r.start}>
-                  <div className="photos">
-                    <figure className="pol pol--big" data-sway={i % 2 ? 2 : -2} style={{ transform: `rotate(${i % 2 ? 2 : -2}deg)` }}>
-                      <img src={COURSES[x.course]?.img} alt="" loading="lazy" /><figcaption>{x.course}</figcaption>
-                    </figure>
-                    {i === 1 && <div className="sticky hand" style={{ left: '2%', top: '56%', transform: 'rotate(-5deg)' }}>{x.r.note ? 'early bird!' : 'small room'}</div>}
-                    {i % 3 === 0 && <Ast style={{ left: '64%', top: '62%' }} />}
-                  </div>
-                  <div className="chtext">
-                    <div className="kick">{x.r.venue}</div>
-                    <h3><b>{NUM.format(d)}</b>{MON.format(d)} {WD.format(d)}<br />{x.course}</h3>
-                    <p className="read">{x.r.time}. {x.r.price}{x.r.note ? `. ${x.r.note}` : ''}</p>
-                    <Book x={x} />
-                  </div>
-                </article>
-              )
-            })}
-            <div className="panel panel--end">
-              <h2 className="h">Dates <I>don't</I> suit?</h2>
-              <p className="small">Tell us where and when, and we'll tell you first.</p>
-              <div><a className="obtn obtn--red obtn--first" href="#talk">Tell me first <b>→</b></a></div>
-              <div className="sticky hand sticky--flow">or come online, replay included</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* WHAT'S ON 2: the calendar */}
-      <section className="calsec">
-        <Opt style={{ left: 'var(--o-edge)', top: 40 }}>What's on, option 2, the calendar</Opt>
-        <h2 className="h rise">The calendar <I>on</I> paper</h2>
-        <Calendar rows={rows} />
-      </section>
-
-      {/* WHAT'S ON 3: the big list */}
-      <BigList rows={rows} />
+      <WhatsOn rows={rows} />
 
       <Quiz rows={rows} />
 

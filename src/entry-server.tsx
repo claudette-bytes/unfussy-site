@@ -12,4 +12,4 @@ export function render(url: string) {
     </StaticRouter>,
   )
 }
-export const routes = ['/', '/options', '/courses', ...PAGES.map((p) => `/${p.path}`), '/blog', '/privacy', '/booking-terms', ...POSTS.map((p) => `/blog/${p.slug}`)]
+export const routes = ['/', '/options', '/courses', '/calculator', ...PAGES.map((p) => `/${p.path}`), '/blog', '/privacy', '/booking-terms', ...POSTS.map((p) => `/blog/${p.slug}`)]

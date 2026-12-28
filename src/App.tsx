@@ -3,7 +3,8 @@ import Layout from './components/Layout'
 import Home from './pages/Home'
 import Options from './pages/Options'
 import Preview from './pages/Preview'
-import SitePage from './pages/SitePage'
+import OddPage from './pages/OddPage'
+import CalculatorPage from './pages/CalculatorPage'
 import Courses from './pages/Courses'
 import NotFound from './pages/NotFound'
 import Privacy from './pages/Privacy'
@@ -18,15 +19,16 @@ export function AppRoutes() {
         <Route index element={<Home />} />
         <Route path="preview" element={<Preview />} />
         <Route path="options" element={<Options />} />
-        <Route path="about" element={<SitePage path="about" />} />
-        <Route path="builds" element={<SitePage path="builds" />} />
-        <Route path="corporate" element={<SitePage path="corporate" />} />
-        <Route path="membership" element={<SitePage path="membership" />} />
-        <Route path="courses/your-first-ai" element={<SitePage path="courses/your-first-ai" />} />
-        <Route path="courses/agents-and-automations" element={<SitePage path="courses/agents-and-automations" />} />
-        <Route path="courses/put-ai-to-work" element={<SitePage path="courses/put-ai-to-work" />} />
-        <Route path="courses/diy-pa" element={<SitePage path="courses/diy-pa" />} />
+        <Route path="about" element={<OddPage path="about" />} />
+        <Route path="builds" element={<OddPage path="builds" />} />
+        <Route path="corporate" element={<OddPage path="corporate" />} />
+        <Route path="membership" element={<OddPage path="membership" />} />
+        <Route path="courses/your-first-ai" element={<OddPage path="courses/your-first-ai" />} />
+        <Route path="courses/agents-and-automations" element={<OddPage path="courses/agents-and-automations" />} />
+        <Route path="courses/put-ai-to-work" element={<OddPage path="courses/put-ai-to-work" />} />
+        <Route path="courses/diy-pa" element={<OddPage path="courses/diy-pa" />} />
         <Route path="courses" element={<Courses />} />
+        <Route path="calculator" element={<CalculatorPage />} />
         <Route path="blog" element={<BlogList />} />
         <Route path="blog/:slug" element={<BlogPost />} />
         <Route path="courses/:slug" element={<NotFound />} />

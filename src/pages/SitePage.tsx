@@ -102,7 +102,7 @@ function Arrow() {
 
 // The moving card at the top of a page: a request types itself, the answer arrives, and you can
 // flick to another one or copy the request to try it yourself.
-function ChatCard({ prompts }: { prompts: Prompt[] }) {
+export function ChatCard({ prompts }: { prompts: Prompt[] }) {
   const [i, setI] = useState(0)
   const [copied, setCopied] = useState(false)
   const reduce = useReducedMotion()
@@ -450,7 +450,7 @@ export function WhereNext({ path }: { path: string }) {
 // Kept so pages that call it keep working. Each section now carries its own colour (see pages.css).
 export function usePageTone(_key: string) {}
 
-function schemaFor(p: PageData): object[] {
+export function schemaFor(p: PageData): object[] {
   const url = `${SITE}/${p.path}`
   const out: object[] = [
     { '@type': 'WebPage', '@id': url, url, name: p.title, description: p.description, inLanguage: 'en-AU', isPartOf: { '@type': 'WebSite', name: 'Unfussy AI', url: SITE } },

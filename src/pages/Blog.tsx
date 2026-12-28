@@ -1,9 +1,8 @@
 import { useParams } from 'react-router-dom'
 import { Seo, SITE } from '../components/Seo'
-import { Reveal } from '../components/Reveal'
-import { Bobble } from '../components/Bobble'
 import { WipeLink } from '../components/PageWipe'
-import { Rise, WhereNext, usePageTone } from './SitePage'
+import { OddShell, TopA, Ast } from '../components/Odd'
+import { Next } from './OddPage'
 import NotFound from './NotFound'
 import fatigue from '../content/blog/ai-fatigue.md?raw'
 import meetings from '../content/blog/claude-meetings.md?raw'
@@ -18,55 +17,52 @@ export const POSTS: Post[] = [
 const nice = (d: string) => new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Australia/Sydney' }).format(new Date(`${d}T12:00:00+11:00`))
 
 export function BlogList() {
-  usePageTone('blog')
   return (
-    <div className="pg">
+    <OddShell className="oddp--blog">
       <Seo title="Blog | Plain-word notes on AI for small business | Unfussy AI" description="Plain-word articles on using AI in a small business, from Bel and Claudette at Unfussy AI on Sydney's Northern Beaches." path="blog" schema={[{ '@type': 'Blog', name: 'Unfussy AI blog', url: `${SITE}/blog`, blogPost: POSTS.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: `${SITE}/blog/${p.slug}`, datePublished: p.date })) }]} />
-      <section className="pg-sec pg-hero pg-hero--short" data-tint="var(--paper)" data-bg="W">
-        <div className="hero__wash hero__wash--sea" aria-hidden="true" />
-        <div className="wrap">
-          <h1 className="pg-h1"><Rise now parts={[{ hl: false, t: 'The' }, { hl: true, t: 'blog' }]} delay={0.1} /></h1>
-          <div className="pg-posts">
-            {POSTS.map((p, i) => (
-              <Reveal now key={p.slug} pop tilt={i % 2 ? 2 : -2} delay={0.2 + i * 0.1}>
-                <Bobble className={`pg-card pg-post pg-card--${i % 2 ? 'paper' : 'sea'}`}>
-                  <p className="example__tag">{nice(p.date)}</p>
-                  <h2 className="pg-card__title"><WipeLink to={`/blog/${p.slug}`}>{p.title}</WipeLink></h2>
-                  <p>{p.description}</p>
-                  <span className="pg-door__go" aria-hidden="true">&rarr;</span>
-                </Bobble>
-              </Reveal>
-            ))}
-          </div>
-        </div>
+      <TopA h1={[{ hl: false, t: 'The' }, { hl: true, t: 'blog' }]} line="Plain-word notes on AI for small business, from the two of us." />
+      <section className="oposts">
+        {POSTS.map((p, i) => (
+          <article className="case opost rise" key={p.slug} style={{ transform: `rotate(${i % 2 ? 0.6 : -0.6}deg)` }}>
+            <div className="case__t">
+              <span className="tag"><time dateTime={p.date}>{nice(p.date)}</time> · {p.by}</span>
+              <h2><WipeLink to={`/blog/${p.slug}`}>{p.title}</WipeLink></h2>
+              <p className="read">{p.description}</p>
+              <WipeLink className="obtn obtn--first" to={`/blog/${p.slug}`}>Read it <b>→</b></WipeLink>
+            </div>
+            {i === 0 && <Ast style={{ right: 18, top: 18, width: 40, height: 40 }} />}
+          </article>
+        ))}
       </section>
-      <WhereNext path="blog" />
-    </div>
+      <Next path="blog" />
+    </OddShell>
   )
 }
 
 export function BlogPost({ slug: fixed }: { slug?: string }) {
   const params = useParams()
   const slug = fixed ?? params.slug
-  usePageTone(`blog/${slug}`)
   const p = POSTS.find((x) => x.slug === slug)
   if (!p) return <NotFound />
   const blocks = p.body.trim().split(/\n\s*\n/)
   const url = `${SITE}/blog/${p.slug}`
   return (
-    <div className="pg">
+    <OddShell className="oddp--post">
       <Seo title={`${p.title} | Unfussy AI`} description={p.description} path={`blog/${p.slug}`} schema={[
         { '@type': 'BlogPosting', headline: p.title, description: p.description, datePublished: p.date, dateModified: p.date, url, mainEntityOfPage: url, inLanguage: 'en-AU', author: { '@type': 'Organization', name: 'Unfussy AI', url: SITE }, publisher: { '@id': `${SITE}/#org` } },
         { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE}/blog` }, { '@type': 'ListItem', position: 3, name: p.title, item: url }] },
       ]} />
-      <article className="pg-sec pg-article" data-tint="var(--paper)" data-bg="W">
-        <div className="wrap pg-article__in">
-          <p className="pg-article__meta"><WipeLink to="/blog">Blog</WipeLink> · <time dateTime={p.date}>{nice(p.date)}</time> · {p.by}</p>
-          <h1 className="pg-article__title">{p.title}</h1>
+      <section className="ostate otop otop--post">
+        <p className="otop__meta"><WipeLink to="/blog">Blog</WipeLink> · <time dateTime={p.date}>{nice(p.date)}</time> · {p.by}</p>
+        <h1 className="h"><span className="tw">{p.title}</span></h1>
+      </section>
+      <article className="oarticle">
+        <div className="oarticle__in">
           {blocks.map((b, i) => b.startsWith('## ') ? <h2 key={i}>{b.slice(3)}</h2> : <p key={i}>{b}</p>)}
+          <p className="oarticle__by">Written by {p.by} at Unfussy AI, who teach AI in plain words and build automations for small businesses from Sydney's Northern Beaches. <WipeLink to="/about">About us</WipeLink></p>
         </div>
       </article>
-      <WhereNext path="blog" />
-    </div>
+      <Next path="blog" />
+    </OddShell>
   )
 }

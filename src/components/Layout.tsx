@@ -131,8 +131,8 @@ function ScrollToHash() {
 }
 
 export default function Layout() {
-  // The home page brings its own menu and footer (28 December 2026, copied from Claudette's example).
-  const p = useLocation().pathname, home = p === '/' || p === '/options'
+  // Every page brings its own menu and footer now (28 December 2026, from Claudette's example). Only /preview keeps the old ones.
+  const home = useLocation().pathname !== '/preview'
   return (
     <WipeProvider>
       <a className="skip" href="#main">Skip to content</a>
