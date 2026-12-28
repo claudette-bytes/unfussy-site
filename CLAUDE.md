@@ -240,3 +240,12 @@ Claudette: "do a full rebuild". The home page was rebuilt from an empty page.
 - The logo animates without changing its shape (Logo.tsx, `.lm-*` in global.css): the table draws in, the two figures sit down and nod, and they lean in on hover. Off when motion is reduced.
 - Designer pass, 28 December: no pale highlight strokes on home headings and no handwritten eyebrow above each heading. The one signature mark is the Clay line under "fuss.", echoed under "you" in the whole-point line. Handwriting only where it says something (just ask, I want to…, Claudette and Bel). Headings balance their lines.
 - "I can't even see what you are selling" (Claudette, 28 December): the first screen now names the three products. A plain line above the headline ("AI courses, team training and automation builds for small business"), and the three doors are Hands-on AI courses (In person or online. From $49.), AI training for your team (At your workplace or online.) and Automations and agents (Built around how you work. Yours to keep.). The "We teach you AI…" line was cut because the doors now say it. All NOT YET APPROVED.
+
+## Home rebuilt from her references, 28 December 2026 (late)
+
+Claudette: "do a rebuild again if you need instead of more fixes", "boring", "nothing sells", "movement ideas over ridden with teal wash and bad handwriting fonts".
+- `src/pages/Home.tsx` rebuilt to the 3 September 2026 plan (artifact "Unfussy Site Rebuild"): hero (what we sell, headline, See what's on and Talk to us, typing box), three doors that open real pages (/courses, /corporate, /builds), What's on (the calendar), proof (three build outcomes and two reviews), the calculator, a small Who you'll be working with, the fill-in form, latest notes, keep in touch.
+- References used: Trusst's typing box, Kaffeen's logo used big as a picture (the two figures sit at the table above the typing box), motion.dev bobble on the door cards.
+- White page, teal accents only. All home sections are `var(--paper)` so the scroll glide never washes teal. No handwriting font on the home page. One Clay mark, the line under "fuss.".
+- Styles: `src/styles/home-q.css` (root `.hq`, used alongside `.hp` for the shared type scale and grid). PullUpAChair takes `light` to run on white.
+- Header button and form button say "Talk to us" and "Send it to us", because strangers didn't know what "Pull up a chair" meant.

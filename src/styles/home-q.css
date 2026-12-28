@@ -1,0 +1,100 @@
+/* Home page rebuild, 28 December 2026 (root .hq, alongside .hp for the shared type scale, grid and spacing).
+   From Claudette's references: white page, teal accents, the typing box (Trusst), the logo big as a picture (Kaffeen),
+   cards that bobble with pointer speed (motion.dev), short screens and three doors (3 September plan).
+   No handwriting font, no teal washes, no highlight strokes. One Clay mark: the line under "fuss.". */
+
+.hq { --fg: var(--ink); --fg-soft: var(--soft); --accent: var(--sea); --line: var(--rule); color: var(--ink); }
+.hq .hand { display: none !important; }
+.hq .hl { background: none !important; }
+
+.hq-sec { padding: var(--section) 0; border-top: 1px solid var(--rule); }
+.hq .hq-hero { border-top: 0; padding-top: var(--s7); }
+.hq #calculator, .hq #pull-up-a-chair { border-top: 1px solid var(--rule); }
+
+/* Buttons: one style, one soft corner. */
+.hq-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: var(--r); background: var(--sea); color: var(--paper); border: 1.5px solid var(--sea); font: 600 1.0625rem/1 'DM Sans', sans-serif; text-decoration: none; transition: background .2s ease, transform .2s ease; }
+.hq-btn:hover { background: var(--sea-hover, #1A8A82); transform: translateY(-2px); }
+.hq-btn--line { background: transparent; color: var(--sea); }
+.hq-btn--line:hover { background: var(--sea-hl); }
+.hq-actions { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s5); }
+
+/* 01 Hero. */
+.hq-hero__grid { display: grid; grid-template-columns: 7fr 5fr; gap: var(--s7); align-items: center; }
+.hq-what { font-weight: 600; font-size: var(--t-small) !important; letter-spacing: .08em; text-transform: uppercase; color: var(--sea); margin-bottom: var(--s3) !important; max-width: none !important; }
+.hq h1 { font-size: clamp(3.5rem, 1.6rem + 6vw, 7.5rem); line-height: .98; letter-spacing: -0.025em; }
+.hq-sub { font-size: var(--t-h3) !important; line-height: 1.4 !important; max-width: 30ch !important; margin-top: var(--s4) !important; }
+.hq-proof { margin-top: var(--s5) !important; color: var(--soft); }
+.hq-stars { color: var(--sea); letter-spacing: 2px; margin-right: 6px; }
+.hq-proof small { display: block; margin-top: 4px; }
+
+/* The two of them at the table, the typing box on the table. */
+.hq-table { position: relative; }
+.hq-table__mark { display: block; width: 62%; margin: 0 auto -6px; color: var(--ink); position: relative; z-index: 1; pointer-events: none; }
+.hq-table__mark svg { width: 100%; height: auto; display: block; }
+.hq-table__box .ask { border: 1px solid var(--rule) !important; border-top: 0 !important; border-radius: 0 0 var(--r) var(--r) !important; background: var(--paper) !important; min-height: 300px; padding: var(--s4) !important; box-shadow: none !important; }
+.hq-table__box .ask .ask__q { font-family: 'Crimson Pro', Georgia, serif; font-size: var(--t-h3) !important; line-height: 1.3 !important; color: var(--ink); }
+
+/* 02 Three doors: big Sea numbers, white cards with a hairline, bobble on hover, teal edge. */
+.hq-doors__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
+.hq-doors__grid > div { height: 100%; }
+.hq-door { height: 100%; }
+.hq-door__link { display: flex; flex-direction: column; gap: var(--s2); height: 100%; box-sizing: border-box; padding: var(--s4); border: 1px solid var(--rule); border-top: 3px solid var(--sea); border-radius: var(--r); background: var(--paper); color: var(--ink); text-decoration: none; transition: border-color .25s ease; }
+.hq-door__link:hover, .hq-door__link:focus-visible { border-color: var(--sea); }
+.hq-num { font-family: 'Crimson Pro', Georgia, serif; font-weight: 300; font-size: clamp(2.75rem, 2rem + 2vw, 4rem); line-height: 1; color: var(--sea); }
+.hq-door h3 { font-size: var(--t-h3) !important; }
+.hq-fact { color: var(--sea); font-weight: 600; font-size: var(--t-small) !important; }
+.hq-door__go { margin-top: auto; padding-top: var(--s3); border-top: 1px solid var(--rule); display: flex; justify-content: space-between; font-weight: 600; font-size: var(--t-small); color: var(--sea); }
+.hq-door__go span { transition: transform .25s ease; }
+.hq-door__link:hover .hq-door__go span { transform: translateX(5px); }
+
+/* 03 What's on. */
+.hq-more { margin-top: var(--s5) !important; }
+
+/* 04 Proof. */
+.hq-wins { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s6); }
+.hq-win { padding-top: var(--s3); border-top: 2px solid var(--sea); }
+.hq-win li { list-style: none; }
+.hq-win__big { font-family: 'Crimson Pro', Georgia, serif; font-weight: 300; font-size: var(--t-h2) !important; line-height: 1.05 !important; color: var(--sea); margin-bottom: var(--s3) !important; }
+.hq-win__who { margin-top: var(--s2) !important; font-size: var(--t-small) !important; font-weight: 600; color: var(--soft); }
+.hq-quotes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s6); margin-top: var(--s7); }
+.hq-quote blockquote { margin: 0; }
+.hq-quote blockquote p { font-family: 'Crimson Pro', Georgia, serif; font-size: var(--t-h3) !important; line-height: 1.35 !important; }
+
+/* 06 Who we are. */
+.hq-us__grid { display: grid; grid-template-columns: 4fr 8fr; gap: var(--s7); align-items: center; }
+.hq-us img { width: 100%; height: auto; border-radius: var(--r); display: block; }
+.hq-us h2 { margin-bottom: var(--s3) !important; }
+.hq-us p + p { margin-top: var(--s2); }
+
+/* 07 Talk to us, on white. */
+.hq .chair .chair__card { border: 1px solid var(--rule) !important; }
+.hq .chair .examples, .hq .chair .chair__us { display: none !important; }
+.hq .chair .btn { background: var(--sea) !important; color: var(--paper) !important; }
+
+/* 08 Latest notes. */
+.hq-notes__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
+.hq-note { display: flex; flex-direction: column; gap: var(--s2); height: 100%; padding: var(--s3) 0; border-top: 1px solid var(--ink); color: var(--ink); text-decoration: none; }
+.hq-note h3 { transition: color .2s ease; }
+.hq-note:hover h3 { color: var(--sea); }
+.hq-note__date { font-size: var(--t-small); color: var(--soft); }
+.hq-note p { color: var(--soft); }
+
+/* 09 Keep in touch. */
+.hq-keep__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s6); align-items: end; }
+.hq-keep h2 { margin-bottom: 0 !important; }
+.hq-keep input { border: 1px solid var(--rule) !important; border-radius: var(--r) !important; background: var(--paper) !important; color: var(--ink) !important; min-height: 52px; }
+.hq-keep button { border-radius: var(--r) !important; min-height: 52px; background: var(--sea) !important; color: var(--paper) !important; border: 0 !important; }
+.hq-keep p { color: var(--soft) !important; }
+body:has(.hq) .site-foot .foot-news { display: none !important; }
+
+@media (max-width: 899px) {
+  .hq .hq-hero { padding-top: var(--s5); }
+  .hq h1 { font-size: clamp(3.25rem, 15vw, 4.25rem); }
+  .hq-hero__grid, .hq-doors__grid, .hq-wins, .hq-quotes, .hq-us__grid, .hq-notes__list, .hq-keep__grid { grid-template-columns: 1fr; gap: var(--s5); }
+  .hq-actions .hq-btn { flex: 1 1 auto; }
+  .hq-table__mark { width: 55%; }
+  .hq-us img { max-width: 260px; }
+}
+.hq-table__mark { margin-bottom: -12%; }
+.hq .chair .chair__intro { display: none !important; }
+.hq .ask > :first-child { justify-content: flex-end !important; }

@@ -52,7 +52,7 @@ function Toggle({ label, on, onClick }: { label: string; on: boolean; onClick: (
   )
 }
 
-export default function PullUpAChair({ bg }: { bg?: boolean }) {
+export default function PullUpAChair({ bg, light }: { bg?: boolean; light?: boolean }) {
   const reduce = useReducedMotion()
   const id = useId()
   const [days, setDays] = useState<string[]>([])
@@ -72,7 +72,7 @@ export default function PullUpAChair({ bg }: { bg?: boolean }) {
   }
 
   return (
-    <section className="band chair has-glows" id="pull-up-a-chair" data-tint="var(--sea)">
+    <section className="band chair has-glows" id="pull-up-a-chair" data-tint={light ? 'var(--paper)' : 'var(--sea)'}>
       {bg ? <><MoveGradient tone="light" /><Contours tone="sea" /></> : <Glows flip />}
       <div className="wrap">
         <Reveal>
