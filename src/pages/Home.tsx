@@ -4,7 +4,6 @@ import StatementPreview from '../components/StatementPreview'
 import Calculator from '../components/Calculator'
 import PullUpAChair from '../components/PullUpAChair'
 import Reviews from '../components/Reviews'
-import Built from '../components/Built'
 import KeepInTouch from '../components/KeepInTouch'
 import { useRef } from 'react'
 import { PageThread } from '../components/PageThread'
@@ -25,7 +24,6 @@ export default function Home() {
       />
       <Hero />
       <WhatWeDoPreview />
-      <Built />
       <Reviews />
       <StatementPreview />
       <Calculator bg />

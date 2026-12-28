@@ -1,41 +1,13 @@
-import { useRef } from 'react'
-import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react'
 import { Reveal } from './Reveal'
 import { WipeLink } from './PageWipe'
 import Dates from './Dates'
 import { Hl } from './Hl'
 
-// What we do, 28 December 2026: one big lead (Training, with a real class photo) and a smaller Builds beside it (60/40).
-// Under them, one Sea line pins on screen and draws as you scroll, branching to the three ways in.
-// No scrolljacking: the page scrolls normally, the line just keeps pace. Card wording approved 21 November 2026;
-// the three one-line descriptions were cut to their titles to halve the words.
-const WAYS = [
-  { title: 'Corporate and small group training', link: '/corporate', cta: 'Enquire', x: 16.7 },
-  { title: 'Individual courses', link: '/courses', cta: 'See the courses', x: 50 },
-  { title: 'Automations and agents', link: '/builds', cta: 'See builds', x: 83.3 },
-]
-const PATHS = ['M33.3 0 V30 C33.3 60 16.7 55 16.7 100', 'M33.3 30 C33.3 60 50 55 50 100', 'M83.3 0 V100']
-
-function Way({ w, i, p }: { w: (typeof WAYS)[number]; i: number; p: MotionValue<number> }) {
-  const at = 0.55 + i * 0.12
-  const o = useTransform(p, [at, at + 0.12], [0, 1])
-  const y = useTransform(p, [at, at + 0.12], [24, 0])
-  return (
-    <motion.li className="way" style={{ opacity: o, y }}>
-      <span className="way__dot" aria-hidden="true" />
-      <h3>{w.title}</h3>
-      <WipeLink to={w.link} className="p-link">{w.cta}</WipeLink>
-    </motion.li>
-  )
-}
-
+// What we do, 28 December 2026 (second pass): Training leads with a real class photo, Builds sits beside it
+// with a real dashboard we built (client name, initials and post titles removed, numbers rounded).
+// The pinned branching line was removed: Claudette said it served no purpose. The links sit under each side instead.
+// Card wording approved 21 November 2026. NOT YET APPROVED: the dashboard caption.
 export default function WhatWeDoPreview() {
-  const pin = useRef<HTMLDivElement>(null)
-  const reduce = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: pin, offset: ['start 70%', 'end end'] })
-  const sp = useSpring(scrollYProgress, { stiffness: 120, damping: 26 })
-  const p = useTransform(sp, (v) => (reduce ? 1 : v))
-  const draw = useTransform(p, [0, 0.6], [0, 1])
   return (
     <section className="band p-what" id="what-we-do" data-tint="var(--paper)">
       <div className="wrap">
@@ -50,25 +22,19 @@ export default function WhatWeDoPreview() {
               <span className="hand">learn it</span>
               <h3>Training</h3>
               <p>AI courses and team training in plain words. Bring a real job from your week and we'll show you how AI handles it.</p>
+              <p className="what2__links"><WipeLink to="/courses" className="p-link">Individual courses</WipeLink> <WipeLink to="/corporate" className="p-link">Corporate and small group training</WipeLink></p>
             </div>
           </Reveal>
           <Reveal delay={0.1} className="what2__side">
             <span className="hand">or hand it over</span>
             <h3>Builds</h3>
             <p>We're the AI people for small businesses that run without an IT team.</p>
+            <figure className="what2__shot">
+              <img src="/images/dash-social.webp" alt="A social media dashboard we built: every channel's numbers on one screen, the week's posts below and posts waiting for a yes" width={1200} height={833} loading="lazy" />
+              <figcaption>A social media dashboard we built for an artist. Names and numbers changed.</figcaption>
+            </figure>
+            <p className="what2__links"><WipeLink to="/builds" className="p-link">Automations and agents</WipeLink></p>
           </Reveal>
-        </div>
-
-        <div className="what2__pin" ref={pin}>
-          <div className="what2__stage">
-            <svg className="what2__line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              {PATHS.map((d) => <path key={`b${d}`} d={d} className="flowline__base" />)}
-              {PATHS.map((d) => <motion.path key={d} d={d} className="flowline__fill flowline__fill--sea" style={{ pathLength: draw }} />)}
-            </svg>
-            <ol className="ways">
-              {WAYS.map((w, i) => <Way key={w.title} w={w} i={i} p={p} />)}
-            </ol>
-          </div>
         </div>
 
         <Dates limit={3} />
