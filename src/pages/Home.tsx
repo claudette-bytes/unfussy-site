@@ -24,6 +24,12 @@ const DOORS = [
   { id: 'builds', want: 'Automations and agents', fact: 'Built around how you work. Yours to keep.', to: 'See builds' },
 ]
 
+const WINS = [
+  { big: 'Mornings back.', proof: 'Applications sorted before the inbox opens, LinkedIn answered in their own words, prep calls booked and follow-ups sent.', who: 'A recruitment agency build' },
+  { big: 'From zero clues to zero stress.', proof: '“The automations in my business are life changing, especially the connectors help and social media dashboard.”', who: 'Anna, Artist, on Google' },
+  { big: 'Quotes in minutes, not hours.', proof: 'Quotes built from the NDIS price guide, service agreements signed on a phone and filed to Teams.', who: 'An NDIS provider build' },
+]
+
 export default function Home() {
   const reduce = useReducedMotion()
   const go = (e: MouseEvent, id: string) => {
@@ -51,24 +57,82 @@ export default function Home() {
             <Reveal now delay={0.15}>
               <p className="hp-lead hp-why">Get your evenings back.</p>
             </Reveal>
-            {/* The three ways in (Claudette, 28 December 2026: "I am interested in courses and it takes you to the courses area").
-                Each door scrolls to its own section below. Door wording NOT YET APPROVED. */}
-            <nav className="hp-doors" aria-label="What are you after?">
-              {DOORS.map((d, i) => (
-                <Reveal now delay={0.45 + i * 0.08} key={d.id}>
-                  <a className="hp-row" href={`#${d.id}`} onClick={(e) => go(e, d.id)}>
-                    <span className="hp-row__name"><span className="hp-row__want">{d.want}</span><span className="hp-row__fact">{d.fact}</span></span>
-                    <span className="hp-row__to">{d.to}<span className="hp-row__arrow" aria-hidden="true">↓</span></span>
-                  </a>
-                </Reveal>
-              ))}
-            </nav>
+            <Reveal now delay={0.25}>
+              <div className="hp-actions">
+                <a href="#offer" className="hp-btn hp-btn--light" onClick={(e) => go(e, 'offer')}>See what we do</a>
+                <a href="#pull-up-a-chair" className="hp-btn hp-btn--line" onClick={(e) => go(e, 'pull-up-a-chair')}>Talk to us</a>
+              </div>
+            </Reveal>
           </div>
           <Reveal now delay={0.3} className="hp-hero__demo"><HeroAsk />
               <Reveal now delay={0.35}>
                 <p className="hp-proof"><span aria-label="5 out of 5 stars">★★★★★</span> “Every single one was mind-blowing.” <small>Casey, Biznaga, on Google</small></p>
               </Reveal>
           </Reveal>
+        </div>
+      </section>
+
+      {/* What we sell, its own section straight after the top (Claudette, 28 December 2026). Heading NOT YET APPROVED. */}
+      <section className="hp-sec hp-offer" id="offer" data-tint="var(--paper)">
+        {/* The three ways in (Claudette, 28 December 2026: "I am interested in courses and it takes you to the courses area").
+            Each door scrolls to its own section below. Door wording NOT YET APPROVED. */}
+        <nav className="hp-wrap hp-doors" aria-label="What we do">
+          <Reveal><h2 className="hp-offer__h">Three ways we help</h2></Reveal>
+          {DOORS.map((d, i) => (
+            <Reveal delay={i * 0.08} key={d.id}>
+              <a className="hp-row" href={`#${d.id}`} onClick={(e) => go(e, d.id)}>
+                <span className="hp-row__name"><span className="hp-row__want">{d.want}</span><span className="hp-row__fact">{d.fact}</span></span>
+                <span className="hp-row__to">{d.to}<span className="hp-row__arrow" aria-hidden="true">↓</span></span>
+              </a>
+            </Reveal>
+          ))}
+        </nav>
+      </section>
+
+      {/* Who we are. Words from the approved About page (pages.json). */}
+      <section className="hp-sec hp-us" id="who" data-tint="var(--paper)">
+        <div className="hp-wrap hp-us__grid">
+          <Reveal className="hp-us__photo">
+            <img src="/images/us-beach.webp" alt="Claudette and Bel on a deck above the water on Sydney's Northern Beaches" width={1000} height={850} loading="lazy" />
+            <span className="hand">Claudette and Bel</span>
+          </Reveal>
+          <div>
+            <Reveal>
+              <h2>Who you'll be working with</h2>
+              <p className="hp-lead">We're Bel and Claudette. Two business owners who got chatting over tea breaks, after swims in the rock pools and on the sidelines of kids' sport, until the chatting turned into Unfussy.</p>
+            </Reveal>
+            <div className="hp-us__two">
+              <Reveal className="hp-us__one">
+                <h3>Claudette</h3>
+                <p>Claudette's home ground is organisation, operations and small business. She has owned a few businesses of one to five people, so she knows the day to day grunt work from the inside.</p>
+              </Reveal>
+              <Reveal delay={0.08} className="hp-us__one">
+                <h3>Bel</h3>
+                <p>Bel brings the tech and customer experience know-how. She has spent years bringing AI into enterprise-level businesses, and she uses AI agents every day herself.</p>
+              </Reveal>
+            </div>
+            <Reveal><p className="hp-us__where">We're based on Sydney's Northern Beaches and work with small businesses across Australia. <WipeLink to="/about" className="hp-link">Our story</WipeLink></p></Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* What changes, with the proof beside each outcome (28 December 2026, Claudette: "nothing about it sells").
+          Outcomes and proof are approved words: the Builds examples (pages.json) and the two Google reviews.
+          The heading is NOT YET APPROVED. */}
+      <section className="hp-sec hp-wins" data-tint="var(--sea)">
+        <div className="hp-wrap">
+          <Reveal><h2>What you get back</h2></Reveal>
+          <ol className="hp-wins__list">
+            {WINS.map((w, i) => (
+              <Reveal key={w.big} delay={i * 0.08} className="hp-win">
+                <li>
+                  <p className="hp-win__big">{w.big}</p>
+                  <p className="hp-win__proof">{w.proof}</p>
+                  <p className="hp-win__who">{w.who}</p>
+                </li>
+              </Reveal>
+            ))}
+          </ol>
         </div>
       </section>
 

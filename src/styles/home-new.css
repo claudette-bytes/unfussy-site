@@ -312,3 +312,54 @@ body:has(.hp) footer .foot-news, body:has(.hp) .site-foot .foot-news { display: 
 .hp-row__want { font-size: clamp(1.625rem, 1rem + 1.5vw, 2.25rem) !important; }
 .hp-row__fact { font-size: var(--t-small); opacity: .85; }
 .hp .hp-doors { border-bottom: 1px solid rgba(255,255,255,.35); }
+
+/* The three offerings, their own white section after the top (28 December 2026).
+   Three equal columns. On hover a teal panel wipes up from the bottom and the words turn white. */
+.hp .hp-offer { padding-bottom: var(--s7) !important; }
+.hp .hp-offer .hp-doors { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: var(--s3); margin: 0 auto !important; border: 0 !important; }
+.hp .hp-offer .hp-offer__h { grid-column: 1 / -1; margin-bottom: var(--s4) !important; }
+.hp .hp-offer .hp-row { flex-direction: column; align-items: stretch; justify-content: space-between; gap: var(--s5); margin: 0; height: 100%; box-sizing: border-box; padding: var(--s4) var(--s3) var(--s3); border: 0; border-top: 2px solid var(--sea); color: var(--ink); }
+.hp .hp-offer .hp-row::before { background: var(--sea); border-radius: 0 0 var(--r) var(--r); clip-path: inset(100% 0 0 0); }
+.hp .hp-offer .hp-row:hover, .hp .hp-offer .hp-row:focus-visible { color: var(--paper); }
+.hp .hp-offer .hp-row:hover::before, .hp .hp-offer .hp-row:focus-visible::before { clip-path: inset(0 0 0 0); }
+.hp .hp-offer .hp-row__want { font-size: var(--t-h2) !important; line-height: 1.05; color: inherit; }
+.hp .hp-offer .hp-row:not(:hover) .hp-row__want { color: var(--sea); }
+.hp .hp-offer .hp-row__fact { font-size: var(--t-body); opacity: 1; margin-top: var(--s2); color: inherit; }
+.hp .hp-offer .hp-row__to { justify-content: space-between; padding-top: var(--s2); border-top: 1px solid currentColor; }
+@media (max-width: 899px) {
+  .hp .hp-offer .hp-doors { grid-template-columns: 1fr; padding: 0 var(--edge) !important; }
+  .hp .hp-offer .hp-row { gap: var(--s3); padding: var(--s3) 0; }
+  .hp .hp-offer .hp-row:hover::before { clip-path: inset(100% 0 0 0); }
+  .hp .hp-offer .hp-row:hover { color: var(--ink); }
+}
+.hp .hp-offer .hp-doors > :first-child { grid-column: 1 / -1; }
+.hp .hp-offer .hp-doors > div:not(:first-child) { height: 100%; }
+/* The top fills the first screen: room to breathe before the offerings, and its teal always settles. */
+@media (min-width: 900px) {
+  .hp section.hp-hero { min-height: calc(100svh - 72px) !important; display: grid; align-items: center; box-sizing: border-box; }
+  .hp section.hp-hero > .hp-wrap { width: 100%; }
+}
+
+/* What you get back: three outcomes, each with its proof underneath. Big words on teal. */
+.hp-wins__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s6); }
+.hp-win { padding-top: var(--s3); border-top: 1px solid var(--line); }
+.hp-win li { list-style: none; }
+.hp-win__big { font-family: 'Crimson Pro', Georgia, serif; font-weight: 300; font-size: var(--t-h2) !important; line-height: 1.05 !important; margin-bottom: var(--s3) !important; }
+.hp-win__proof { color: var(--fg-soft); }
+.hp-win__who { margin-top: var(--s2) !important; font-size: var(--t-small) !important; font-weight: 600; }
+
+/* Who we are: the photo big, the two of them named. */
+.hp-us__grid { display: grid; grid-template-columns: 5fr 7fr; gap: var(--s7); align-items: center; }
+.hp-us__photo img { width: 100%; height: auto; border-radius: var(--r); display: block; }
+.hp-us__photo .hand { margin-top: var(--s2); }
+.hp-us h2 { margin-bottom: var(--s3) !important; }
+.hp-us__two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); margin-top: var(--s5); }
+.hp-us__one { padding-top: var(--s3); border-top: 1px solid var(--line); }
+.hp-us__one h3 { margin-bottom: var(--s1); }
+.hp-us__where { margin-top: var(--s5) !important; color: var(--fg-soft); }
+.hp-us__where .hp-link { margin-left: var(--s1); }
+/* The photo now lives in Who we are, so the contact section doesn't repeat it. */
+.hp .chair .chair__us { display: none !important; }
+@media (max-width: 899px) {
+  .hp-wins__list, .hp-us__grid, .hp-us__two { grid-template-columns: 1fr; gap: var(--s5); }
+}

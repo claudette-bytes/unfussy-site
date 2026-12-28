@@ -155,7 +155,7 @@ export default function PullUpAChair({ bg }: { bg?: boolean }) {
 
                 <div className="chair__send">
                   <Magnetic>
-                    <button type="submit" className="btn" disabled={state === 'sending'}>{state === 'sending' ? 'Sending' : 'Pull up a chair'}</button>
+                    <button type="submit" className="btn" disabled={state === 'sending'}>{state === 'sending' ? 'Sending' : 'Send it to us'}</button>
                   </Magnetic>
                   <p className="chair__promise">We'll come back to you within 24 hours. We love our AI, but two real humans still need to check their calendars.</p>
                 </div>

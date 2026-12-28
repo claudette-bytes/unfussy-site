@@ -40,7 +40,7 @@ function Header() {
           ))}
         </nav>
         <div className="head-actions">
-          <WipeLink to="/#pull-up-a-chair" className="btn btn--small">Pull up a chair</WipeLink>
+          <WipeLink to="/#pull-up-a-chair" className="btn btn--small">Talk to us</WipeLink>
           <button className="menu-btn" aria-expanded={open} aria-controls="menu-panel" onClick={() => setOpen((o) => !o)}>
             {open ? 'Close' : 'Menu'}
           </button>
