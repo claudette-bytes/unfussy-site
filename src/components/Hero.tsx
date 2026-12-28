@@ -1,41 +1,19 @@
 import { useRef } from 'react'
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react'
+import { motion, useReducedMotion, useSpring } from 'motion/react'
 import { Reveal } from './Reveal'
 import { WipeLink } from './PageWipe'
 import { Hl } from './Hl'
 import { Magnetic } from './Magnetic'
-import { TypeOn } from './TypeOn'
+import { HeroAsk } from './HeroAsk'
 
 // Top line approved by Claudette 21 November 2026. The site talks about AI, not one tool.
 const WORDS = ['Two', 'chicks.', 'Zero']
-const PROMPT =
-  'Read this morning\'s inbox and tell me which three emails need me today.'
-// Handwritten name tag on each photo, through to About.
-function NameTag({ name, delay, tilt }: { name: string; delay: number; tilt: number }) {
-  const reduce = useReducedMotion()
-  return (
-    <WipeLink to="/about" className="nametag" aria-label={`Meet ${name}`} style={{ rotate: `${tilt}deg` }}>
-      <motion.span
-        className="nametag__text"
-        initial={reduce ? false : { clipPath: 'inset(0 100% 0 0)' }}
-        animate={{ clipPath: 'inset(0 0% 0 0)' }}
-        transition={{ duration: 0.9, delay, ease: [0.45, 0, 0.2, 1] }}
-      >
-        {name}
-      </motion.span>
-    </WipeLink>
-  )
-}
-
 const rise = { type: 'spring', stiffness: 210, damping: 17 } as const
 
 export default function Hero() {
   const ref = useRef<HTMLElement>(null)
   const reduce = useReducedMotion()
 
-  // Photos drift apart as the hero scrolls away.
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const belY = useTransform(scrollYProgress, [0, 1], [0, -60])
 
   // The colour washes follow the pointer, lazily.
   const seaX = useSpring(0, { stiffness: 40, damping: 14 })
@@ -105,27 +83,10 @@ export default function Hero() {
             <p><span className="hero__stars" aria-label="5 out of 5 stars">★★★★★</span> “Every single one was mind-blowing.” <span>Casey, Biznaga, on Google</span></p>
           </Reveal>
 
-          <Reveal delay={0.5} pop tilt={-3} className="hero__cardwrap">
-            <aside className="prompt-card" aria-label="A prompt to try">
-              <span className="hand">try this one</span>
-              <p>
-                <TypeOn text={PROMPT} delay={0.8} />
-              </p>
-            </aside>
-          </Reveal>
         </div>
 
-        <div className="hero__photo-wrap">
-          {/* Real photo, November 2026: Bel (left) and Claudette (right) at the glass table. */}
-          <motion.figure className="hero__us" style={{ y: reduce ? 0 : belY }}
-            initial={reduce ? false : { clipPath: 'inset(100% 0 0 0)' }}
-            animate={{ clipPath: 'inset(0% 0 0 0)' }}
-            transition={{ duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <img src="/images/us-beach.webp" srcSet="/images/us-beach-500.webp 560w, /images/us-beach.webp 1000w" sizes="(max-width: 900px) 92vw, 520px" alt="Claudette and Bel laughing on a deck above the water on Sydney's Northern Beaches" width={1000} height={850} fetchPriority="high" />
-            <span className="hero__tag hero__tag--bel"><NameTag name="Bel" delay={0.9} tilt={-5} /></span>
-            <span className="hero__tag hero__tag--claudette"><NameTag name="Claudette" delay={1.05} tilt={4} /></span>
-          </motion.figure>
+        <div className="hero__askwrap">
+          <Reveal now delay={0.35}><HeroAsk /></Reveal>
         </div>
       </div>
     </section>

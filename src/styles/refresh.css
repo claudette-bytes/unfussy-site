@@ -193,3 +193,31 @@ html[data-tone='dark'] .minirev, html[data-tone='dark'] .minirev__who { color: i
    glides from one flat colour to the next as you scroll (mixed in oklab, so no muddy or stepped shades). */
 .home section[data-tint], .home .hero, .home .statement--a, .home .chair, .home .keep { background-color: transparent !important; }
 main [data-tint] > * { transition: opacity .45s cubic-bezier(.22,1,.36,1); }
+
+/* Hero, 28 December 2026 (second rebuild): words left, a box that types real requests right. No photo up here. */
+.home .hero__askwrap { align-self: center; position: relative; z-index: 2; }
+@media (min-width: 900px) { .home .hero__askwrap { padding-top: 40px; } }
+.ask { background: var(--paper); color: var(--ink); border: 0; border-radius: 0; padding: clamp(22px, 2.6vw, 34px); display: flex; flex-direction: column; gap: 14px; min-height: 340px; max-width: 520px; margin-left: auto; }
+.ask__bar { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--rule); padding-bottom: 10px; }
+.ask__bar .hand { color: var(--clay); font-size: 1.6rem; line-height: 1; }
+.ask__pause { font: inherit; font-size: 1rem; font-weight: 600; color: var(--sea); background: none; border: 0; padding: 6px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.ask__q { margin: 0; font-family: 'Crimson Pro', serif; font-weight: 400; font-size: clamp(1.45rem, 2.1vw, 1.85rem); line-height: 1.25; min-height: 3.75em; color: var(--ink); }
+.ask__a { margin: 0; padding: 14px 0 0 16px; border-left: 3px solid var(--sea); font-size: 1.0625rem; line-height: 1.5; color: var(--ink); }
+.ask__note { margin: 0; font-size: 1rem; color: var(--soft); }
+.ask__dots { display: flex; gap: 6px; margin-top: auto; }
+.ask__dots span { width: 18px; height: 3px; background: var(--rule); transition: background .4s, width .4s cubic-bezier(.22,1,.36,1); }
+.ask__dots span.is-on { width: 36px; background: var(--sea); }
+@media (max-width: 899px) { .ask { min-height: 0; margin: 8px 0 0; max-width: none; } .home .hero__askwrap { order: 3; } }
+
+/* "fuss." gets one smooth Clay line underneath: even, rounded ends, no slant, drawn in from the left. */
+.home .hero .hl { background-image: none !important; position: relative; display: inline-block; padding: 0; }
+.home .hero .hl::after { content: ""; position: absolute; left: .02em; right: .06em; bottom: .04em; height: .075em; border-radius: 999px; background: var(--clay); transform-origin: left center; animation: fussline .9s cubic-bezier(.22,1,.36,1) .8s both; }
+@keyframes fussline { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .home .hero .hl::after { animation: none; } }
+
+/* The photo of the two of them, small, in Pull up a chair. */
+.chair__us { margin-top: 22px; max-width: 300px; }
+.chair__us figure { margin: 0; }
+.chair__us img { display: block; width: 100%; height: auto; }
+.chair__us figcaption { color: var(--paper); font-size: 1.5rem; margin-top: 6px; }
+.home .hero .ask .hand { color: var(--clay) !important; opacity: 1 !important; }
