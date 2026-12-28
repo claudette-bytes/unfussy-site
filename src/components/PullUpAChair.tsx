@@ -18,8 +18,8 @@ export const EXAMPLES = [
   },
   {
     tag: 'Health clinic',
-    title: 'Onboarding with a gate',
-    text: 'The signed contract becomes the gate, so nothing is set up and no licences are paid for until someone signs. A monthly check picks up anyone who has gone quiet.',
+    title: 'Nothing starts until they sign',
+    text: 'Nothing gets set up and no software gets paid for until the contract is signed. A monthly check finds anyone who has gone quiet.',
   },
   {
     tag: 'NDIS provider',
