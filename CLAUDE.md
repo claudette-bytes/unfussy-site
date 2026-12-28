@@ -249,3 +249,13 @@ Claudette: "do a rebuild again if you need instead of more fixes", "boring", "no
 - White page, teal accents only. All home sections are `var(--paper)` so the scroll glide never washes teal. No handwriting font on the home page. One Clay mark, the line under "fuss.".
 - Styles: `src/styles/home-q.css` (root `.hq`, used alongside `.hp` for the shared type scale and grid). PullUpAChair takes `light` to run on white.
 - Header button and form button say "Talk to us" and "Send it to us", because strangers didn't know what "Pull up a chair" meant.
+
+## Home copied from Claudette's example, 28 December 2026 (night)
+
+Claudette sent a Dribbble design ("odd", editorial consultancy site) as a screen recording and said "copy exactly with my wording". Home is now that copy.
+- `src/pages/Home.tsx` (root `.odd`) and `src/styles/home-odd.css`. The home page brings its own menu and footer; Layout hides the site header, social strip, footer and sticky book bar on `/` only.
+- Sections: full-screen photo with "Two chicks. Zero fuss.", the big statement, Four ways we help (sideways scroll, photos pinned on a Clay string), About with the rolling word and the paper collage (one short line, then Our story), builds by industry with Anna's review, the two-minute tick check, the photo band, the fill-in form, the giant LET'S TALK footer with Sydney time.
+- Fonts: Barlow Condensed for the narrow capitals (as in the example), Crimson Pro slanted for the small words in headings, DM Sans for reading text, Oooh Baby on sticky notes. Claudette: use her fonts where they keep the feel.
+- Colours: the example's green and blue are Sea, its red is Clay, its cream is Ghost.
+- PHOTOS in `public/images/ex` are cut from the example for now and must be replaced before launch. Claudette is downloading stock and her own photos. Never generate images (Canva or otherwise); she said no.
+- Wording not yet approved: Four ways we help heading and intro, chapter kickers and sticky notes, the short About line, the builds heading, the two-minute check, the footer layout.
