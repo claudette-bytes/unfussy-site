@@ -166,3 +166,20 @@ html[data-tone='dark'] .minirev, html[data-tone='dark'] .minirev__who { color: i
 .home .hero__us img { aspect-ratio: 4 / 3.4; object-position: center 35%; }
 @media (min-width: 900px) { .home .hero__us { max-width: 440px; margin-left: auto; } }
 @media (max-width: 899px) { .home .hero__us { margin: 0; max-width: 340px; } .home .hero__us img { aspect-ratio: 4 / 3.2; } .home .hero__tag .nametag__text { font-size: 1.4rem; } }
+/* Beach photo, 28 December 2026: Claudette on the left, Bel on the right. */
+.home .hero__us img { aspect-ratio: 1000 / 850; object-position: center top; }
+.home .hero__tag--claudette { left: 4%; right: auto; bottom: 6%; }
+.home .hero__tag--bel { right: 4%; left: auto; bottom: 10%; }
+/* 28 December 2026 (Claudette): the menu is a flat, square bar across the top, not a pill. */
+.site-head--pill { top: 0; margin-bottom: 0; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.site-head--pill .site-head__row { width: auto; max-width: 1200px; border: 0; border-radius: 0; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 6px var(--gutter); min-height: 68px; }
+.site-head--pill + main .hero { padding-top: clamp(48px, 6vw, 88px); }
+
+/* The top of the home page sits on a solid teal band, white words. */
+.home .hero { background: var(--sea); color: var(--paper); padding-bottom: clamp(56px, 7vw, 96px); }
+.home .hero h1, .home .hero__sub, .home .hero__proof p, .home .hero__proof span, .home .hero__proof span:last-child { color: var(--paper) !important; }
+.home .hero .hl { background-image: linear-gradient(178deg, transparent 88%, var(--sea-hl) 88%, var(--sea-hl) 96%, transparent 96%) !important; color: var(--paper); }
+.home .hero__why { color: var(--sea-hl); }
+.home .hero .btn:not(.btn--ghost) { background: var(--paper); color: var(--sea); border-color: var(--paper); }
+.home .hero .btn--ghost, .home .hero .btn.btn--ghost { background: transparent; color: var(--paper); border-color: rgba(255,255,255,.7); }
+.home .hero__proof .stars, .home .hero__proof [aria-label*="stars"] { color: var(--paper); }

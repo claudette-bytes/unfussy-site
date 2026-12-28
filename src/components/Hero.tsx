@@ -46,7 +46,7 @@ export default function Hero() {
   return (
     <section
       className="hero"
-      data-tint="var(--paper)"
+      data-tint="var(--sea)"
       ref={ref}
       onPointerMove={(e) => {
         if (reduce || e.pointerType === 'touch') return
@@ -122,7 +122,7 @@ export default function Hero() {
             animate={{ clipPath: 'inset(0% 0 0 0)' }}
             transition={{ duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
           >
-            <img src="/images/us-selfie.webp" srcSet="/images/us-selfie-500.webp 500w, /images/us-selfie.webp 787w" sizes="(max-width: 900px) 92vw, 520px" alt="Bel and Claudette smiling, getting ready for a course" width={787} height={1000} fetchPriority="high" />
+            <img src="/images/us-beach.webp" srcSet="/images/us-beach-500.webp 560w, /images/us-beach.webp 1000w" sizes="(max-width: 900px) 92vw, 520px" alt="Claudette and Bel laughing on a deck above the water on Sydney's Northern Beaches" width={1000} height={850} fetchPriority="high" />
             <span className="hero__tag hero__tag--bel"><NameTag name="Bel" delay={0.9} tilt={-5} /></span>
             <span className="hero__tag hero__tag--claudette"><NameTag name="Claudette" delay={1.05} tilt={4} /></span>
           </motion.figure>
