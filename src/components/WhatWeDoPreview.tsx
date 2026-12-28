@@ -40,7 +40,7 @@ export default function WhatWeDoPreview() {
 
         {/* 28 December 2026: the dates as a calendar you flick through (Claudette). Heading NOT YET APPROVED. */}
         <div className="cal-wrap" id="courses">
-          <Reveal><h2 className="cal-wrap__h">Pick a <Hl>day</Hl></h2></Reveal>
+          <Reveal><h2 className="cal-wrap__h">Courses and <Hl>dates</Hl></h2></Reveal>
           <CourseCalendar />
           <MiniReview />
           <p className="dates__more"><WipeLink to="/courses" className="btn btn--ghost">See every course and date</WipeLink></p>
