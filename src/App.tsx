@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import Home from './pages/Home'
+import Options from './pages/Options'
 import Preview from './pages/Preview'
 import SitePage from './pages/SitePage'
 import Courses from './pages/Courses'
@@ -16,6 +17,7 @@ export function AppRoutes() {
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="preview" element={<Preview />} />
+        <Route path="options" element={<Options />} />
         <Route path="about" element={<SitePage path="about" />} />
         <Route path="builds" element={<SitePage path="builds" />} />
         <Route path="corporate" element={<SitePage path="corporate" />} />

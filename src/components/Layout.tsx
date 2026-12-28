@@ -132,7 +132,7 @@ function ScrollToHash() {
 
 export default function Layout() {
   // The home page brings its own menu and footer (28 December 2026, copied from Claudette's example).
-  const home = useLocation().pathname === '/'
+  const p = useLocation().pathname, home = p === '/' || p === '/options'
   return (
     <WipeProvider>
       <a className="skip" href="#main">Skip to content</a>
