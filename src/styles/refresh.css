@@ -162,3 +162,7 @@ html[data-tone='dark'] .minirev, html[data-tone='dark'] .minirev__who { color: i
 .home [data-tint="var(--sea)"] .hl, .home .chair .hl, .keep .hl { background-image: linear-gradient(178deg, transparent 90%, var(--sea-hl) 90%, var(--sea-hl) 97%, transparent 97%) !important; color: var(--paper) !important; }
 .home .statement--a .statement__line em { background-image: linear-gradient(178deg, transparent 90%, var(--sea-hl) 90%, var(--sea-hl) 97%, transparent 97%); }
 .home .hero__why { margin: 6px 0 0; font-size: 1.0625rem; font-weight: 600; color: var(--sea); }
+/* 28 December 2026 (Claudette): the photo took up the whole screen. Smaller and wider than tall. */
+.home .hero__us img { aspect-ratio: 4 / 3.4; object-position: center 35%; }
+@media (min-width: 900px) { .home .hero__us { max-width: 440px; margin-left: auto; } }
+@media (max-width: 899px) { .home .hero__us { margin: 0; max-width: 340px; } .home .hero__us img { aspect-ratio: 4 / 3.2; } .home .hero__tag .nametag__text { font-size: 1.4rem; } }
