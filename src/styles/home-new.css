@@ -1,0 +1,181 @@
+/* Home page, rebuilt 28 December 2026. Everything here is scoped to .hp (the new home root).
+   Rules from the layout research (CHI 2016 Rello et al., NN/g, Baymard, Butterick, Refactoring UI, Every Layout, Utopia):
+   - Body 18 to 20px. Five text sizes only: display, h2, h3, body, small.
+   - Body line height 1.55, headings 1.05 to 1.2. Reading text no wider than 60 characters.
+   - One 8px spacing scale. Inside a group < between groups < between sections (1:2:4).
+   - One content width (1200px), one side margin, one section padding.
+   - Corners: one small soft corner everywhere (8px; 6px for anything nested in a box). Never pills, never big bubbles.
+   - Colour: the whole screen is one flat colour that glides between sections (ScrollTint). Words follow the colour,
+     so they always read: Ink on white, white on teal. Boxes that sit on top (demo, chart, form fields) stay white with Ink. */
+
+.hp {
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px; --s6: 64px; --s7: 96px; --s8: 128px;
+  --t-small: 1rem;
+  --t-body: clamp(1.125rem, 1.08rem + 0.22vw, 1.25rem);
+  --t-h3: clamp(1.375rem, 1.25rem + 0.55vw, 1.75rem);
+  --t-h2: clamp(2.125rem, 1.6rem + 2vw, 3.375rem);
+  --t-display: clamp(3.25rem, 2rem + 5vw, 6rem);
+  --section: clamp(88px, 10vw, 152px);
+  --edge: clamp(20px, 4.5vw, 40px);
+  --r: 8px; --r-in: 6px;
+  --fg: var(--ink); --fg-soft: var(--soft); --accent: var(--sea); --on-accent: var(--paper); --line: var(--rule);
+  color: var(--fg);
+  font-size: var(--t-body);
+  line-height: 1.55;
+  transition: color .35s ease;
+}
+html[data-tone='dark'] .hp {
+  --fg: var(--paper); --fg-soft: rgba(255,255,255,.82); --accent: var(--paper); --on-accent: var(--sea); --line: rgba(255,255,255,.28);
+}
+
+/* Sections are see-through so the one screen colour shows; their words never wait faint. */
+.hp section, .hp .band { background: transparent !important; padding: var(--section) 0 !important; margin: 0 !important; min-height: 0 !important; color: inherit; }
+.hp [data-tint] > *, .hp [data-tint][data-ahead] > * { opacity: 1 !important; }
+.hp .has-glows::before, .hp .has-glows::after, .hp .glows { display: none !important; }
+
+/* Grid. */
+.hp-wrap, .hp .wrap { max-width: 1200px !important; margin: 0 auto !important; padding: 0 var(--edge) !important; box-sizing: border-box; }
+
+/* Type: five sizes. */
+.hp h1, .hp h2, .hp h3 { font-family: 'Crimson Pro', Georgia, serif; color: inherit; margin: 0; letter-spacing: -0.012em; }
+.hp h1 { font-size: var(--t-display); font-weight: 300; line-height: 1.02; }
+.hp h2 { font-size: var(--t-h2) !important; font-weight: 300; line-height: 1.1 !important; max-width: 20ch; margin-bottom: var(--s5) !important; }
+.hp h3 { font-size: var(--t-h3) !important; font-weight: 400; line-height: 1.2 !important; }
+.hp p, .hp li, .hp label, .hp input, .hp textarea { font-size: var(--t-body); line-height: 1.55; color: inherit; }
+.hp p { max-width: 60ch; margin: 0; }
+.hp small, .hp .label, .hp .hp-cap, .hp .pg-terms, .hp .cal__hint, .hp .ask__note, .hp .calc__note, .hp .cal-step, .hp .cal-pick__c span, .hp .cal__date, .hp .chair__promise p { font-size: var(--t-small) !important; line-height: 1.5 !important; }
+.hp .label { letter-spacing: .06em; text-transform: uppercase; font-weight: 600; color: var(--fg-soft); }
+.hp .hand { font-family: 'Oooh Baby', cursive; font-size: 1.625rem; line-height: 1; color: var(--clay); display: block; margin-bottom: var(--s1); }
+html[data-tone='dark'] .hp .hand { color: var(--sea-hl); }
+.hp .hl { color: inherit; }
+
+/* Links and buttons: one corner, one height. */
+.hp-link, .hp .p-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; font-size: var(--t-body); }
+.hp-link::after { content: '→'; text-decoration: none; display: inline-block; transition: transform .25s ease; }
+.hp-link:hover::after { transform: translateX(4px); }
+.hp-btn, .hp .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px !important; border-radius: var(--r) !important; font: 600 1.0625rem/1 'DM Sans', sans-serif !important; text-decoration: none; border: 1.5px solid var(--accent) !important; background: var(--accent) !important; color: var(--on-accent) !important; transition: transform .2s ease, background .2s ease, color .2s ease; cursor: pointer; }
+.hp-btn:hover, .hp .btn:hover { transform: translateY(-2px); }
+.hp-btn--line { background: transparent !important; color: var(--accent) !important; }
+
+/* 1. Opening. */
+.hp .hp-hero { padding-top: var(--s7) !important; }
+.hp-hero__grid { display: grid; grid-template-columns: 7fr 5fr; gap: var(--s7); align-items: center; }
+.hp-fuss { position: relative; white-space: nowrap; }
+.hp-fuss::after { content: ''; position: absolute; left: .02em; right: .18em; bottom: .02em; height: .07em; border-radius: 999px; background: var(--clay); transform-origin: left; animation: hpline .9s .5s cubic-bezier(.22,1,.36,1) both; }
+@keyframes hpline { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.hp-lead { font-size: var(--t-h3) !important; line-height: 1.4 !important; max-width: 30ch !important; margin-top: var(--s4) !important; }
+.hp-why { margin-top: var(--s2) !important; font-weight: 600; }
+.hp-actions { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s5); }
+.hp-proof { margin-top: var(--s5) !important; color: var(--fg-soft); }
+.hp-proof span { letter-spacing: 2px; margin-right: 6px; }
+.hp-proof small { display: block; margin-top: 4px; }
+.hp .ask { border-radius: var(--r) !important; background: var(--paper) !important; color: var(--ink) !important; max-width: none !important; margin: 0 !important; min-height: 340px; padding: var(--s4) !important; }
+.hp .ask p, .hp .ask .ask__q { color: var(--ink); }
+.hp .ask .hand { color: var(--clay) !important; }
+.hp .ask button, .hp .ask a { color: var(--sea) !important; }
+
+/* 2. What we do: equal halves, picture first. */
+.hp-two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s6); }
+.hp-way img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: var(--r); display: block; margin-bottom: var(--s4); border: 1px solid var(--line); }
+.hp-way h3 { margin-bottom: var(--s2); }
+.hp-way .hp-cap { margin-top: var(--s2) !important; color: var(--fg-soft); }
+.hp-links { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); margin-top: var(--s3) !important; }
+
+/* 3. Courses. */
+.hp .cal-flow { margin-top: 0; }
+.hp .cal-pick__c { border-radius: 0 !important; }
+.hp .cal-step { margin: var(--s6) 0 var(--s3) !important; }
+.hp .cal-pick .cal-step { margin: 0 !important; padding-bottom: var(--s3); }
+.hp .cal-step span, .hp .cal__nav, .hp .cal__cell, .hp .cal__sel { border-radius: var(--r-in) !important; }
+.hp .cal-get { padding-top: var(--s4); }
+.hp-after { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); margin-top: var(--s6); padding-top: var(--s4); border-top: 1px solid var(--line); }
+.hp-after > * { margin: 0 !important; }
+
+/* 4. The whole point. */
+.hp-statement__line { font-family: 'Crimson Pro', Georgia, serif; font-weight: 300; font-size: var(--t-display) !important; line-height: 1.05 !important; max-width: 16ch !important; }
+.hp-statement__line em { font-style: normal; background: linear-gradient(transparent 82%, rgba(205,235,230,.55) 82%, rgba(205,235,230,.55) 94%, transparent 94%); }
+
+/* 5. Reviews: one lead, one supporting. */
+.hp-reviews { display: grid; grid-template-columns: 5fr 7fr; gap: var(--s6); align-items: start; }
+.hp-review figure { margin: 0; padding-top: var(--s3); border-top: 1px solid var(--fg); }
+.hp-stars { color: var(--sea); letter-spacing: 2px; display: block; margin-bottom: var(--s2); }
+.hp-review blockquote { margin: 0 0 var(--s3); }
+.hp-review--lead blockquote p { font-family: 'Crimson Pro', Georgia, serif; font-size: var(--t-h3) !important; line-height: 1.35 !important; }
+.hp-review figcaption { color: var(--fg-soft); font-size: var(--t-small); }
+.hp-review figcaption strong { color: var(--fg); }
+.hp-reviews + .hp-cap { margin-top: var(--s5) !important; color: var(--fg-soft); }
+
+/* 6. Calculator: same scale, same corners. */
+.hp .calc { gap: var(--s6) !important; margin-top: 0 !important; }
+.hp .calc__intro { margin-bottom: var(--s5); }
+.hp .calc__intro h2 { margin-bottom: var(--s2) !important; }
+.hp .calc__chart, .hp .total { border-radius: var(--r) !important; }
+.hp .calc__chart { background: var(--paper) !important; color: var(--ink) !important; border: 1px solid var(--rule) !important; box-shadow: none !important; }
+.hp .calc__chart * { color: inherit; }
+.hp .total { background: var(--sea) !important; color: var(--paper) !important; }
+.hp .total * { color: var(--paper) !important; }
+.hp .total__weeks { background: var(--paper) !important; color: var(--sea) !important; border-radius: var(--r-in) !important; }
+.hp .total__weeks * { color: var(--sea) !important; }
+.hp .toggle, .hp .jobpills label, .hp .jobpills button, .hp .rate__field, .hp .jobrows button, .hp .jobrows input { border-radius: var(--r-in) !important; }
+.hp .bar__track, .hp .bar__track > * { border-radius: 3px !important; }
+
+/* 7. Pull up a chair. */
+.hp .chair__intro { margin-bottom: var(--s5); }
+.hp .chair__intro h2 { margin-bottom: var(--s2) !important; }
+.hp .chair__us img { border-radius: var(--r) !important; }
+.hp .chair__card { border-radius: var(--r) !important; background: var(--paper) !important; color: var(--ink) !important; padding: var(--s5) !important; border: 0 !important; box-shadow: none !important; }
+.hp .chair__card p, .hp .chair__card label, .hp .chair__card .mad { color: var(--ink) !important; }
+.hp .chair__card .btn { background: var(--sea) !important; color: var(--paper) !important; border-color: var(--sea) !important; }
+.hp .mad__in, .hp .mad input, .hp .mad textarea { border-radius: 0 !important; }
+.hp .mad__chips button, .hp .mad__chips label { border-radius: var(--r-in) !important; }
+.hp .examples { gap: var(--s4) var(--s6) !important; }
+.hp .example__tag { color: var(--fg-soft) !important; }
+
+/* 8. Keep in touch. */
+.hp-keep__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s6); align-items: end; }
+.hp-keep h2 { margin-bottom: 0 !important; }
+.hp-keep input { border-radius: var(--r) !important; background: var(--paper) !important; color: var(--ink) !important; min-height: 52px; }
+.hp-keep button { border-radius: var(--r) !important; min-height: 52px; background: var(--paper) !important; color: var(--sea) !important; border: 0 !important; }
+.hp-keep p { color: inherit !important; }
+
+/* Phones: one column, the headline, line and buttons inside the first screen. */
+@media (max-width: 899px) {
+  .hp .hp-hero { padding-top: var(--s5) !important; }
+  .hp-hero__grid, .hp-two, .hp-reviews, .hp-keep__grid { grid-template-columns: 1fr; gap: var(--s5); }
+  .hp h1 { font-size: clamp(3.25rem, 15vw, 4.25rem); }
+  .hp-lead { margin-top: var(--s3) !important; }
+  .hp-actions { margin-top: var(--s4); }
+  .hp-btn { flex: 1 1 auto; }
+  .hp .chair__card { padding: var(--s3) !important; }
+}
+
+/* Fixes after the first look, 28 December 2026. */
+/* The one-line statement is a pause: it fills the screen, so its teal always settles. */
+.hp .hp-statement { min-height: 100svh; display: grid; align-items: center; }
+/* The demo box reads at the same sizes as the page. */
+.hp .ask__q { font-family: 'Crimson Pro', Georgia, serif; font-size: var(--t-h3) !important; line-height: 1.3 !important; }
+.hp .ask__a, .hp .ask__a p { font-size: var(--t-body) !important; line-height: 1.5 !important; }
+/* Pull up a chair: story on the left, the form on the right. */
+@media (min-width: 900px) {
+  .hp .chair .wrap { display: grid !important; grid-template-columns: 5fr 7fr; column-gap: var(--s7); align-items: start; }
+  .hp .chair .wrap > * { grid-column: 1; }
+  .hp .chair .wrap > .chair__card { grid-column: 2; grid-row: 1 / span 3; position: sticky; top: 100px; }
+}
+.hp .chair__us { margin: 0 0 var(--s5) !important; max-width: 280px; }
+.hp .chair__us figure { margin: 0; }
+.hp .chair__us img { width: 100%; height: auto; display: block; }
+.hp .examples { display: grid !important; grid-template-columns: 1fr !important; gap: 0 !important; }
+.hp .example { background: transparent !important; border: 0 !important; border-top: 1px solid var(--line) !important; border-radius: 0 !important; padding: var(--s2) 0 !important; box-shadow: none !important; color: inherit !important; transform: none !important; }
+.hp .example h3 { font-size: var(--t-h3) !important; color: inherit !important; }
+.hp .example__tag { display: block; font-size: var(--t-small) !important; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; margin-bottom: 4px; }
+/* The footer sign-up repeats Keep in touch on the home page, so it steps aside there. */
+body:has(.hp) footer .foot-news, body:has(.hp) .site-foot .foot-news { display: none !important; }
+.hp section.hp-statement { min-height: 100svh !important; }
+.hp .hp-statement > .hp-wrap { width: 100%; }
+.hp .chair__card .mad, .hp .chair__card .mad input, .hp .chair__card .chair__promise p { font-size: var(--t-body) !important; line-height: 2 !important; }
+.hp .chair__card .chair__promise p { line-height: 1.5 !important; }
+.hp .hp-way img { height: auto !important; }
+.hp .chair .example .example__tag { color: var(--fg-soft) !important; }
+/* The fill-in sentence is the form's whole character, so it reads at the small-heading size. */
+.hp .chair__card .mad, .hp .chair__card .mad input { font-family: 'Crimson Pro', Georgia, serif; font-size: var(--t-h3) !important; line-height: 1.9 !important; }
+.hp .chair__card .mad__chips button, .hp .chair__card .mad__chips label { font-family: 'DM Sans', sans-serif; font-size: var(--t-small) !important; }

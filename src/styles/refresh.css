@@ -3,11 +3,11 @@
    Clay as a pen mark only, flat colour glide with a faint grain, quick settle-in motion. */
 
 /* 1. Square corners everywhere. Pills (buttons, chips) stay round; nothing else does. */
-:root { --radius-card: 0px; }
+:root { --radius-card: 8px; --r: 8px; --r-in: 6px; }
 .prompt-card, .nametag, .flow__card, .node, .course, .mcard, .example, .chair__card, .imgwipe, .member__img,
 .pg-chat, .pg-chat__reply, .pg-photo img, .pg-card, .pg-glance__col, .demo__win, .demo__row, .demo__slot, .demo__booked,
 .reviews__card, .p-card, .p-offer__inner, .calc__chart, .help__card, .field input, .field textarea, .dev-week__hour,
-.site-head--pill .menu-panel { border-radius: 0 !important; }
+.site-head--pill .menu-panel { border-radius: var(--r) !important; }
 /* Left-border cards read as templates: a plain hairline instead. */
 .prompt-card, .pg-chat { border-left-width: 1px !important; border-left-color: var(--rule) !important; }
 
@@ -271,7 +271,10 @@ main [data-tint] > * { transition: opacity .45s cubic-bezier(.22,1,.36,1); }
 /* Design rules, 28 December 2026 (Claudette: no round pills, use design principles).
    1. One corner style: square, everywhere. Buttons, chips, fields, the Book bar, name tags. (Replaces "rounded pills" in the October brief.)
    2. The colour fade now settles as a section enters the lower part of the screen (ScrollTint), so words are never left faint. */
-*, *::before { border-radius: 0 !important; }
+/* Corners (revised 28 December 2026, Claudette: "square or round, by design principles").
+   One small soft corner everywhere: buttons, fields, boxes and photos. Anything nested inside a box uses --r-in. */
+.btn, button, input, textarea, select, .stickybook, .pg-chip, .chip, .jobpill, .toggle, .stepper, .menu-panel, .ask, .cal__nav, .cal__mark, .cal-step span, .total, img, figure { border-radius: var(--r) !important; }
+.ask__a, .pg-chat__reply, .total__weeks, .cal__mark, .toggle button { border-radius: var(--r-in) !important; }
 .btn { padding-left: 26px; padding-right: 26px; letter-spacing: .01em; }
 main [data-tint][data-ahead] > * { opacity: 1; }
 /* Calendar step one: pick a course, see what you get. */

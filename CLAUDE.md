@@ -226,3 +226,13 @@ Claudette, 28 December 2026. These are intended. Do not undo them.
 - The colour fade is back on the home page. Sections are see-through, and ScrollTint settles the colour as a section enters the lower part of the screen.
 - The side line, the unlaunched apps section and the pinned branching line are gone.
 - `public/llms.txt` was added for AI assistants.
+
+## Home rebuild, 28 December 2026 (evening)
+
+Claudette: "do a full rebuild". The home page was rebuilt from an empty page.
+- `src/pages/Home.tsx` is new, root class `hp`. Its only styles are `src/styles/home-new.css`, scoped to `.hp`, so the older `.home` rules (home-a.css, refresh.css home parts, system.css) no longer reach it. system.css is no longer loaded.
+- Rules come from the layout research: five text sizes, body 18 to 20px, text no wider than 60 characters, one 8px spacing scale, one section padding, 1200px grid.
+- Corners (replaces "square everywhere"): one small soft corner, 8px, on buttons, fields, boxes and photos; 6px for anything nested in a box. Never pills, never big bubbles.
+- The whole screen is one flat colour that glides between sections; words follow it (Ink on white, white on teal), so they always read. White boxes on top keep Ink.
+- Reused parts: HeroAsk, CourseCalendar (pick a course first), Calculator, PullUpAChair (story left, form right), Newsletter. The footer sign-up is hidden on the home page because Keep in touch is there.
+- Hero.tsx, WhatWeDoPreview.tsx, StatementPreview.tsx, KeepInTouch.tsx are no longer used by the home page. Left in place.
