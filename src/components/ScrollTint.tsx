@@ -14,8 +14,8 @@ export function ScrollTint() {
     const update = () => {
       frame = 0
       const h = window.innerHeight
-      const mid = h * 0.5
-      const band = h * 0.4
+      const mid = h * 0.8
+      const band = h * 0.3
       const secs = Array.from(document.querySelectorAll<HTMLElement>('main [data-tint]'))
       let cur = 'var(--paper)'
       let next: string | null = null

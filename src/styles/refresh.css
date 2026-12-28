@@ -221,3 +221,56 @@ main [data-tint] > * { transition: opacity .45s cubic-bezier(.22,1,.36,1); }
 .chair__us img { display: block; width: 100%; height: auto; }
 .chair__us figcaption { color: var(--paper); font-size: 1.5rem; margin-top: 6px; }
 .home .hero .ask .hand { color: var(--clay) !important; opacity: 1 !important; }
+
+/* The course calendar, 28 December 2026. Square, hairlines, Sea marks, one Clay detail. */
+.cal-wrap { margin-top: clamp(96px, 12vw, 160px); }
+.cal-wrap__h { margin-bottom: 32px; }
+.cal { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+.cal__head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--ink); padding-bottom: 14px; overflow: hidden; }
+.cal__title { font-family: 'Crimson Pro', serif; font-weight: 300; font-size: clamp(2rem, 3.4vw, 2.8rem); margin: 0; line-height: 1; }
+.cal__title span { color: var(--soft); }
+.cal__nav { font: inherit; font-size: 1.5rem; width: 48px; height: 48px; border: 1px solid var(--rule); background: var(--paper); color: var(--sea); cursor: pointer; transition: background .25s, color .25s; }
+.cal__nav:hover:not(:disabled) { background: var(--sea); color: var(--paper); }
+.cal__nav:disabled { opacity: .3; cursor: default; }
+.cal__dow, .cal__grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+.cal__dow span { font-size: .9375rem; font-weight: 600; color: var(--soft); padding: 14px 0 8px; text-align: center; }
+.cal__dow i { font-style: normal; }
+.cal__grid { overflow: hidden; }
+.cal__cell { position: relative; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 1.0625rem; color: var(--soft); border-top: 1px solid var(--rule); background: none; border-left: 0; border-right: 0; border-bottom: 0; font-family: inherit; padding: 0; }
+.cal__cell--empty { border-top-color: transparent; }
+.cal__cell--on { color: var(--ink); font-weight: 600; cursor: pointer; }
+.cal__cell--on .cal__num { position: relative; z-index: 1; font-size: 1.25rem; }
+.cal__cell--on:hover .cal__num { color: var(--sea); }
+.cal__dots { display: flex; gap: 3px; position: relative; z-index: 1; }
+.cal__dots i { width: 6px; height: 6px; background: var(--sea); }
+.cal__mark { position: absolute; inset: 6px; background: var(--sea); z-index: 0; }
+.cal__cell.is-sel .cal__num { color: var(--paper); }
+.cal__cell.is-sel .cal__dots i { background: var(--paper); }
+.cal__hint { font-size: 1rem; color: var(--soft); margin-top: 14px; }
+.cal__detail { border-top: 3px solid var(--clay); padding-top: 22px; min-height: 340px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+.cal__course + .cal__course { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--rule); }
+.cal__date { font-size: 1.0625rem; font-weight: 600; color: var(--clay); margin: 0 0 6px; }
+.cal__course h3 { font-family: 'Crimson Pro', serif; font-weight: 400; font-size: clamp(1.8rem, 2.6vw, 2.3rem); margin: 0 0 10px; line-height: 1.1; }
+.cal__course h3 a { color: var(--ink); text-decoration: none; }
+.cal__facts { font-size: 1.125rem; line-height: 1.6; margin: 0 0 12px; }
+.cal__price { font-family: 'Crimson Pro', serif; font-size: 2.4rem; color: var(--sea); margin: 0 0 8px; line-height: 1; }
+.cal__course .btn { margin-top: 12px; }
+.cal__none { font-size: 1.125rem; color: var(--soft); }
+@media (max-width: 899px) { .cal { grid-template-columns: 1fr; } .cal__dow i { display: none; } .cal__detail { min-height: 0; } }
+
+/* Breathing room, 28 December 2026 (Claudette: hard to read, no breathing room).
+   Much more space between sections, shorter lines, more line spacing. */
+.home > section, .home section.band, .home .chair, .home .keep, .home .reviews, .home #calculator { padding-top: clamp(112px, 13vw, 200px) !important; padding-bottom: clamp(112px, 13vw, 200px) !important; }
+.home .hero { padding-bottom: clamp(96px, 11vw, 160px) !important; }
+.home p { line-height: 1.7; }
+.home .wrap p:not(.ask__q):not(.cal__price):not(.cal__date) { max-width: 58ch; }
+.home h2 { margin-bottom: clamp(24px, 3vw, 40px); line-height: 1.1; }
+.home .what2 { gap: clamp(40px, 6vw, 96px); margin-top: clamp(40px, 5vw, 72px); }
+.home .what2__body p, .home .what2__side > p { font-size: 1.1875rem; }
+
+/* Design rules, 28 December 2026 (Claudette: no round pills, use design principles).
+   1. One corner style: square, everywhere. Buttons, chips, fields, the Book bar, name tags. (Replaces "rounded pills" in the October brief.)
+   2. The colour fade now settles as a section enters the lower part of the screen (ScrollTint), so words are never left faint. */
+*, *::before { border-radius: 0 !important; }
+.btn { padding-left: 26px; padding-right: 26px; letter-spacing: .01em; }
+main [data-tint][data-ahead] > * { opacity: 1; }

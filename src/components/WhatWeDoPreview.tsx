@@ -1,6 +1,7 @@
 import { Reveal } from './Reveal'
 import { WipeLink } from './PageWipe'
-import Dates from './Dates'
+import { CourseCalendar } from './CourseCalendar'
+import { MiniReview } from './MiniReview'
 import { Hl } from './Hl'
 
 // What we do, 28 December 2026 (second pass): Training leads with a real class photo, Builds sits beside it
@@ -37,7 +38,13 @@ export default function WhatWeDoPreview() {
           </Reveal>
         </div>
 
-        <Dates limit={3} />
+        {/* 28 December 2026: the dates as a calendar you flick through (Claudette). Heading NOT YET APPROVED. */}
+        <div className="cal-wrap" id="courses">
+          <Reveal><h2 className="cal-wrap__h">Pick a <Hl>day</Hl></h2></Reveal>
+          <CourseCalendar />
+          <MiniReview />
+          <p className="dates__more"><WipeLink to="/courses" className="btn btn--ghost">See every course and date</WipeLink></p>
+        </div>
       </div>
     </section>
   )

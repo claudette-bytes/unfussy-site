@@ -215,3 +215,14 @@ Claudette chose A from the home page review (B, "the kitchen table", is hers to 
 - Pictures served as WebP (public/images/*.webp), the two hero photos with phone and computer sizes.
 - Still to come: proof near the top (needs Claudette's quotes and numbers) and the Instagram strip (needs the Meta app).
 - Old copies in `scratch/replaced-2026-12-01`.
+
+## Changes 28 December 2026
+
+Claudette, 28 December 2026. These are intended. Do not undo them.
+- Square corners everywhere, buttons included. This replaces "Buttons are rounded pills" in the October brief.
+- No cream. The page is white and teal only, with Clay as a pen mark (the line under "fuss.", handwriting).
+- The home top is a teal band: headline left, and a box right that types approved requests from prompts.ts (`HeroAsk.tsx`). No photo at the top. The photo of the two of them sits small in Pull up a chair. Invoices are never the lead example.
+- Home dates are a calendar you flick through (`CourseCalendar.tsx`), reading pages.json.
+- The colour fade is back on the home page. Sections are see-through, and ScrollTint settles the colour as a section enters the lower part of the screen.
+- The side line, the unlaunched apps section and the pinned branching line are gone.
+- `public/llms.txt` was added for AI assistants.
