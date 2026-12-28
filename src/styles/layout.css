@@ -3,7 +3,7 @@
 .logo { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: var(--ink); }
 .logo:hover { color: var(--ink); }
 .logo svg { height: 28px; width: 42px; }
-.logo__word { font-weight: 600; font-size: 0.8125rem; letter-spacing: -0.02em; line-height: 1; }
+.logo__word { font-family: "Familjen Grotesk", "DM Sans", sans-serif; font-weight: 700; letter-spacing: -.05em; font-size: 0.8125rem; line-height: 1; }
 .logo__word span { color: var(--sea); }
 
 .nav { display: none; margin-left: auto; gap: 28px; align-items: center; }
