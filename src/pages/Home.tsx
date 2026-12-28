@@ -18,9 +18,10 @@ import type { MouseEvent } from 'react'
 // NOT YET APPROVED: "Courses and dates", the calendar step labels, the dashboard caption,
 // "Not ready for a chat? Stay in the loop.", the review credits.
 const DOORS = [
-  { id: 'courses', want: 'do a hands-on course', to: 'Courses and dates' },
-  { id: 'teams', want: 'train my team', to: 'Team training' },
-  { id: 'builds', want: 'have it built for me', to: 'Automations and agents' },
+  // Product names and facts from the approved course, Training and Builds pages (pages.json). Layout NOT YET APPROVED.
+  { id: 'courses', want: 'Hands-on AI courses', fact: 'In person or online. From $49.', to: 'See dates' },
+  { id: 'teams', want: 'AI training for your team', fact: 'At your workplace or online.', to: 'How it runs' },
+  { id: 'builds', want: 'Automations and agents', fact: 'Built around how you work. Yours to keep.', to: 'See builds' },
 ]
 
 export default function Home() {
@@ -45,19 +46,18 @@ export default function Home() {
       <section className="hp-sec hp-hero" data-tint="var(--sea)">
         <div className="hp-wrap hp-hero__grid">
           <div>
+            <Reveal now><p className="hp-what">AI courses, team training and automation builds for small business</p></Reveal>
             <Reveal now><h1>Two chicks.<br />Zero <span className="hp-fuss">fuss.</span></h1></Reveal>
             <Reveal now delay={0.15}>
-              <p className="hp-lead">We teach you AI. We train your team. We build the automations that give you your time back.</p>
-              <p className="hp-why">Get your evenings back.</p>
+              <p className="hp-lead hp-why">Get your evenings back.</p>
             </Reveal>
             {/* The three ways in (Claudette, 28 December 2026: "I am interested in courses and it takes you to the courses area").
                 Each door scrolls to its own section below. Door wording NOT YET APPROVED. */}
             <nav className="hp-doors" aria-label="What are you after?">
-              <Reveal now delay={0.4}><p className="hand hp-doors__lead">I want to…</p></Reveal>
               {DOORS.map((d, i) => (
                 <Reveal now delay={0.45 + i * 0.08} key={d.id}>
                   <a className="hp-row" href={`#${d.id}`} onClick={(e) => go(e, d.id)}>
-                    <span className="hp-row__want">{d.want}</span>
+                    <span className="hp-row__name"><span className="hp-row__want">{d.want}</span><span className="hp-row__fact">{d.fact}</span></span>
                     <span className="hp-row__to">{d.to}<span className="hp-row__arrow" aria-hidden="true">↓</span></span>
                   </a>
                 </Reveal>

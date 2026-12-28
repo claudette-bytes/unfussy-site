@@ -304,3 +304,11 @@ body:has(.hp) footer .foot-news, body:has(.hp) .site-foot .foot-news { display: 
 .hp h2 { text-wrap: balance; max-width: 24ch; }
 .hp h1, .hp-statement__line { text-wrap: balance; }
 .hp-fuss--late::after { animation: hpline .9s linear both; animation-timeline: view(); animation-range: entry 40% cover 45%; }
+
+/* Say what we sell in the first screen (28 December 2026, Claudette: "I can't even see what you are selling").
+   A plain line above the headline, and the three doors name the three products with a fact each. */
+.hp-what { font-weight: 600; font-size: var(--t-small) !important; letter-spacing: .08em; text-transform: uppercase; color: var(--sea-hl); margin-bottom: var(--s3) !important; max-width: none !important; }
+.hp-row__name { display: flex; flex-direction: column; gap: 2px; }
+.hp-row__want { font-size: clamp(1.625rem, 1rem + 1.5vw, 2.25rem) !important; }
+.hp-row__fact { font-size: var(--t-small); opacity: .85; }
+.hp .hp-doors { border-bottom: 1px solid rgba(255,255,255,.35); }
