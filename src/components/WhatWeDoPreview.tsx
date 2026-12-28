@@ -31,7 +31,7 @@ export default function WhatWeDoPreview() {
             <p>We're the AI people for small businesses that run without an IT team.</p>
             <figure className="what2__shot">
               <img src="/images/dash-social.webp" alt="A social media dashboard we built: every channel's numbers on one screen, the week's posts below and posts waiting for a yes" width={1200} height={833} loading="lazy" />
-              <figcaption>A social media dashboard we built for an artist. Names and numbers changed.</figcaption>
+              <figcaption>One screen instead of six apps. Posts go out on their own, once she says yes.</figcaption>
             </figure>
             <p className="what2__links"><WipeLink to="/builds" className="p-link">Automations and agents</WipeLink></p>
           </Reveal>
