@@ -25,10 +25,11 @@ export function Reveal({
   return (
     <motion.div
       className={className}
-      initial={pop ? { opacity: 0, y: 40, scale: 0.9, rotate: tilt } : { opacity: 0, y: 36 }}
+      initial={pop ? { opacity: 0, y: 28, scale: 0.94, rotate: tilt } : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
-      viewport={{ once: true, margin: '0px 0px 6% 0px' }}
-      transition={{ type: 'spring', stiffness: 190, damping: 17, mass: 0.8, delay }}
+      viewport={{ once: true, margin: '0px 0px 10% 0px' }}
+      // 28 December 2026: quick arrival that settles with a small spring (research: under ~0.5s, never make people wait for words).
+      transition={{ type: 'spring', visualDuration: 0.45, bounce: 0.18, delay: Math.min(delay, 0.25) }}
     >
       {children}
     </motion.div>

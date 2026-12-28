@@ -6,9 +6,7 @@ import { Rolling } from './Rolling'
 import { Glows } from './Glows'
 import { Contours } from './Contours'
 import { MoveGradient } from './MoveGradient'
-import { ImageWipe } from './ImageWipe'
 import { WipeLink } from './PageWipe'
-import { Bobble } from './Bobble'
 
 // Draft copy for Claudette to approve.
 const JOBS = [
@@ -248,33 +246,19 @@ export default function Calculator({ bg }: { bg?: boolean }) {
           <p className="calc__lead">
             {top ? (
               <>
-                Start with <strong>{top.toLowerCase()}</strong>. There are two ways we help.
+                Start with <strong>{top.toLowerCase()}</strong>.
               </>
             ) : (
-              'There are two ways we help.'
+              null
             )}
           </p>
         </Reveal>
 
-        <div className="help">
-          <Reveal pop tilt={-3}>
-            <Bobble className="help__card help__card--sea">
-              <ImageWipe src="/images/course-d.webp" alt="Arms in the air, the pile of admin finally done" tone="clay" className="help__img" ratio="16 / 9" />
-              <h3>Learn to do it yourself</h3>
-              <p>Come to a course and learn how to hand that job to AI yourself.</p>
-              <WipeLink to="/courses" className="btn btn--small">See the courses</WipeLink>
-            </Bobble>
-          </Reveal>
-          <Reveal pop tilt={3} delay={0.12}>
-            <Bobble className="help__card help__card--ink">
-              <ImageWipe src="/images/automation-e.webp" alt="Relaxing with a cup of tea while the laptop does the work" tone="sea" className="help__img" ratio="16 / 9" />
-              <h3>Have us build it</h3>
-              <p>Tell us what's eating your week. We build it around how you already work, so it runs on its own.</p>
-              <WipeLink to="/#pull-up-a-chair" className="btn btn--small">Pull up a chair</WipeLink>
-            </Bobble>
-          </Reveal>
+        {/* 28 December 2026: two plain ways in, no AI pictures, no paragraphs (fewer words, research). */}
+        <div className="help2">
+          <WipeLink to="/courses" className="help2__way"><span className="hand">learn to do it yourself</span><strong>See the courses</strong></WipeLink>
+          <WipeLink to="/#pull-up-a-chair" className="help2__way help2__way--sea"><span className="hand">or have us build it</span><strong>Pull up a chair</strong></WipeLink>
         </div>
-
         <p className="calc__note calc__note--end">An estimate from your own numbers, using {WEEKS} working weeks a year and 38 hours a week. Free to play with.</p>
       </div>
     </section>

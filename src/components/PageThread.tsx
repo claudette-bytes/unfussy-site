@@ -15,16 +15,18 @@ export function PageThread({ host }: { host: React.RefObject<HTMLElement | null>
     const el = host.current
     if (!el) return
     const build = () => {
-      const gutter = (window.innerWidth - 1200) / 2
-      if (gutter < 70) { setShape(null); return }
+      // Every screen width (Claudette, 28 December 2026): in the margin when there is one, else in the page's side padding.
+      const pad = Math.min(Math.max(16, window.innerWidth * 0.05), 56)
+      const wide = (window.innerWidth - 1200) / 2
+      const gutter = wide >= 70 ? wide : pad
       const h = el.scrollHeight
-      const x = Math.min(gutter * 0.5, 70)
+      const x = wide >= 70 ? Math.min(gutter * 0.5, 70) : Math.max(6, pad * 0.4)
       const top = el.getBoundingClientRect().top + window.scrollY
-      const secs = Array.from(el.querySelectorAll<HTMLElement>('.pg-sec')).filter((n) => !n.parentElement?.closest('.pg-sec')).slice(1)
+      const secs = Array.from(el.querySelectorAll<HTMLElement>('.pg-sec, :scope > section')).filter((n) => !n.parentElement?.closest('.pg-sec')).slice(1)
       const ys = secs.map((s) => s.getBoundingClientRect().top + window.scrollY - top + 70)
       // The main line wanders gently down the margin, a little S between each section.
       // It lands on a dot beside the last Book button on the page (Claudette, 30 November 2026).
-      const btn = el.querySelector<HTMLElement>('.pg-closer .btn')
+      const btn = el.querySelector<HTMLElement>('.pg-closer .btn, .chair__send .btn')
       // Measured from layout, not from the screen, so a card still springing in does not throw it off.
       const pos = (n: HTMLElement) => { let x = 0, y = 0, c: HTMLElement | null = n; while (c && c !== el) { x += c.offsetLeft; y += c.offsetTop; c = c.offsetParent as HTMLElement | null } return { x, y } }
       const bp = btn ? pos(btn) : null
@@ -38,7 +40,7 @@ export function PageThread({ host }: { host: React.RefObject<HTMLElement | null>
         prev = y
       }
       if (end) d += ` C ${x} ${end.y - 20}, ${x + 40} ${end.y}, ${x + 120} ${end.y} L ${end.x} ${end.y}`
-      const reach = gutter - 18
+      const reach = wide >= 70 ? gutter - 18 : pad - 2
       const branches = ys.filter((y) => !end || y < end.y - 120).map((y) => ({ y, at: y / h, ex: reach, ey: y - 18, d: `M ${x} ${y} C ${x + 30} ${y}, ${reach - 30} ${y - 18}, ${reach} ${y - 18}` }))
       setShape({ h, x, d, end, branches })
     }

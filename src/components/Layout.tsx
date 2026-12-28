@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useId, useState, type FormEvent } from 'react'
 import { sendForm } from '../lib/forms'
 import { Outlet, useLocation } from 'react-router-dom'
 import { Logo, LogoMark } from './Logo'
@@ -6,6 +6,7 @@ import { WipeLink, WipeProvider } from './PageWipe'
 import { ScrollTint } from './ScrollTint'
 import { PageContours } from './PageContours'
 import { Social } from './Social'
+import { StickyBook } from './StickyBook'
 
 const NAV = [
   { to: '/courses', label: 'Courses' },
@@ -62,7 +63,8 @@ function Header() {
 
 // Newsletter sign-up, in the footer of every page. Wording approved 22 November 2026.
 // It goes to the CRM, which is the consent record; the CRM's daily sync adds the person to the Brevo list.
-function Newsletter() {
+export function Newsletter({ bare }: { bare?: boolean }) {
+  const fid = useId()
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle')
   async function send(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -71,15 +73,15 @@ function Newsletter() {
   }
   return (
     <div className="foot-news">
-      <h2>Join the newsletter</h2>
+      {!bare && <h2>Join the newsletter</h2>}
       <p>Every 10 days or so, we send you the AI news that matters, in plain words. What changed, what it means for you, and a free prompt to try.</p>
       <p>Useful stuff only, and you can leave any time.</p>
       {state === 'sent' ? (
         <p role="status"><strong>You're in. Talk soon.</strong></p>
       ) : (
         <form onSubmit={send}>
-          <label className="sr" htmlFor="news-email">Your email</label>
-          <input id="news-email" name="email" type="email" placeholder="Your email" autoComplete="email" required />
+          <label className="sr" htmlFor={fid}>Your email</label>
+          <input id={fid} name="email" type="email" placeholder="Your email" autoComplete="email" required />
           <input className="sr" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
           <button className="btn" type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Sending' : 'Sign me up'}</button>
           {state === 'failed' && <p role="alert">That one got stuck on the way. Please email <a href="mailto:hello@unfussy.ai?subject=Newsletter">hello@unfussy.ai</a> and we'll add you.</p>}
@@ -141,6 +143,7 @@ export default function Layout() {
       </main>
       <Social />
       <Footer />
+      <StickyBook />
     </WipeProvider>
   )
 }

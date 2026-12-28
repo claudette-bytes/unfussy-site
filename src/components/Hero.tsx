@@ -35,8 +35,7 @@ export default function Hero() {
 
   // Photos drift apart as the hero scrolls away.
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const belY = useTransform(scrollYProgress, [0, 1], [0, -90])
-  const claudetteY = useTransform(scrollYProgress, [0, 1], [0, 70])
+  const belY = useTransform(scrollYProgress, [0, 1], [0, -60])
 
   // The colour washes follow the pointer, lazily.
   const seaX = useSpring(0, { stiffness: 40, damping: 14 })
@@ -100,6 +99,10 @@ export default function Hero() {
             </Magnetic>
           </Reveal>
 
+          <Reveal now delay={0.7} className="hero__proof">
+            <p><span className="hero__stars" aria-label="5 out of 5 stars">★★★★★</span> “Every single one was mind-blowing.” <span>Casey, Biznaga, on Google</span></p>
+          </Reveal>
+
           <Reveal delay={0.5} pop tilt={-3} className="hero__cardwrap">
             <aside className="prompt-card" aria-label="A prompt to try">
               <span className="hand">try this one</span>
@@ -111,30 +114,16 @@ export default function Hero() {
         </div>
 
         <div className="hero__photo-wrap">
-          {/* Grok-generated images for now. Real photos replace them later. */}
-          <div className="hero__photos">
-            <motion.div className="hero__photo hero__photo--bel" style={{ y: reduce ? 0 : belY }}>
-              <motion.div
-                initial={reduce ? false : { opacity: 0, y: 80, rotate: -12 }}
-                animate={{ opacity: 1, y: 0, rotate: -3 }}
-                transition={{ type: 'spring', stiffness: 120, damping: 13, delay: 0.35 }}
-              >
-                <img src="/images/bel-900.webp" srcSet="/images/bel-500.webp 500w, /images/bel-900.webp 900w" sizes="(max-width: 900px) 46vw, 300px" alt="Bel smiling in a white shirt" width={1152} height={1728} fetchPriority="high" />
-                <NameTag name="Bel" delay={0.6} tilt={-4} />
-              </motion.div>
-            </motion.div>
-            <motion.div className="hero__photo hero__photo--claudette" style={{ y: reduce ? 0 : claudetteY }}>
-              <motion.div
-                initial={reduce ? false : { opacity: 0, y: 120, rotate: 12 }}
-                animate={{ opacity: 1, y: 0, rotate: 3 }}
-                transition={{ type: 'spring', stiffness: 120, damping: 13, delay: 0.5 }}
-              >
-                <img src="/images/claudette-900.webp" srcSet="/images/claudette-500.webp 500w, /images/claudette-900.webp 900w" sizes="(max-width: 900px) 46vw, 300px" alt="Claudette smiling in a white shirt" width={1600} height={1300} fetchPriority="high" />
-                <NameTag name="Claudette" delay={0.75} tilt={3} />
-              </motion.div>
-            </motion.div>
-          </div>
-
+          {/* Real photo, November 2026: Bel (left) and Claudette (right) at the glass table. */}
+          <motion.figure className="hero__us" style={{ y: reduce ? 0 : belY }}
+            initial={reduce ? false : { clipPath: 'inset(100% 0 0 0)' }}
+            animate={{ clipPath: 'inset(0% 0 0 0)' }}
+            transition={{ duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <img src="/images/us-table.webp" srcSet="/images/us-table-500.webp 500w, /images/us-table.webp 787w" sizes="(max-width: 900px) 92vw, 520px" alt="Bel and Claudette at a glass table with their laptops, Claudette mid-sentence" width={787} height={1000} fetchPriority="high" />
+            <span className="hero__tag hero__tag--bel"><NameTag name="Bel" delay={0.9} tilt={-5} /></span>
+            <span className="hero__tag hero__tag--claudette"><NameTag name="Claudette" delay={1.05} tilt={4} /></span>
+          </motion.figure>
         </div>
       </div>
     </section>

@@ -2,6 +2,7 @@ import { Reveal } from './Reveal'
 import { WipeLink } from './PageWipe'
 import { DateRow, PAGES } from '../pages/SitePage'
 import { useNow } from '../lib/live'
+import { MiniReview } from './MiniReview'
 
 // Upcoming dates across every course, soonest first, straight from the course pages' own dates.
 export function upcoming(limit?: number, now = 0) {
@@ -33,6 +34,7 @@ export default function Dates({ limit = 5, title = 'Upcoming dates', filter }: {
       <ol className="dates__list">
         {rows.map((x, i) => <DateRow key={x.course + x.r.date} r={x.r} course={x.course} link={x.link} i={i} />)}
       </ol>
+      <MiniReview />
       {limit > 0 && (
         <Reveal>
           <p className="dates__more"><WipeLink to="/courses" className="btn btn--ghost">See every course and date</WipeLink></p>

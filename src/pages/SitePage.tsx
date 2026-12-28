@@ -11,6 +11,7 @@ import { Glows } from '../components/Glows'
 import { MoveGradient } from '../components/MoveGradient'
 import { TypeOn } from '../components/TypeOn'
 import { Rolling } from '../components/Rolling'
+import { MiniReview } from '../components/MiniReview'
 import { Waitlist } from '../components/Waitlist'
 import { Demo, DEMOS } from '../components/Demo'
 import { PenTick, PenArrow } from '../components/Ink'
@@ -316,6 +317,7 @@ function Dates({ s: sec }: { s: Extract<Sec, { type: 'dates' }> }) {
             <ol className="dates__list">{rest.map((r, i) => <DateRow key={r.date} r={r} course={s.course} i={i} />)}</ol>
           </details>
         )}
+        <MiniReview />
         {s.note && <Reveal><p className="pg-after">{s.note}</p></Reveal>}
       </div>
     </Sec>

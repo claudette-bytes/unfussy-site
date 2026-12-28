@@ -79,18 +79,16 @@ export default function PullUpAChair({ bg }: { bg?: boolean }) {
           <h2>
             Want to know what we could <Hl clay>build for you</Hl>?
           </h2>
-          <p className="chair__intro">
-            Every business is different, so every build is too. Here is what a build can look like.
-          </p>
+          <p className="chair__intro">Here is what a build can look like.</p>
         </Reveal>
 
+        {/* 28 December 2026: the four builds as one hairline list, titles only (the detail lives on the Builds page). */}
         <div className="examples">
           {EXAMPLES.map((ex, i) => (
-            <Reveal key={ex.title} pop tilt={i % 2 ? 3 : -3} delay={(i % 2) * 0.1}>
+            <Reveal key={ex.title} delay={i * 0.06}>
               <Bobble className={`example example--${i + 1}`}>
                 <span className="example__tag">{ex.tag}</span>
                 <h3>{ex.title}</h3>
-                <p>{ex.text}</p>
               </Bobble>
             </Reveal>
           ))}
