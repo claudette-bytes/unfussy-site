@@ -115,47 +115,41 @@ export default function PullUpAChair({ bg }: { bg?: boolean }) {
               </motion.div>
             ) : (
               <motion.form key="form" className="chair__form" onSubmit={submit} exit={reduce ? undefined : { opacity: 0, y: -20 }}>
-                <div className="field">
-                  <label htmlFor={`${id}-do`}>What does your business do?</label>
-                  <textarea id={`${id}-do`} name="business" rows={2} required />
-                </div>
-
-                <div className="field">
-                  <label htmlFor={`${id}-time`}>What's taking up your time?</label>
-                  <textarea id={`${id}-time`} name="timeTakers" rows={2} />
-                </div>
-
-                <details className="chair__more">
-                <summary>More details, if you like</summary>
-                <div className="field">
-                  <label htmlFor={`${id}-use`}>What do you use now?</label>
-                  <input id={`${id}-use`} name="tools" placeholder="Xero, Gmail, a booking system" />
-                </div>
-
-                <fieldset className="field">
-                  <legend>Which days suit you?</legend>
-                  <div className="chips">
+                {/* Fill-in-the-blank form. Wording NOT YET APPROVED by Claudette. */}
+                <p className="mad">
+                  Hi, I'm{' '}
+                  <label className="sr-only" htmlFor={`${id}-name`}>Your name</label>
+                  <input className="mad__in" id={`${id}-name`} name="name" autoComplete="name" required placeholder="your name" />
+                  {' '}and my business{' '}
+                  <label className="sr-only" htmlFor={`${id}-do`}>What does your business do?</label>
+                  <input className="mad__in mad__in--long" id={`${id}-do`} name="business" required placeholder="does what, for who" />.
+                </p>
+                <p className="mad">
+                  The job eating my week is{' '}
+                  <label className="sr-only" htmlFor={`${id}-time`}>What's taking up your time?</label>
+                  <input className="mad__in mad__in--long" id={`${id}-time`} name="timeTakers" placeholder="invoices, emails" />.
+                  {' '}Right now I use{' '}
+                  <label className="sr-only" htmlFor={`${id}-use`}>What do you use now?</label>
+                  <input className="mad__in" id={`${id}-use`} name="tools" placeholder="Xero, Gmail" />.
+                </p>
+                <p className="mad">
+                  A good time to chat is{' '}
+                  <span className="mad__chips" role="group" aria-label="Which days suit you?">
                     {DAYS.map((d) => <Toggle key={d} label={d} on={days.includes(d)} onClick={() => flip(days, setDays, d)} />)}
-                    <span className="chips__gap" />
-                    {TIMES.map((t) => <Toggle key={t} label={t} on={times.includes(t)} onClick={() => flip(times, setTimes, t)} />)}
-                  </div>
-                </fieldset>
-                </details>
-
-                <div className="field-row">
-                  <div className="field">
-                    <label htmlFor={`${id}-name`}>Your name</label>
-                    <input id={`${id}-name`} name="name" autoComplete="name" required />
-                  </div>
-                  <div className="field">
-                    <label htmlFor={`${id}-email`}>Email</label>
-                    <input id={`${id}-email`} name="email" type="email" autoComplete="email" required />
-                  </div>
-                  <div className="field">
-                    <label htmlFor={`${id}-phone`}>Phone</label>
-                    <input id={`${id}-phone`} name="phone" type="tel" autoComplete="tel" />
-                  </div>
-                </div>
+                  </span>
+                  {' '}in the{' '}
+                  <span className="mad__chips" role="group" aria-label="Morning or afternoon?">
+                    {TIMES.map((t) => <Toggle key={t} label={t.toLowerCase()} on={times.includes(t)} onClick={() => flip(times, setTimes, t)} />)}
+                  </span>.
+                </p>
+                <p className="mad">
+                  Email me at{' '}
+                  <label className="sr-only" htmlFor={`${id}-email`}>Email</label>
+                  <input className="mad__in mad__in--long" id={`${id}-email`} name="email" type="email" autoComplete="email" required placeholder="you@email.com" />
+                  {' '}or call{' '}
+                  <label className="sr-only" htmlFor={`${id}-phone`}>Phone</label>
+                  <input className="mad__in" id={`${id}-phone`} name="phone" type="tel" autoComplete="tel" placeholder="04" />.
+                </p>
 
                 <div className="chair__send">
                   <Magnetic>

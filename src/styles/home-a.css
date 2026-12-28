@@ -66,3 +66,15 @@
 .home section[data-tint='var(--sea)'] { background: var(--sea); }
 .home section[data-tint='var(--clay)'] { background: var(--clay); }
 .foot-brand .logo svg { display: none; }
+
+/* 28 December 2026, Claudette: Pull up a chair reads as a fill-in-the-blank sentence, not a form. Square card. */
+.chair__card { border-radius: 0; }
+.chair__form { gap: 18px; }
+.mad { margin: 0; font-family: 'Crimson Pro', serif; font-weight: 300; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.35rem); line-height: 1.75; color: var(--ink); }
+.mad__in { font: inherit; color: var(--sea); background: transparent; border: 0; border-bottom: 2px solid var(--clay); border-radius: 0; padding: 0 4px; margin: 0 2px; width: 9ch; min-width: 6ch; max-width: 100%; field-sizing: content; transition: border-color .2s, background-color .2s; }
+.mad__in--long { width: 15ch; }
+.mad__in::placeholder { color: var(--fg-soft); opacity: .55; }
+.mad__in:focus { outline: none; border-bottom-color: var(--sea); background: var(--sea-hl, #CDEBE6); }
+.mad__chips { display: inline-flex; flex-wrap: wrap; gap: 6px; vertical-align: middle; }
+.mad__chips .chip { font-family: 'DM Sans', sans-serif; font-size: 1rem; }
+@supports (field-sizing: content) { .mad__in, .mad__in--long { width: auto; min-width: 5ch; } }
