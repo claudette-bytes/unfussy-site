@@ -1,0 +1,69 @@
+/* Layout system, 28 December 2026. Loaded last, home page only.
+   Built from the layout research Claudette asked for (university studies and practitioner sources):
+   - Body 18 to 20px, never under 16 (Rello, Pielot and Marcos, CHI 2016; Butterick).
+   - Fluid scale 1.2 on phones to 1.333 on desktop (Utopia). Few sizes: display, h2, h3, body, small (NN/g).
+   - Body line height 1.5, headings 1.05 to 1.2 (Butterick, Refactoring UI, WCAG 1.4.12).
+   - Text no wider than 60 characters (Every Layout; Baymard 50 to 75; Dyson).
+   - One 8px spacing scale. Gaps inside a group are smaller than gaps between groups, 1:2:4 (Gestalt proximity, NN/g).
+   - Every section padded the same. Grid 1200px wide. Side margins 16px on phones, up to 32px.
+   - First phone screen holds the headline, one line and the main button (NN/g scrolling and attention). */
+
+:root {
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px; --s6: 64px; --s7: 96px; --s8: 128px;
+  --t-small: 1rem;
+  --t-body: clamp(1.125rem, 1.08rem + 0.22vw, 1.25rem);
+  --t-h3: clamp(1.35rem, 1.24rem + 0.55vw, 1.67rem);
+  --t-h2: clamp(2rem, 1.6rem + 1.8vw, 3.1rem);
+  --t-display: clamp(2.9rem, 1.9rem + 4.4vw, 5.5rem);
+  --section: clamp(80px, 9vw, 136px);
+  --measure: 60ch;
+  --edge: clamp(16px, 4vw, 32px);
+}
+
+/* Grid and edges: one content width, one side margin, everything lines up to the same left edge. */
+.home .wrap { max-width: 1200px !important; padding-left: var(--edge) !important; padding-right: var(--edge) !important; margin-left: auto; margin-right: auto; box-sizing: border-box; }
+.site-head--pill .site-head__row { max-width: 1200px; padding-left: var(--edge) !important; padding-right: var(--edge) !important; }
+
+/* One section padding for every section. */
+.home > section, .home section.band, .home .chair, .home .keep, .home .reviews, .home #calculator, .home .statement--a { padding-top: var(--section) !important; padding-bottom: var(--section) !important; min-height: 0 !important; }
+.home .hero { padding-top: var(--s6) !important; padding-bottom: var(--section) !important; }
+
+/* Type: five sizes only. */
+.home { font-size: var(--t-body); }
+.home h1, .home .statement--a .statement__line, .home .calc__total-num, .home .cal__price { font-size: var(--t-display) !important; line-height: 1.04 !important; letter-spacing: -0.01em; }
+.home .cal__price { font-size: var(--t-h2) !important; }
+.home h2, .home .cal__title { font-size: var(--t-h2) !important; line-height: 1.12 !important; margin: 0 0 var(--s3) !important; max-width: 22ch; }
+.home h3, .home .ask__q, .home .cal-pick__c strong, .home .cal__course h3, .home .reviews blockquote:first-of-type p, .home .help2__way strong { font-size: var(--t-h3) !important; line-height: 1.22 !important; }
+.home p, .home li, .home .hero__sub, .home .what2__body p, .home .what2__side > p, .home .cal__facts, .home .cal-get li, .home .mad { font-size: var(--t-body) !important; line-height: 1.55 !important; }
+.home p { max-width: var(--measure); }
+.home .ask__q, .home .mad, .home .cal-get li { line-height: 1.4 !important; }
+.home .label, .home .pg-terms, .home .cal__hint, .home .ask__note, .home .what2__shot figcaption, .home .hero__proof span:last-child, .home .calc__note, .home small, .home .cal-pick__c span, .home .cal__date, .home .cal-step, .home .dates__more, .home .chair__note { font-size: var(--t-small) !important; line-height: 1.5 !important; }
+.home .hand { font-size: 1.5rem !important; line-height: 1.1 !important; }
+
+/* Proximity: small gaps inside a group, bigger between groups, biggest between sections (1:2:4). */
+.home h2 + p, .home h3 + p, .home .hand + h3, .home .hand + h2 { margin-top: var(--s2) !important; }
+.home h2 + p { margin-top: calc(var(--s3) * -0.5) !important; }
+.home .what2, .home .cal, .home .reviews__grid, .home .help2 { gap: var(--s5) var(--s6) !important; margin-top: var(--s5) !important; }
+.home .cal-wrap { margin-top: var(--s8) !important; }
+.home .cal-step { margin: var(--s5) 0 var(--s2) !important; }
+.home .hero__actions { margin-top: var(--s4) !important; gap: var(--s2) !important; }
+.home .hero__why { margin-top: var(--s1) !important; }
+.home .hero__proof p { margin-top: var(--s4) !important; }
+.home .btn { min-height: 48px; padding: 12px 24px !important; font-size: var(--t-small) !important; }
+
+/* Hero: headline, one line and the main button fit the first phone screen; the demo sits beside on desktop (7/5). */
+@media (min-width: 900px) {
+  .home .hero__inner, .home .hero .hero__grid, .home .hero > .wrap { display: grid; grid-template-columns: 7fr 5fr; gap: var(--s6); align-items: center; }
+  .home .hero__askwrap { padding-top: 0 !important; }
+}
+@media (max-width: 899px) {
+  .home .hero { padding-top: var(--s5) !important; }
+  .home h1 { font-size: clamp(2.75rem, 11vw, 3.25rem) !important; }
+  .home .hero__askwrap { margin-top: var(--s5); }
+}
+/* The top band always carries its own teal, so it can never be caught mid-fade. */
+.home section.hero[data-tint], .home .hero { background-color: var(--sea) !important; }
+.home h1 { max-width: 6em; }
+@media (max-width: 899px) { .home h1 { font-size: clamp(3.25rem, 14.5vw, 4rem) !important; } }
+.home .ask { max-width: none !important; min-height: 320px; padding: var(--s4) !important; gap: var(--s2) !important; }
+.home .hero__sub { font-size: var(--t-h3) !important; line-height: 1.4 !important; max-width: 30ch; }

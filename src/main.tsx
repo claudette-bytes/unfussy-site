@@ -9,6 +9,7 @@ import './styles/preview.css'
 import './styles/pages.css'
 import './styles/home-a.css'
 import './styles/refresh.css'
+import './styles/system.css'
 import App from './App'
 
 // Pages are prerendered at build time, so the browser picks up that HTML rather than drawing it again.
