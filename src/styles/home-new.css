@@ -179,3 +179,80 @@ body:has(.hp) footer .foot-news, body:has(.hp) .site-foot .foot-news { display: 
 /* The fill-in sentence is the form's whole character, so it reads at the small-heading size. */
 .hp .chair__card .mad, .hp .chair__card .mad input { font-family: 'Crimson Pro', Georgia, serif; font-size: var(--t-h3) !important; line-height: 1.9 !important; }
 .hp .chair__card .mad__chips button, .hp .chair__card .mad__chips label { font-family: 'DM Sans', sans-serif; font-size: var(--t-small) !important; }
+
+/* Three ways in, and a hero with more punch (28 December 2026, Claudette). */
+.hp .hp-hero { padding-bottom: var(--s7) !important; }
+.hp .hp-hero h1 { font-size: clamp(3.5rem, 1.6rem + 7.2vw, 8.25rem); line-height: .96; letter-spacing: -0.025em; }
+.hp-hero__grid { grid-template-columns: 7fr 5fr; align-items: end; }
+.hp-doors { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: var(--s3); margin-top: var(--s7) !important; }
+.hp-door { height: 100%; }
+.hp-door a { display: flex; flex-direction: column; gap: 6px; height: 100%; box-sizing: border-box; padding: var(--s4); border-radius: var(--r); background: var(--paper); color: var(--ink); text-decoration: none; transition: background .25s ease, color .25s ease; }
+.hp-door__pre { font-size: var(--t-small); color: var(--soft); }
+.hp-door strong { font-family: 'Crimson Pro', Georgia, serif; font-weight: 400; font-size: var(--t-h2); line-height: 1.05; color: var(--sea); }
+.hp-door__to { margin-top: auto; padding-top: var(--s3); font-weight: 600; font-size: var(--t-small); display: flex; justify-content: space-between; border-top: 1px solid var(--rule); }
+.hp-door__to span { transition: transform .25s ease; }
+.hp-door a:hover, .hp-door a:focus-visible { background: var(--sea-hl); }
+.hp-door a:hover .hp-door__to span { transform: translateY(4px); }
+.hp section[id] { scroll-margin-top: 72px; }
+
+/* Shared shape for Team training and Builds: words one side, picture the other. */
+.hp-split { display: grid; grid-template-columns: 6fr 6fr; gap: var(--s7); align-items: center; }
+.hp-split--flip > :first-child { order: 2; }
+.hp-split h2 { margin-bottom: var(--s3) !important; }
+.hp-note { margin-top: var(--s3) !important; color: var(--fg-soft); }
+.hp-photo { width: 100%; height: auto !important; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: var(--r); display: block; }
+.hp-shot { margin: 0; }
+.hp-shot .hp-cap { margin-top: var(--s2) !important; color: var(--fg-soft); }
+.hp-num { display: block; font-family: 'Crimson Pro', Georgia, serif; font-weight: 300; font-size: var(--t-h2); line-height: 1; margin-bottom: var(--s2); color: var(--accent); }
+.hp-formats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s6); margin-top: var(--s7); }
+.hp-format, .hp-build { padding-top: var(--s3); border-top: 1px solid var(--line); }
+.hp-format h3, .hp-build h3 { margin-bottom: var(--s2); }
+.hp-example { margin-top: var(--s6); padding: var(--s4); border-radius: var(--r); border: 1px solid var(--line); max-width: 760px; }
+.hp-example .label { display: block; margin-bottom: var(--s1); }
+.hp-example p { font-family: 'Crimson Pro', Georgia, serif; font-size: var(--t-h3) !important; line-height: 1.35 !important; }
+.hp-builds__list { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s5) var(--s6); margin-top: var(--s7); }
+.hp-build .label { display: block; margin-bottom: var(--s1); }
+.hp-steps { margin-top: var(--s7); }
+.hp-steps ol { list-style: none; counter-reset: st; margin: var(--s3) 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--s4); }
+.hp-steps li { counter-increment: st; padding-top: var(--s3); border-top: 2px solid var(--accent); font-size: var(--t-small) !important; line-height: 1.5 !important; color: var(--fg-soft); }
+.hp-steps li::before { content: counter(st, decimal-leading-zero); display: block; font-family: 'Crimson Pro', Georgia, serif; font-size: var(--t-h3); color: var(--accent); margin-bottom: var(--s1); }
+.hp-steps li strong { display: block; color: var(--fg); font-weight: 600; margin-bottom: 4px; }
+.hp-cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); margin-top: var(--s6); }
+/* The four build examples now live in Builds, so Pull up a chair stays short. */
+.hp .chair .examples { display: none !important; }
+
+@media (max-width: 899px) {
+  .hp .hp-hero h1 { font-size: clamp(3.5rem, 16vw, 4.5rem); }
+  .hp-doors { grid-template-columns: 1fr; gap: var(--s2); margin-top: var(--s5) !important; }
+  .hp-door a { padding: var(--s3); }
+  .hp-door strong { font-size: 2rem; }
+  .hp-split, .hp-formats, .hp-builds__list { grid-template-columns: 1fr; gap: var(--s5); }
+  .hp-split--flip > :first-child { order: 0; }
+  .hp-formats, .hp-builds__list, .hp-steps { margin-top: var(--s6); }
+  .hp-steps ol { grid-template-columns: 1fr; gap: var(--s3); }
+}
+@media (max-width: 899px) {
+  .hp-hero__grid { grid-template-columns: 1fr; gap: var(--s5); }
+}
+@media (min-width: 900px) {
+  .hp .hp-hero { padding-top: var(--s6) !important; }
+  .hp-doors { margin-top: var(--s6) !important; }
+  .hp .ask { min-height: 0; }
+}
+@media (min-width: 900px) {
+  .hp .hp-hero h1 { font-size: clamp(3.5rem, 1.6rem + 5.6vw, 7rem); }
+  .hp-lead { margin-top: var(--s3) !important; }
+  .hp-proof { margin-top: var(--s4) !important; }
+  .hp-door a { padding: var(--s3) var(--s4); gap: 2px; }
+  .hp-door strong { font-size: clamp(1.75rem, 1rem + 1.4vw, 2.375rem); }
+  .hp-door__to { padding-top: var(--s2); margin-top: var(--s2); }
+}
+/* Phones: headline, then the three doors, then the demo. */
+@media (max-width: 899px) {
+  .hp .hp-hero { display: flex; flex-direction: column; }
+  .hp .hp-hero > .hp-hero__grid { display: contents !important; }
+  .hp .hp-hero__grid > :first-child { order: 1; padding: 0 var(--edge); }
+  .hp .hp-hero > .hp-doors { order: 2; width: 100%; }
+  .hp .hp-hero__grid > .hp-hero__demo { order: 3; padding: 0 var(--edge); margin-top: var(--s5); }
+  .hp-proof { margin-top: var(--s4) !important; }
+}

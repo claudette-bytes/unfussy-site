@@ -8,14 +8,31 @@ import { MiniReview } from '../components/MiniReview'
 import { REVIEWS } from '../components/Reviews'
 import { Newsletter } from '../components/Layout'
 import Calculator from '../components/Calculator'
-import PullUpAChair from '../components/PullUpAChair'
+import PullUpAChair, { EXAMPLES } from '../components/PullUpAChair'
+import { Bobble } from '../components/Bobble'
+import { useReducedMotion } from 'motion/react'
+import type { MouseEvent } from 'react'
 
 // The home page, rebuilt from an empty page on 28 December 2026 (Claudette: "do a full rebuild").
 // Layout rules: src/styles/home-new.css (from the layout research). Root class is "hp", so none of the
 // older home styles (all scoped to .home) reach it. Only approved words and parts were carried over.
 // NOT YET APPROVED: "Courses and dates", the calendar step labels, the dashboard caption,
 // "Not ready for a chat? Stay in the loop.", the review credits.
+const DOORS = [
+  { id: 'courses', want: 'learn it myself', to: 'Courses and dates' },
+  { id: 'teams', want: 'train my team', to: 'Team training' },
+  { id: 'builds', want: 'have it built for me', to: 'Automations and agents' },
+]
+
 export default function Home() {
+  const reduce = useReducedMotion()
+  const go = (e: MouseEvent, id: string) => {
+    const el = document.getElementById(id)
+    if (!el) return
+    e.preventDefault()
+    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+    history.replaceState(null, '', `#${id}`)
+  }
   return (
     <div className="hp">
       <Seo
@@ -34,50 +51,120 @@ export default function Home() {
               <p className="hp-lead">We teach you AI. We train your team. We build the automations that give you your time back.</p>
               <p className="hp-why">Get your evenings back.</p>
             </Reveal>
-            <Reveal now delay={0.25}>
-              <div className="hp-actions">
-                <WipeLink to="/#pull-up-a-chair" className="hp-btn hp-btn--light">Pull up a chair</WipeLink>
-                <WipeLink to="/courses" className="hp-btn hp-btn--line">See the courses</WipeLink>
-              </div>
-            </Reveal>
             <Reveal now delay={0.35}>
               <p className="hp-proof"><span aria-label="5 out of 5 stars">★★★★★</span> “Every single one was mind-blowing.” <small>Casey, Biznaga, on Google</small></p>
             </Reveal>
           </div>
           <Reveal now delay={0.3} className="hp-hero__demo"><HeroAsk /></Reveal>
         </div>
-      </section>
-
-      {/* 2. What we do: two things of equal weight, each shown with a picture. */}
-      <section className="hp-sec" id="what-we-do" data-tint="var(--paper)">
-        <div className="hp-wrap">
-          <Reveal><h2>Learn it with us, or have it <Hl>built for you</Hl></h2></Reveal>
-          <div className="hp-two">
-            <Reveal className="hp-way">
-              <img src="/images/class-avalon.webp" alt="Bel teaching a small class on their laptops at Avalon, the ocean through the windows" width={1200} height={900} loading="lazy" />
-              <span className="hand">learn it</span>
-              <h3>Training</h3>
-              <p>Leave with a job off your plate, not a pile of notes. Bring a real task and walk out with it handled.</p>
-              <p className="hp-links"><WipeLink to="/courses" className="hp-link">Individual courses</WipeLink><WipeLink to="/corporate" className="hp-link">Corporate and small group training</WipeLink></p>
+        {/* The three ways in (Claudette, 28 December 2026: "I am interested in courses and it takes you to the courses area").
+            Each door scrolls to its own section below. Door wording NOT YET APPROVED. */}
+        <nav className="hp-wrap hp-doors" aria-label="What are you after?">
+          {DOORS.map((d, i) => (
+            <Reveal now delay={0.45 + i * 0.08} key={d.id}>
+              <Bobble className="hp-door">
+                <a href={`#${d.id}`} onClick={(e) => go(e, d.id)}>
+                  <span className="hp-door__pre">I want to</span>
+                  <strong>{d.want}</strong>
+                  <span className="hp-door__to">{d.to} <span aria-hidden="true">↓</span></span>
+                </a>
+              </Bobble>
             </Reveal>
-            <Reveal delay={0.1} className="hp-way">
-              <img src="/images/dash-social.webp" alt="A social media dashboard we built: every channel's numbers on one screen, the week's posts below and posts waiting for a yes" width={1200} height={833} loading="lazy" />
-              <span className="hand">or hand it over</span>
-              <h3>Builds</h3>
-              <p>The jobs you dread, running on their own. No IT team needed.</p>
-              <p className="hp-cap">One screen instead of six apps. Posts go out on their own, once she says yes.</p>
-              <p className="hp-links"><WipeLink to="/builds" className="hp-link">Automations and agents</WipeLink></p>
-            </Reveal>
-          </div>
-        </div>
+          ))}
+        </nav>
       </section>
 
       {/* 3. Courses: pick a course, see what you get, then the day and the price. */}
       <section className="hp-sec hp-courses" id="courses" data-tint="var(--paper)">
         <div className="hp-wrap">
-          <Reveal><h2>Courses and <Hl>dates</Hl></h2></Reveal>
+          <Reveal><span className="hand">learn it myself</span><h2>Courses and <Hl>dates</Hl></h2></Reveal>
           <CourseCalendar />
           <div className="hp-after"><MiniReview /><WipeLink to="/courses" className="hp-link">See every course and date</WipeLink></div>
+        </div>
+      </section>
+
+      {/* Team training. Words from the approved Training page (pages.json, corporate). */}
+      <section className="hp-sec hp-teams" id="teams" data-tint="var(--sea)">
+        <div className="hp-wrap">
+          <div className="hp-split">
+            <Reveal>
+              <span className="hand">train my team</span>
+              <h2>AI training for <Hl>your team</Hl></h2>
+              <p className="hp-lead">We come to you, or run it online, and teach your people to put AI to work on the jobs they already do.</p>
+              <p className="hp-note">Most of the teams we train run without an IT department. We're the AI people they call.</p>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <img className="hp-photo" src="/images/class-avalon.webp" alt="Bel teaching a small class on their laptops at Avalon, the ocean through the windows" width={1200} height={900} loading="lazy" />
+            </Reveal>
+          </div>
+          <div className="hp-formats">
+            <Reveal className="hp-format">
+              <span className="hp-num">01</span>
+              <h3>Two sessions, a week apart</h3>
+              <p>About two and a half hours each, with time between to try things on real work. Small groups of up to six, so everyone gets hands-on help. You finish with a written report on where AI can take more work off your team next.</p>
+            </Reveal>
+            <Reveal delay={0.08} className="hp-format">
+              <span className="hp-num">02</span>
+              <h3>A training day at your place</h3>
+              <p>Your whole team in one room for a course run just for your business, built around your own work.</p>
+            </Reveal>
+            <Reveal delay={0.16} className="hp-format">
+              <span className="hp-num">03</span>
+              <h3>A monthly check-in, if you'd like one</h3>
+              <p>It keeps the momentum going.</p>
+            </Reveal>
+          </div>
+          <Reveal className="hp-example">
+            <span className="label">A health clinic team</span>
+            <p>They learned to draft replies in their own voice, so emails sound like them and take a fraction of the time.</p>
+          </Reveal>
+          <div className="hp-cta">
+            <a href="#pull-up-a-chair" className="hp-btn" onClick={(e) => go(e, 'pull-up-a-chair')}>Tell us about your team</a>
+            <WipeLink to="/corporate" className="hp-link">More about team training</WipeLink>
+          </div>
+        </div>
+      </section>
+
+      {/* Builds. Words from the approved Builds page (pages.json, builds) and the home Builds line. */}
+      <section className="hp-sec hp-builds" id="builds" data-tint="var(--paper)">
+        <div className="hp-wrap">
+          <div className="hp-split hp-split--flip">
+            <Reveal>
+              <span className="hand">have it built for me</span>
+              <h2>Automations and agents, built for <Hl>your business</Hl></h2>
+              <p className="hp-lead">The jobs you dread, running on their own. No IT team needed.</p>
+              <p className="hp-note">Made around how your business already runs. It lives in your own accounts, and once it's paid for, you own it.</p>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <figure className="hp-shot">
+                <img className="hp-photo" src="/images/dash-social.webp" alt="A social media dashboard we built: every channel's numbers on one screen, the week's posts below and posts waiting for a yes" width={1200} height={833} loading="lazy" />
+                <figcaption className="hp-cap">One screen instead of six apps. Posts go out on their own, once she says yes.</figcaption>
+              </figure>
+            </Reveal>
+          </div>
+          <div className="hp-builds__list">
+            {EXAMPLES.map((ex, i) => (
+              <Reveal key={ex.title} delay={i * 0.06} className="hp-build">
+                <span className="label">{ex.tag}</span>
+                <h3>{ex.title}</h3>
+                <p>{ex.text}</p>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal className="hp-steps">
+            <span className="label">How a build runs</span>
+            <ol>
+              <li><strong>We start with a chat.</strong> What's eating your week, and what you use now.</li>
+              <li><strong>You get a price range, then a firm quote.</strong></li>
+              <li><strong>We build it around how you already work.</strong></li>
+              <li><strong>You test it with us.</strong> We adjust until it fits.</li>
+              <li><strong>We train you and hand it over.</strong> Two weeks of questions are included.</li>
+            </ol>
+          </Reveal>
+          <div className="hp-cta">
+            <a href="#pull-up-a-chair" className="hp-btn" onClick={(e) => go(e, 'pull-up-a-chair')}>Tell us what's eating your week</a>
+            <WipeLink to="/builds" className="hp-link">More about builds</WipeLink>
+          </div>
         </div>
       </section>
 

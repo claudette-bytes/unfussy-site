@@ -10,7 +10,7 @@ import { Contours } from './Contours'
 import { MoveGradient } from './MoveGradient'
 
 // Real builds from Unfussy's quotes and proposals, Sept and Oct 2026. No client names on the public site.
-const EXAMPLES = [
+export const EXAMPLES = [
   {
     tag: 'Recruitment agency',
     title: 'Mornings back',

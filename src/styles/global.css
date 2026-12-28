@@ -70,3 +70,21 @@ hr, .rule { border: 0; border-top: 1px solid var(--rule); margin: 0; }
 
 /* The page colour that changes chapter to chapter */
 .tint { position: fixed; inset: 0; z-index: -1; background: var(--tint, var(--paper)); transition: background-color .12s linear; pointer-events: none; }
+
+/* Logo comes to life once when the page opens (28 December 2026). The shapes are untouched; only moved. */
+.lm-a, .lm-b, .lm-table, .lm-head { transform-box: fill-box; }
+.lm-table { transform-origin: center; animation: lm-table .6s cubic-bezier(.22,1,.36,1) both; }
+.lm-a, .lm-b { transform-origin: 50% 100%; animation: lm-sit .55s cubic-bezier(.34,1.5,.5,1) both; }
+.lm-a { animation-delay: .35s; }
+.lm-b { animation-delay: .5s; }
+.lm-head { transform-origin: 50% 100%; animation: lm-nod .5s ease-in-out both; }
+.lm-a .lm-head { animation-delay: 1s; }
+.lm-b .lm-head { animation-delay: 1.25s; }
+.logo .lm-a, .logo .lm-b { transition: transform .35s cubic-bezier(.34,1.5,.5,1); }
+.logo:hover .lm-a { transform: rotate(8deg); }
+.logo:hover .lm-b { transform: rotate(-8deg); }
+@keyframes lm-table { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes lm-sit { from { transform: translateY(70%) scaleY(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes lm-nod { 0%, 100% { transform: none; } 40% { transform: translateY(14%); } }
+@media (prefers-reduced-motion: reduce) { .lm-a, .lm-b, .lm-table, .lm-head { animation: none !important; } .logo:hover .lm-a, .logo:hover .lm-b { transform: none; } }
+.lm-a, .lm-b, .lm-table { animation-fill-mode: backwards; }
