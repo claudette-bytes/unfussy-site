@@ -15,7 +15,6 @@ import { MiniReview } from '../components/MiniReview'
 import { Waitlist } from '../components/Waitlist'
 import { Demo, DEMOS } from '../components/Demo'
 import { PenTick, PenArrow } from '../components/Ink'
-import { PageThread } from '../components/PageThread'
 import { BUILD_TIME, liveRow, notOver, useNow } from '../lib/live'
 import { Timeline, Baton, Shelf, Calendars, Week, Coast, TwoOfUs, Ring } from '../components/Devices'
 
@@ -492,7 +491,6 @@ export default function SitePage({ path }: { path: string }) {
   const closerAt = p.sections.findIndex((s) => s.type === 'closer')
   return (
     <div className="pg" ref={root}>
-      <PageThread host={root} />
       <Seo title={p.title} description={p.description} path={p.path} schema={schemaFor(p)} />
       {p.sections.map((s, i) => {
         const bg: Bg = s.type === 'hero' ? 'W' : s.type === 'play' || s.type === 'band' || s.type === 'closer' || s === lead ? s.bg : 'W'
