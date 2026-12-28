@@ -2,7 +2,6 @@ import Hero from '../components/Hero'
 import WhatWeDoPreview from '../components/WhatWeDoPreview'
 import StatementPreview from '../components/StatementPreview'
 import Calculator from '../components/Calculator'
-import Membership from '../components/Membership'
 import PullUpAChair from '../components/PullUpAChair'
 import Reviews from '../components/Reviews'
 import { Seo } from '../components/Seo'
@@ -23,7 +22,6 @@ export default function Home() {
       <Reviews />
       <StatementPreview />
       <Calculator bg />
-      <Membership />
       <PullUpAChair bg />
     </div>
   )
