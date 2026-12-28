@@ -88,6 +88,8 @@ export default function Hero() {
 
           <Reveal delay={0.55} className="hero__subwrap">
             <p className="hero__sub">We teach you AI. We train your team. We build the automations that give you your time back.</p>
+            {/* Approved 28 December 2026: the outcome as a small addition, not a headline. */}
+            <p className="hero__why">Get your evenings back.</p>
           </Reveal>
 
           <Reveal delay={0.85} className="hero__actions">

@@ -6,7 +6,7 @@ import { Hl } from './Hl'
 // What we do, 28 December 2026 (second pass): Training leads with a real class photo, Builds sits beside it
 // with a real dashboard we built (client name, initials and post titles removed, numbers rounded).
 // The pinned branching line was removed: Claudette said it served no purpose. The links sit under each side instead.
-// Card wording approved 21 November 2026. NOT YET APPROVED: the dashboard caption.
+// Training and Builds lines approved 28 December 2026 (outcome first). NOT YET APPROVED: the dashboard caption.
 export default function WhatWeDoPreview() {
   return (
     <section className="band p-what" id="what-we-do" data-tint="var(--paper)">
@@ -21,14 +21,14 @@ export default function WhatWeDoPreview() {
             <div className="what2__body">
               <span className="hand">learn it</span>
               <h3>Training</h3>
-              <p>AI courses and team training in plain words. Bring a real job from your week and we'll show you how AI handles it.</p>
+              <p>Leave with a job off your plate, not a pile of notes. Bring a real task and walk out with it handled.</p>
               <p className="what2__links"><WipeLink to="/courses" className="p-link">Individual courses</WipeLink> <WipeLink to="/corporate" className="p-link">Corporate and small group training</WipeLink></p>
             </div>
           </Reveal>
           <Reveal delay={0.1} className="what2__side">
             <span className="hand">or hand it over</span>
             <h3>Builds</h3>
-            <p>We're the AI people for small businesses that run without an IT team.</p>
+            <p>The jobs you dread, running on their own. No IT team needed.</p>
             <figure className="what2__shot">
               <img src="/images/dash-social.webp" alt="A social media dashboard we built: every channel's numbers on one screen, the week's posts below and posts waiting for a yes" width={1200} height={833} loading="lazy" />
               <figcaption>One screen instead of six apps. Posts go out on their own, once she says yes.</figcaption>

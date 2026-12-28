@@ -161,3 +161,4 @@ html[data-tone='dark'] .minirev, html[data-tone='dark'] .minirev__who { color: i
 .home .hl, .home .hero .hl, .home .member .hl { background-image: linear-gradient(178deg, transparent 58%, var(--sea-hl) 58%, var(--sea-hl) 92%, transparent 92%) !important; color: inherit; }
 .home [data-tint="var(--sea)"] .hl, .home .chair .hl, .keep .hl { background-image: linear-gradient(178deg, transparent 90%, var(--sea-hl) 90%, var(--sea-hl) 97%, transparent 97%) !important; color: var(--paper) !important; }
 .home .statement--a .statement__line em { background-image: linear-gradient(178deg, transparent 90%, var(--sea-hl) 90%, var(--sea-hl) 97%, transparent 97%); }
+.home .hero__why { margin: 6px 0 0; font-size: 1.0625rem; font-weight: 600; color: var(--sea); }
