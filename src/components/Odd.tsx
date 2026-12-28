@@ -106,13 +106,13 @@ export function OddFoot({ talk = '/#talk' }: { talk?: string }) {
       </p>
       <div className="cols">
         <div>
-          <h2 className="h4">Start a chat</h2>
+          <p className="h4">Start a chat</p>
           <a className="mail" href="mailto:hello@unfussy.ai">hello@unfussy.ai</a>
           <OBtn to={talk}>Talk to us</OBtn>
           <div className="odd-news"><Newsletter bare /></div>
         </div>
-        <div><h2 className="h4">Pages</h2><ul className="bigl"><li><WipeLink to="/">Home</WipeLink></li><li><WipeLink to="/about">About</WipeLink></li><li><WipeLink to="/courses">Courses</WipeLink></li><li><WipeLink to="/corporate">Training</WipeLink></li><li><WipeLink to="/builds">Builds</WipeLink></li></ul></div>
-        <div><h2 className="h4">Explore</h2><ul>
+        <div><p className="h4">Pages</p><ul className="bigl"><li><WipeLink to="/">Home</WipeLink></li><li><WipeLink to="/about">About</WipeLink></li><li><WipeLink to="/courses">Courses</WipeLink></li><li><WipeLink to="/corporate">Training</WipeLink></li><li><WipeLink to="/builds">Builds</WipeLink></li></ul></div>
+        <div><p className="h4">Explore</p><ul>
           <li><WipeLink to="/courses/your-first-ai">Your First AI</WipeLink></li>
           <li><WipeLink to="/courses/agents-and-automations">Agents &amp; Automations</WipeLink></li>
           <li><WipeLink to="/courses/put-ai-to-work">Put AI to Work</WipeLink></li>
@@ -121,8 +121,8 @@ export function OddFoot({ talk = '/#talk' }: { talk?: string }) {
           <li><WipeLink to="/calculator">Time calculator</WipeLink></li>
           <li><WipeLink to="/blog">Blog</WipeLink></li>
         </ul></div>
-        <div><h2 className="h4">Social</h2><ul>{SOCIAL.map((s) => <li key={s.label}><a href={s.href} rel="noopener">{s.label}</a></li>)}</ul></div>
-        <div><h2 className="h4">Based on</h2><div className="place">Sydney's Northern Beaches</div><div className="time">{clock || '--:--'} local time</div><div className="note">Worldwide from Sydney's Northern Beaches.</div></div>
+        <div><p className="h4">Social</p><ul>{SOCIAL.map((s) => <li key={s.label}><a href={s.href} rel="noopener">{s.label}</a></li>)}</ul></div>
+        <div><p className="h4">Based on</p><div className="place">Sydney's Northern Beaches</div><div className="time">{clock || '--:--'} local time</div><div className="note">Worldwide from Sydney's Northern Beaches.</div></div>
       </div>
       <div className="legal"><Mark /><span>© 2026 Unfussy AI</span><nav aria-label="Legal"><WipeLink to="/privacy">Privacy</WipeLink><WipeLink to="/booking-terms">Booking terms</WipeLink><a href="#top" onClick={(e) => { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }) }}>Back to top ↑</a></nav></div>
     </footer>
@@ -131,7 +131,7 @@ export function OddFoot({ talk = '/#talk' }: { talk?: string }) {
 
 // The page frame: the home page menu, the page, the home page footer, and the home page's movement.
 // photoTop: the menu starts see-through over a photo and turns solid once past it.
-export function OddShell({ children, photoTop, talk, className = '' }: { children: ReactNode; photoTop?: boolean; talk?: string; className?: string }) {
+export function OddShell({ children, photoTop, talk, className = '', bare }: { children: ReactNode; photoTop?: boolean; talk?: string; className?: string; bare?: boolean }) {
   const root = useRef<HTMLDivElement>(null)
   const { pathname } = useLocation()
   useEffect(() => {
@@ -188,11 +188,11 @@ export function OddShell({ children, photoTop, talk, className = '' }: { childre
     <div className={`odd oddp ${className}`} ref={root}>
       <header className={`odd-nav${photoTop ? '' : ' solid'}`}>
         <WipeLink to="/" className="odd-nav__logo" aria-label="Unfussy AI, home"><Mark table="#1A8A82" /><span>unfussy<em>.ai</em></span></WipeLink>
-        <nav aria-label="Main"><ul>{NAV.map((n) => <li key={n.to}><WipeLink to={n.to} aria-current={pathname === n.to || pathname.startsWith(n.to + '/') ? 'page' : undefined}>{n.label}</WipeLink></li>)}</ul></nav>
-        <OBtn to={talk ?? '/#talk'} red>Talk to us</OBtn>
+        {!bare && <nav aria-label="Main"><ul>{NAV.map((n) => <li key={n.to}><WipeLink to={n.to} aria-current={pathname === n.to || pathname.startsWith(n.to + '/') ? 'page' : undefined}>{n.label}</WipeLink></li>)}</ul></nav>}
+        <OBtn to={talk ?? '/#talk'} red>{bare ? 'Ask us anything' : 'Talk to us'}</OBtn>
       </header>
       {children}
-      <OddFoot talk={talk} />
+      {bare ? <footer className="foot foot--bare"><div className="legal"><Mark /><span>© 2026 Unfussy AI · <a href="mailto:hello@unfussy.ai">hello@unfussy.ai</a></span><nav aria-label="Legal"><WipeLink to="/">unfussy.ai</WipeLink><WipeLink to="/privacy">Privacy</WipeLink><WipeLink to="/booking-terms">Booking terms</WipeLink></nav></div></footer> : <OddFoot talk={talk} />}
     </div>
   )
 }

@@ -49,7 +49,7 @@ export function BlogPost({ slug: fixed }: { slug?: string }) {
   return (
     <OddShell className="oddp--post">
       <Seo title={`${p.title} | Unfussy AI`} description={p.description} path={`blog/${p.slug}`} schema={[
-        { '@type': 'BlogPosting', headline: p.title, description: p.description, datePublished: p.date, dateModified: p.date, url, mainEntityOfPage: url, inLanguage: 'en-AU', author: { '@type': 'Organization', name: 'Unfussy AI', url: SITE }, publisher: { '@id': `${SITE}/#org` } },
+        { '@type': 'BlogPosting', headline: p.title, description: p.description, datePublished: p.date, dateModified: p.date, url, mainEntityOfPage: url, inLanguage: 'en-AU', author: p.by.split(' and ').map((n) => ({ '@type': 'Person', '@id': `${SITE}/about#${n.toLowerCase()}`, name: n, url: `${SITE}/about` })), publisher: { '@id': `${SITE}/#org` } },
         { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE}/blog` }, { '@type': 'ListItem', position: 3, name: p.title, item: url }] },
       ]} />
       <section className="ostate otop otop--post">

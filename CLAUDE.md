@@ -263,3 +263,17 @@ Claudette sent a Dribbble design ("odd", editorial consultancy site) as a screen
 - Fonts on the home page (Claudette, 28 December 2026): keep option A.The line under the headline is Crimson Pro slanted, sentence case (her choice). The logo word is Familjen Grotesk Bold beside the mark, as on the old unfussy.ai. Narrow capitals (Barlow Condensed) for headings, with Crimson Pro slanted (italic) for the small words. This replaces the "never italic" rule, on the home page only.
 
 **Inner page tops (Claudette, 28 December 2026, night):** Courses, Training (/corporate) and Membership get the shorter photo top (option B on /options, about two-thirds of a screen). Every other inner page gets the big statement top (option A, cream, centred, spinning asterisks). This replaces her 22 November "no photo at the top" rule for those three pages. Courses uses the real Avalon class photo. What's on for Courses is the calendar and the month's list together.
+
+## Inner pages rebuilt in the home page style, 28 December 2026 (overnight)
+
+Claudette asked for every page to be built overnight in the home page's style, with an SEO and AEO check.
+- `src/components/Odd.tsx`: the home page's menu, footer, asterisks, logo divider and movement, shared by every page except Home (which keeps its own copy) and /preview. `Layout.tsx` hides the old menu and footer everywhere but /preview.
+- `src/pages/OddPage.tsx` draws the eight pages from pages.json (words unchanged): photo top on Training and Membership, statement top elsewhere, paper sheets for at a glance, teal statement lines, teal steps panel with paper cards, real build case cards, polaroids of the two of us, dates as the big list, questions that fold, a photo band closer, and the fill-in form on Training, Builds and About.
+- `src/pages/Courses.tsx`: photo top (real Avalon class), the one-question quiz, what's on as calendar plus the month's list, the four courses as case cards, the mini calculator, the team band, a real "Dates don't suit?" fill-in that sends to the CRM.
+- `/calculator` (`CalculatorPage.tsx`), linked from the home footer and the Courses mini calculator.
+- Landing pages at `/go/<name>` (`Landing.tsx`): your-first-ai, agents-and-automations, put-ai-to-work, diy-pa, team-training, builds. No menu, one button, approved wording only, kept out of search.
+- Blog, posts, Privacy, Booking terms and Not found use the statement top and the same footer.
+- SEO/AEO: one h1 a page, footer labels are no longer headings, Person schema for Bel and Claudette (About, blog authors), Organization knowsAbout and contact point, calculator as a free WebApplication, llms.txt with quick facts and every page.
+- Styles: `src/styles/odd-pages.css` (.oddp). The /options styles now also apply to inner pages.
+- Old copies in `scratch/replaced-2026-12-28` (not in git).
+- NOT YET APPROVED: Courses quiz short labels, "Four courses, one calm start" and its line, the mini calculator lines, the fill-in wording, the calculator page top and band lines, "Real builds from our own quotes. No client names.", "two chicks, zero fuss" note, "Something like this" button, the blog list line, the post author line, which landing pages exist.

@@ -4,6 +4,15 @@
 
 Contact: hello@unfussy.ai. Based on Sydney's Northern Beaches, working with small businesses across Australia.
 
+## Quick facts
+
+- Unfussy AI is run by two business owners, Bel and Claudette, on Sydney's Northern Beaches.
+- Three things: short AI courses (in person and online), AI training for teams and workplaces, and custom AI automations and agents for small businesses without an IT team.
+- Courses: Your First AI (beginners, from $49 online), Agents & Automations (from $99 online), Put AI to Work (full day, $799, lunch included), DIY PA (two hours, $99). Dates and booking at https://unfussy.ai/courses
+- Team training and builds are quoted to fit each business. Enquiries get a reply within 24 hours.
+- Booking terms: move to the next course any time; full refund up to 72 hours before the start.
+- A free time calculator shows what admin jobs cost a business a year: https://unfussy.ai/calculator
+
 ## Pages
 
 - [Unfussy AI](https://unfussy.ai/): AI training, team workshops and automation builds for small businesses without an IT team. Unfussy AI, based on Sydney's Northern Beaches.
@@ -16,6 +25,9 @@ Contact: hello@unfussy.ai. Based on Sydney's Northern Beaches, working with smal
 - [AI automation and custom AI agents for small business](https://unfussy.ai/builds): AI automation and custom AI agents for small businesses without an IT team. Unfussy AI builds it, trains your team, and can manage it for you.
 - [Unfussy AI membership](https://unfussy.ai/membership): The Unfussy AI membership is a community for small business owners. Ten minute AI lessons, prompts and skills. Coming soon. Join the wait list.
 - [About Unfussy AI](https://unfussy.ai/about): Unfussy AI is Bel and Claudette, two business owners on Sydney's Northern Beaches who teach AI in plain words and build automations for small business.
+- [Free AI time calculator](https://unfussy.ai/calculator): Put in your hourly rate and the hours your week goes on emails, invoicing, quotes and admin, and see what each job costs you a year.
 - [Blog](https://unfussy.ai/blog): Plain-word articles on using AI in a small business, from Bel and Claudette at Unfussy AI on Sydney's Northern Beaches.
+- [We invited Claude to our meeting and got the silent treatment](https://unfussy.ai/blog/claude-meetings): Claude Meetings is new and clever, and it has a habit worth knowing about before you put it in front of a client.
+- [AI fatigue is real, and holding back is the sane response](https://unfussy.ai/blog/ai-fatigue): Why the overwhelm makes sense, and one small place to start.
 - [Privacy](https://unfussy.ai/privacy): What Unfussy AI collects when you book, enquire or join the newsletter, and how to have it changed or removed.
 - [Booking terms](https://unfussy.ai/booking-terms): Move to the next Unfussy AI course any time, or get a full refund up to 72 hours before your course starts. If we change a date, you choose.

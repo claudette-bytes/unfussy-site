@@ -39,5 +39,5 @@ try {
   writeFileSync(resolve(dist, '404.html'), shell.replace('</head>', `${head}</head>`).replace('<div id="root"></div>', `<div id="root">${html}</div>`))
 } catch (err) { console.warn(`404 page skipped: ${err.message}`) }
 const today = new Date().toISOString().slice(0, 10)
-writeFileSync(resolve(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes.filter((r) => r !== '/options').map((r) => `  <url><loc>${SITE}${r === '/' ? '/' : r}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`)
+writeFileSync(resolve(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes.filter((r) => r !== '/options' && !r.startsWith('/go/')).map((r) => `  <url><loc>${SITE}${r === '/' ? '/' : r}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`)
 console.log(`prerendered ${ok} of ${routes.length} pages, sitemap written`)

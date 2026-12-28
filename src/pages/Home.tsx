@@ -379,6 +379,7 @@ export default function Home() {
               <li><WipeLink to="/courses/diy-pa">DIY PA</WipeLink></li>
               <li><WipeLink to="/membership">Membership</WipeLink></li>
               <li><a href="#check">Two-minute check</a></li>
+              <li><WipeLink to="/calculator">Time calculator</WipeLink></li>
               <li><WipeLink to="/blog">Blog</WipeLink></li>
             </ul></div>
             <div><h4>Social</h4><ul>{SOCIAL.map((s) => <li key={s.label}><a href={s.href} rel="noopener">{s.label}</a></li>)}</ul></div>

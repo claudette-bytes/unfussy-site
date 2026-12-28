@@ -5,6 +5,7 @@ import Options from './pages/Options'
 import Preview from './pages/Preview'
 import OddPage from './pages/OddPage'
 import CalculatorPage from './pages/CalculatorPage'
+import Landing from './pages/Landing'
 import Courses from './pages/Courses'
 import NotFound from './pages/NotFound'
 import Privacy from './pages/Privacy'
@@ -29,6 +30,7 @@ export function AppRoutes() {
         <Route path="courses/diy-pa" element={<OddPage path="courses/diy-pa" />} />
         <Route path="courses" element={<Courses />} />
         <Route path="calculator" element={<CalculatorPage />} />
+        <Route path="go/:slug" element={<Landing />} />
         <Route path="blog" element={<BlogList />} />
         <Route path="blog/:slug" element={<BlogPost />} />
         <Route path="courses/:slug" element={<NotFound />} />

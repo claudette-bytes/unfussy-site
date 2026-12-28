@@ -475,7 +475,12 @@ export function schemaFor(p: PageData): object[] {
     })
   }
   if (p.kind === 'service') out.push({ '@type': 'Service', name: p.name, description: p.description, url, provider: { '@id': `${SITE}/#org` }, areaServed: 'Australia' })
-  if (p.kind === 'about') out.push({ '@type': 'AboutPage', url, name: p.title })
+  if (p.kind === 'about') {
+    out.push({ '@type': 'AboutPage', url, name: p.title, mainEntity: { '@id': `${SITE}/#org` } })
+    const two = p.sections.find((s) => s.type === 'rows' && s.title === 'The two of us')
+    const img: Record<string, string> = { Claudette: `${SITE}/images/claudette-900.webp`, Bel: `${SITE}/images/bel-900.webp` }
+    if (two && two.type === 'rows') two.items.forEach((it) => out.push({ '@type': 'Person', '@id': `${SITE}/about#${it.h.toLowerCase()}`, name: it.h, jobTitle: 'Co-founder', description: it.b, image: img[it.h], worksFor: { '@id': `${SITE}/#org` } }))
+  }
   return out
 }
 

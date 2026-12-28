@@ -214,3 +214,5 @@
   .oddp :is(.otop, .oline, .oprice) > .odd-ast { width: 36px !important; height: 36px !important; top: 86px !important; bottom: auto !important; }
   .oddp .oline > .odd-ast { top: 24px !important; }
 }
+.oddp .foot--bare { padding-top: 0; }
+.oddp--landing .odd-nav { grid-template-columns: 1fr auto; }
