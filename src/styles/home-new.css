@@ -256,3 +256,42 @@ body:has(.hp) footer .foot-news, body:has(.hp) .site-foot .foot-news { display: 
   .hp .hp-hero__grid > .hp-hero__demo { order: 3; padding: 0 var(--edge); margin-top: var(--s5); }
   .hp-proof { margin-top: var(--s4) !important; }
 }
+
+/* Doors as big editorial lines, not cards (28 December 2026, Claudette: "the cards are still quite Claude-ish").
+   Hairlines on teal. On hover a white panel wipes across from the left (the brand's clip wipe) and the words turn teal. */
+.hp .hp-doors { display: block !important; margin-top: var(--s6) !important; border-bottom: 1px solid rgba(255,255,255,.35); }
+.hp .hp-doors__lead { color: var(--sea-hl) !important; font-size: 2rem !important; margin: 0 0 var(--s2); }
+.hp-row { position: relative; isolation: isolate; display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); padding: var(--s2) var(--s2); margin: 0 calc(var(--s2) * -1); border-top: 1px solid rgba(255,255,255,.35); color: var(--paper); text-decoration: none; transition: color .35s cubic-bezier(.22,1,.36,1); }
+.hp-row::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--paper); border-radius: var(--r-in); clip-path: inset(0 100% 0 0 round 6px); transition: clip-path .5s cubic-bezier(.22,1,.36,1); }
+.hp-row:hover, .hp-row:focus-visible { color: var(--sea); outline: none; }
+.hp-row:hover::before, .hp-row:focus-visible::before { clip-path: inset(0 0 0 0 round 6px); }
+.hp-row__want { font-family: 'Crimson Pro', Georgia, serif; font-weight: 300; font-size: clamp(2rem, 1rem + 2.6vw, 3.5rem); line-height: 1.1; letter-spacing: -0.015em; }
+.hp-row__to { display: inline-flex; align-items: center; gap: var(--s2); font-weight: 600; font-size: var(--t-small); white-space: nowrap; }
+.hp-row__arrow { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid currentColor; transition: transform .35s cubic-bezier(.22,1,.36,1); }
+.hp-row:hover .hp-row__arrow { transform: translateY(4px); }
+@media (max-width: 899px) {
+  .hp .hp-doors { padding: 0 var(--edge) !important; margin-top: var(--s5) !important; border-bottom: 0; }
+  .hp-row { flex-direction: column; align-items: flex-start; gap: 4px; margin: 0; padding: var(--s2) 0; }
+  .hp-row:last-of-type { border-bottom: 1px solid rgba(255,255,255,.35); }
+  .hp-row__arrow { width: 28px; height: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .hp-row::before, .hp-row, .hp-row__arrow { transition: none; } }
+.hp .hp-hero__demo .hp-proof { margin-top: var(--s3) !important; }
+@media (min-width: 900px) { .hp-row { padding-top: 12px; padding-bottom: 12px; } .hp .hp-doors { margin-top: var(--s5) !important; } }
+/* Doors sit under the headline in the left column; the demo sits beside them. */
+@media (min-width: 900px) {
+  .hp-hero__grid { align-items: center !important; }
+  .hp .hp-doors { margin-top: var(--s5) !important; }
+  .hp .hp-doors__lead { font-size: 1.75rem !important; margin-bottom: var(--s1); }
+  .hp-row { flex-direction: row; align-items: center; padding-top: 10px; padding-bottom: 10px; }
+  .hp-row__want { font-size: clamp(1.875rem, 1rem + 1.9vw, 2.75rem); }
+  .hp-row__arrow { width: 34px; height: 34px; }
+  .hp .hp-hero { padding-top: var(--s5) !important; padding-bottom: var(--s6) !important; }
+}
+/* Phones: the demo follows the doors naturally now. */
+@media (max-width: 899px) {
+  .hp .hp-hero { display: block; }
+  .hp .hp-hero > .hp-hero__grid { display: grid !important; }
+  .hp .hp-hero__grid > :first-child, .hp .hp-hero__grid > .hp-hero__demo { padding: 0; margin-top: 0; }
+  .hp .hp-doors { padding: 0 !important; }
+}

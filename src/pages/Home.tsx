@@ -9,7 +9,6 @@ import { REVIEWS } from '../components/Reviews'
 import { Newsletter } from '../components/Layout'
 import Calculator from '../components/Calculator'
 import PullUpAChair, { EXAMPLES } from '../components/PullUpAChair'
-import { Bobble } from '../components/Bobble'
 import { useReducedMotion } from 'motion/react'
 import type { MouseEvent } from 'react'
 
@@ -19,7 +18,7 @@ import type { MouseEvent } from 'react'
 // NOT YET APPROVED: "Courses and dates", the calendar step labels, the dashboard caption,
 // "Not ready for a chat? Stay in the loop.", the review credits.
 const DOORS = [
-  { id: 'courses', want: 'learn it myself', to: 'Courses and dates' },
+  { id: 'courses', want: 'do a hands-on course', to: 'Courses and dates' },
   { id: 'teams', want: 'train my team', to: 'Team training' },
   { id: 'builds', want: 'have it built for me', to: 'Automations and agents' },
 ]
@@ -51,33 +50,32 @@ export default function Home() {
               <p className="hp-lead">We teach you AI. We train your team. We build the automations that give you your time back.</p>
               <p className="hp-why">Get your evenings back.</p>
             </Reveal>
-            <Reveal now delay={0.35}>
-              <p className="hp-proof"><span aria-label="5 out of 5 stars">★★★★★</span> “Every single one was mind-blowing.” <small>Casey, Biznaga, on Google</small></p>
-            </Reveal>
+            {/* The three ways in (Claudette, 28 December 2026: "I am interested in courses and it takes you to the courses area").
+                Each door scrolls to its own section below. Door wording NOT YET APPROVED. */}
+            <nav className="hp-doors" aria-label="What are you after?">
+              <Reveal now delay={0.4}><p className="hand hp-doors__lead">I want to…</p></Reveal>
+              {DOORS.map((d, i) => (
+                <Reveal now delay={0.45 + i * 0.08} key={d.id}>
+                  <a className="hp-row" href={`#${d.id}`} onClick={(e) => go(e, d.id)}>
+                    <span className="hp-row__want">{d.want}</span>
+                    <span className="hp-row__to">{d.to}<span className="hp-row__arrow" aria-hidden="true">↓</span></span>
+                  </a>
+                </Reveal>
+              ))}
+            </nav>
           </div>
-          <Reveal now delay={0.3} className="hp-hero__demo"><HeroAsk /></Reveal>
+          <Reveal now delay={0.3} className="hp-hero__demo"><HeroAsk />
+              <Reveal now delay={0.35}>
+                <p className="hp-proof"><span aria-label="5 out of 5 stars">★★★★★</span> “Every single one was mind-blowing.” <small>Casey, Biznaga, on Google</small></p>
+              </Reveal>
+          </Reveal>
         </div>
-        {/* The three ways in (Claudette, 28 December 2026: "I am interested in courses and it takes you to the courses area").
-            Each door scrolls to its own section below. Door wording NOT YET APPROVED. */}
-        <nav className="hp-wrap hp-doors" aria-label="What are you after?">
-          {DOORS.map((d, i) => (
-            <Reveal now delay={0.45 + i * 0.08} key={d.id}>
-              <Bobble className="hp-door">
-                <a href={`#${d.id}`} onClick={(e) => go(e, d.id)}>
-                  <span className="hp-door__pre">I want to</span>
-                  <strong>{d.want}</strong>
-                  <span className="hp-door__to">{d.to} <span aria-hidden="true">↓</span></span>
-                </a>
-              </Bobble>
-            </Reveal>
-          ))}
-        </nav>
       </section>
 
       {/* 3. Courses: pick a course, see what you get, then the day and the price. */}
       <section className="hp-sec hp-courses" id="courses" data-tint="var(--paper)">
         <div className="hp-wrap">
-          <Reveal><span className="hand">learn it myself</span><h2>Courses and <Hl>dates</Hl></h2></Reveal>
+          <Reveal><span className="hand">a hands-on course</span><h2>Courses and <Hl>dates</Hl></h2></Reveal>
           <CourseCalendar />
           <div className="hp-after"><MiniReview /><WipeLink to="/courses" className="hp-link">See every course and date</WipeLink></div>
         </div>
