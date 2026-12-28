@@ -27,7 +27,7 @@ export function ScrollTint() {
         if (top <= mid + band && t !== cur) { next = t; p = (mid + band - top) / band }
         break
       }
-      const tint = next ? `color-mix(in srgb, ${next} ${(p * 100).toFixed(1)}%, ${cur})` : cur
+      const tint = next ? `color-mix(in oklab, ${next} ${(p * 100).toFixed(1)}%, ${cur})` : cur
       root.style.setProperty('--tint', tint)
       const showing = next && p > 0.5 ? next : cur
       const dark = DARK.test(showing)

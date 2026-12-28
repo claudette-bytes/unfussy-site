@@ -183,3 +183,13 @@ html[data-tone='dark'] .minirev, html[data-tone='dark'] .minirev__who { color: i
 .home .hero .btn:not(.btn--ghost) { background: var(--paper); color: var(--sea); border-color: var(--paper); }
 .home .hero .btn--ghost, .home .hero .btn.btn--ghost { background: transparent; color: var(--paper); border-color: rgba(255,255,255,.7); }
 .home .hero__proof .stars, .home .hero__proof [aria-label*="stars"] { color: var(--paper); }
+
+/* 28 December 2026 (Claudette): no cream anywhere. White and teal only. */
+:root { --ghost: #ffffff; }
+.site-foot { background: var(--paper); border-top: 1px solid var(--rule); }
+.calc__chart { background: var(--paper); }
+
+/* The colour fade is back on the home page. Sections are see-through, so the page colour behind them
+   glides from one flat colour to the next as you scroll (mixed in oklab, so no muddy or stepped shades). */
+.home section[data-tint], .home .hero, .home .statement--a, .home .chair, .home .keep { background-color: transparent !important; }
+main [data-tint] > * { transition: opacity .45s cubic-bezier(.22,1,.36,1); }
