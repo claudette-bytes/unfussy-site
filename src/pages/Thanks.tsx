@@ -3,7 +3,7 @@ import { OddShell, OBtn, I, Ast } from '../components/Odd'
 import { Confetti } from '../components/Confetti'
 
 // The page Stripe sends people to after they book (set as each payment link's "after payment" address).
-// NOT YET APPROVED: every word on this page.
+// Wording approved by Claudette 29 December 2026.
 export default function Thanks() {
   return (
     <OddShell className="oddp--thanks">

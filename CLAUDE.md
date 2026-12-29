@@ -295,4 +295,4 @@ Claudette asked for every page to be built overnight in the home page's style, w
 - Google Business Profile link (share.google/oexcCBhwuDWcPRi2t) is in the organisation data on every page and links the "on Google" review credits (29 December 2026). Facebook is facebook.com/unfussyai.
 - "Been to a course? Leave us a review" under the home review links to g.page/r/CeiFsdKAp_-zEAE/review (wording approved, no underline).
 - Blog post /blog/how-to-use-ai published 29 December 2026 (approved). Posts can now hold a paste-in prompt box (a paragraph starting '> ') and links written [words](/path).
-- Confetti (Confetti.tsx, brand colours, no library, still for reduced motion) plays on every form's thank-you state and on /thanks, the after-payment page for Stripe links (noindex, out of the sitemap, wording NOT YET APPROVED).
+- Confetti (Confetti.tsx, brand colours, no library, still for reduced motion) plays on every form's thank-you state and on /thanks, the after-payment page for Stripe links (noindex, out of the sitemap, wording approved by Claudette 29 December 2026).
