@@ -1,8 +1,8 @@
 [
  {
   "path": "courses/your-first-ai",
-  "title": "Your First AI | Beginner AI course, Northern Beaches Sydney and online",
-  "description": "Your First AI is a beginner AI course from Unfussy AI. In person on Sydney's Northern Beaches, three hours, $199. Online, two hours, $49.",
+  "title": "Your First AI | Beginner AI course, Sydney, Cairns and online",
+  "description": "Your First AI is a beginner AI course from Unfussy AI. In person on Sydney's Northern Beaches and in Cairns, three hours, $199. Online, two hours, $49.",
   "kind": "course",
   "name": "Your First AI",
   "sections": [
@@ -1021,6 +1021,10 @@
      {
       "q": "Where do you run it?",
       "a": "At your workplace or online, anywhere in Australia."
+     },
+     {
+      "q": "Can you come to us?",
+      "a": "Yes. Fly us in and we'll be there, laptops charged and ready."
      },
      {
       "q": "We have more than six people.",
