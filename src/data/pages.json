@@ -1031,6 +1031,10 @@
       "a": "Lovely. We run more than one group."
      },
      {
+      "q": "Which AI do you teach?",
+      "a": "Mainly Claude, and we also work with ChatGPT, Grok and some of the smaller names. We'll help you pick what suits your team and the apps you already use."
+     },
+     {
       "q": "Can you shape it around our work?",
       "a": "Always. We want to know which apps your team uses and how AI can best fit in with them. That's why we start with a chat."
      },

@@ -213,7 +213,7 @@ Claudette chose A from the home page review (B, "the kitchen table", is hers to 
 - Calculator jobs two to a row on a phone; Pull up a chair folds "What do you use now?" and the days under "More details, if you like".
 - The logo mark drawn big in the footer of every page.
 - Pictures served as WebP (public/images/*.webp), the two hero photos with phone and computer sizes.
-- Training questions "Can you come to us?", "Can you shape it around our work?", "How long is it?", "Can you set things up before the training?", "What happens after?", and "across Sydney and in Cairns" on Courses (29 December 2026): NOT YET APPROVED.
+- Training questions "Can you come to us?", "Which AI do you teach?", "Can you shape it around our work?", "How long is it?", "Can you set things up before the training?", "What happens after?", and "across Sydney and in Cairns" on Courses (29 December 2026): NOT YET APPROVED.
 - Home collage wording (Behind the brief, Claudette, Bel, and the Clay card "Worldwide from Sydney's Northern Beaches."), 29 December 2026: NOT YET APPROVED. The "two real humans" line stays only by the contact forms.
 - Still to come: proof near the top (needs Claudette's quotes and numbers) and the Instagram strip (needs the Meta app).
 - Old copies in `scratch/replaced-2026-12-01`.
