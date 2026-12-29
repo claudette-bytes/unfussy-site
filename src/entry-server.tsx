@@ -14,3 +14,6 @@ export function render(url: string) {
   )
 }
 export const routes = ['/', '/options', '/courses', '/calculator', ...PAGES.map((p) => `/${p.path}`), '/blog', '/privacy', '/booking-terms', ...POSTS.map((p) => `/blog/${p.slug}`), ...Object.keys(LANDINGS).map((k) => `/go/${k}`)]
+
+// For the blog feed (rss.xml), written by scripts/prerender.mjs.
+export const posts = POSTS.map(({ slug, title, date, description, by }) => ({ slug, title, date, description, by }))

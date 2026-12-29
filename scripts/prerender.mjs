@@ -8,7 +8,7 @@ import { resolve, dirname } from 'node:path'
 const SITE = 'https://unfussy.ai'
 const dist = resolve('dist')
 const shell = readFileSync(resolve(dist, 'index.html'), 'utf8')
-const { render, routes } = await import(pathToFileURL(resolve('dist-ssr/entry-server.js')).href)
+const { render, routes, posts } = await import(pathToFileURL(resolve('dist-ssr/entry-server.js')).href)
 
 const HEAD_TAG = /^(?:<title>[\s\S]*?<\/title>|<meta[^>]*>|<link[^>]*>)/
 let ok = 0
@@ -40,4 +40,9 @@ try {
 } catch (err) { console.warn(`404 page skipped: ${err.message}`) }
 const today = new Date().toISOString().slice(0, 10)
 writeFileSync(resolve(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes.filter((r) => r !== '/options' && !r.startsWith('/go/')).map((r) => `  <url><loc>${SITE}${r === '/' ? '/' : r}</loc></url>`).join('\n')}\n</urlset>\n`)
+
+// Blog feed, so readers and AI tools can follow new posts.
+const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+const items = [...posts].sort((a, b) => b.date.localeCompare(a.date)).map((p) => `  <item>\n    <title>${esc(p.title)}</title>\n    <link>${SITE}/blog/${p.slug}</link>\n    <guid>${SITE}/blog/${p.slug}</guid>\n    <pubDate>${new Date(p.date + 'T09:00:00+11:00').toUTCString()}</pubDate>\n    <dc:creator>${esc(p.by)}</dc:creator>\n    <description>${esc(p.description)}</description>\n  </item>`).join('\n')
+writeFileSync(resolve(dist, 'rss.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n  <title>Unfussy AI blog</title>\n  <link>${SITE}/blog</link>\n  <atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml"/>\n  <description>Plain-word notes on AI for small business, from Bel and Claudette at Unfussy AI.</description>\n  <language>en-AU</language>\n${items}\n</channel>\n</rss>\n`)
 console.log(`prerendered ${ok} of ${routes.length} pages, sitemap written`)
