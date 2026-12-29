@@ -106,6 +106,16 @@ function Check({ now }: { now: number }) {
 
 const WORDS = ['Courses', 'Training', 'Automations', 'Agents']
 
+// Home questions, approved by Claudette 29 December 2026, matched to Australian search data.
+const HOME_FAQ = [
+  { q: 'What is Unfussy AI?', a: "Unfussy AI is Bel and Claudette, AI consultants and trainers on Sydney's Northern Beaches. We run AI courses, train teams at work and build AI automations for small businesses." },
+  { q: 'Where can I do an AI course in Sydney?', a: 'In person in Avalon Beach, Dee Why, Manly, Mona Vale and the Sydney CBD, plus Cairns, and online. Team training comes to your workplace anywhere in Australia, or runs online.' },
+  { q: 'How much does an AI course cost?', a: 'Courses start at $49 online. In person, Your First AI is $199, with an early bird price of $149.' },
+  { q: "What's a good AI course for beginners?", a: "Your First AI. It's a short AI course for complete beginners, in plain English. Three hours in person on Sydney's Northern Beaches from $149, or two hours online for $49." },
+  { q: 'Do you run a Claude AI course?', a: 'Yes. All four Unfussy courses are taught mainly in Claude, from Your First AI for beginners to Agents & Automations. We also show you how ChatGPT and others compare.' },
+  { q: 'Can an AI consultant help my small business?', a: 'Yes. As AI consultants, we look at where your week goes, then build automations and agents that take jobs like invoicing, bookings and follow-ups off your plate. Every build is quoted to fit, and we reply within 24 hours.' },
+]
+
 export default function Home() {
   const now = useNow()
   const root = useRef<HTMLDivElement>(null)
@@ -185,7 +195,7 @@ export default function Home() {
         title="AI courses, team training and automations, Sydney and online | Unfussy AI"
         description="AI training, team workshops and automation builds for small businesses without an IT team. Unfussy AI, based on Sydney's Northern Beaches."
         path="/"
-        schema={[{ '@type': 'WebSite', name: 'Unfussy AI', url: 'https://unfussy.ai', inLanguage: 'en-AU' }]}
+        schema={[{ '@type': 'WebSite', name: 'Unfussy AI', url: 'https://unfussy.ai', inLanguage: 'en-AU' }, { '@type': 'FAQPage', mainEntity: HOME_FAQ.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })) }]}
       />
 
       <header className="odd-nav">
@@ -344,6 +354,18 @@ export default function Home() {
           <h2 className="h rise">Tick what sounds familiar, <I>and</I> we'll show you where we'd start, before you talk <I>to</I> either <I>of</I> us.</h2>
           <Check now={now} />
         </section>
+
+        <div className="oddp home-faq">
+          <section className="ofaq">
+            {/* NOT YET APPROVED: this heading. */}
+            <h2 className="h rise">Good <I>questions</I></h2>
+            <div className="ofaq__l">
+              {HOME_FAQ.map((it) => (
+                <details key={it.q} className="ofaq__q rise"><summary><h3>{it.q}</h3><span aria-hidden="true">+</span></summary><p className="read">{it.a}</p></details>
+              ))}
+            </div>
+          </section>
+        </div>
 
         <section className="oband">
           <img src="/images/ex/x-band.jpg" alt="" loading="lazy" />
