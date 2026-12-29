@@ -307,7 +307,7 @@ export default function Home() {
               <dl>
                 <dt>Behind the brief</dt><dd>Two business owners with years of real-world experience between us. We do the thinking and the checking, and AI does the heavy lifting.</dd>
                 <dt>Claudette</dt><dd>From one-woman shows to running small teams, Claudette gets the daily grind and the juggle. She turns messy jobs into calm, simple systems, and built the ones Unfussy runs on.</dd>
-                <dt>Bel</dt><dd>The curious one. Bel has spent years bringing AI into enterprise-level businesses, and owns Trusst AI, where she helps contact centres put AI to work in their customer conversations.</dd>
+                <dt>Bel</dt><dd>The curious one. Bel has spent years bringing AI into enterprise-level businesses and helping contact centres put AI to work in their customer conversations.</dd>
               </dl>
               <img src="/images/us-beach.webp" alt="Claudette and Bel on a deck above the water on Sydney's Northern Beaches" loading="lazy" />
               <Mark className="sheet__mark" />
