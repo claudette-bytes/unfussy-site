@@ -1,3 +1,4 @@
+import { Confetti } from './Confetti'
 import { useState, type FormEvent } from 'react'
 import { sendForm } from '../lib/forms'
 
@@ -13,7 +14,7 @@ export function Waitlist({ id = 'waitlist' }: { id?: string }) {
     const data = Object.fromEntries(new FormData(e.currentTarget))
     setState((await sendForm('subscribe', { ...data, interest: 'Skool community wait list' })) ? 'sent' : 'failed')
   }
-  if (state === 'sent') return <p className="waitlist__done" role="status"><strong>You're on the list. We'll tell you the day it opens.</strong></p>
+  if (state === 'sent') return <p className="waitlist__done" role="status"><Confetti pieces={90} /><strong>You're on the list. We'll tell you the day it opens.</strong></p>
   return (
     <form className="waitlist" onSubmit={send}>
       <label className="sr" htmlFor={`${id}-email`}>Your email</label>

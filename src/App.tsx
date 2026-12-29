@@ -1,4 +1,5 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import Thanks from './pages/Thanks'
 import Layout from './components/Layout'
 import Home from './pages/Home'
 import Options from './pages/Options'
@@ -31,6 +32,7 @@ export function AppRoutes() {
         <Route path="courses" element={<Courses />} />
         <Route path="calculator" element={<CalculatorPage />} />
         <Route path="go/:slug" element={<Landing />} />
+        <Route path="thanks" element={<Thanks />} />
         <Route path="blog" element={<BlogList />} />
         <Route path="blog/:slug" element={<BlogPost />} />
         <Route path="courses/:slug" element={<NotFound />} />

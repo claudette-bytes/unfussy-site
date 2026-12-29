@@ -1,3 +1,4 @@
+import { Confetti } from './Confetti'
 import { useEffect, useId, useState, type FormEvent } from 'react'
 import { sendForm } from '../lib/forms'
 import { Outlet, useLocation } from 'react-router-dom'
@@ -77,7 +78,7 @@ export function Newsletter({ bare }: { bare?: boolean }) {
       <p>Every 10 days or so, we send you the AI news that matters, in plain words. What changed, what it means for you, and a free prompt to try.</p>
       <p>Useful stuff only, and you can leave any time.</p>
       {state === 'sent' ? (
-        <p role="status"><strong>You're in. Talk soon.</strong></p>
+        <p role="status"><Confetti pieces={90} /><strong>You're in. Talk soon.</strong></p>
       ) : (
         <form onSubmit={send}>
           <label className="sr" htmlFor={fid}>Your email</label>

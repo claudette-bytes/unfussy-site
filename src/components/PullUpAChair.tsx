@@ -1,3 +1,4 @@
+import { Confetti } from './Confetti'
 import { useId, useState, type FormEvent } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { sendForm } from '../lib/forms'
@@ -112,6 +113,7 @@ export default function PullUpAChair({ bg, light }: { bg?: boolean; light?: bool
                   <motion.circle cx="30" cy="30" r="26" initial={reduce ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6 }} />
                   <motion.path d="M18 31 L26 39 L43 21" initial={reduce ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.4, delay: 0.5 }} />
                 </svg>
+                <Confetti />
                 <p className="hand thanks__hand">Thanks {sent}!</p>
                 <p>We'll come back to you within 24 hours. We love our AI, but two real humans still need to check their calendars.</p>
               </motion.div>

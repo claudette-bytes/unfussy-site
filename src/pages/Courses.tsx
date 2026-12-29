@@ -1,3 +1,4 @@
+import { Confetti } from '../components/Confetti'
 import { useMemo, useState, type FormEvent } from 'react'
 import { Seo, SITE } from '../components/Seo'
 import { WipeLink } from '../components/PageWipe'
@@ -212,7 +213,7 @@ function FillIn() {
     <div id="talk" className="odd-talk ofill">
       <h2 className="h">Dates <I>don't</I> suit?</h2>
       <section className="chair"><div className="chair__card">
-        {state === 'sent' ? <p className="mad" role="status">Thanks. We'll tell you first when a date lands near you.</p> : (
+        {state === 'sent' ? <p className="mad" role="status"><Confetti pieces={90} />Thanks. We'll tell you first when a date lands near you.</p> : (
           <form className="chair__form" onSubmit={send}>
             <p className="mad">
               Hi, I'm <input className="mad__in" name="name" required autoComplete="name" placeholder="your name" aria-label="Your name" />.

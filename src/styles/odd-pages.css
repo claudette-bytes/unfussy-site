@@ -271,3 +271,9 @@
 .oddp .oarticle__prompt { margin: 28px 0; padding: 22px 26px; border-left: 3px solid var(--o-red); background: var(--o-paper, #FBF7F2); }
 .oddp .oarticle__prompt p { margin: 0; font-family: var(--read); }
 .oddp .oarticle a { color: var(--o-head); text-decoration: underline; text-underline-offset: 3px; }
+/* After-payment page (29 December 2026). */
+.oddp--thanks .otop--thanks { position: relative; min-height: 78vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 150px var(--o-edge) 90px; }
+.oddp--thanks .otop--thanks .h { font-size: clamp(4rem, 2rem + 8vw, 9rem); }
+.oddp--thanks .otop__line { max-width: 34ch; margin: 22px auto 0; font-size: clamp(18px, 1rem + .5vw, 22px); }
+.oddp--thanks .thanks-page__hand { margin-top: 18px; font-size: clamp(2rem, 1.4rem + 2vw, 3rem); color: var(--o-red); transform: rotate(-3deg); }
+.oddp--thanks .thanks-page__btns { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 30px; }
