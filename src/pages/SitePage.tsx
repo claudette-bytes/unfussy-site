@@ -478,7 +478,7 @@ export function schemaFor(p: PageData): object[] {
   if (p.kind === 'about') {
     out.push({ '@type': 'AboutPage', url, name: p.title, mainEntity: { '@id': `${SITE}/#org` } })
     const two = p.sections.find((s) => s.type === 'rows' && s.title === 'The two of us')
-    const img: Record<string, string> = { Claudette: `${SITE}/images/claudette-900.webp`, Bel: `${SITE}/images/bel-900.webp` }
+    const img: Record<string, string> = { Claudette: `${SITE}/images/claudette-beach.webp`, Bel: `${SITE}/images/bel-beach.webp` }
     if (two && two.type === 'rows') two.items.forEach((it) => out.push({ '@type': 'Person', '@id': `${SITE}/about#${it.h.toLowerCase()}`, name: it.h, jobTitle: 'Co-founder', description: it.b, image: img[it.h], worksFor: { '@id': `${SITE}/#org` } }))
   }
   return out

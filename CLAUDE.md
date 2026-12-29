@@ -277,3 +277,7 @@ Claudette asked for every page to be built overnight in the home page's style, w
 - Styles: `src/styles/odd-pages.css` (.oddp). The /options styles now also apply to inner pages.
 - Old copies in `scratch/replaced-2026-12-28` (not in git).
 - NOT YET APPROVED: Courses quiz short labels, "Four courses, one calm start" and its line, the mini calculator lines, the fill-in wording, the calculator page top and band lines, "Real builds from our own quotes. No client names.", "two chicks, zero fuss" note, "Something like this" button, the blog list line, the post author line, which landing pages exist.
+
+## Photos, 29 December 2026
+- The single headshots on About are real: each of us cropped from the beach photo (`claudette-beach.webp`, `bel-beach.webp`). The older `claudette*.webp` and `bel*.webp` files are AI images of us and are not used on the live pages.
+- Photos of people keep faces in frame (`object-position: 50% 22%` in home-odd.css). Collage cards sit over the photo, never the words.

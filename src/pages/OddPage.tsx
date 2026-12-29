@@ -115,7 +115,7 @@ function Rows({ s, path }: { s: Of<'rows'>; path: string }) {
     )
   }
   if (path === 'about' && s.title === 'The two of us') {
-    const photo: Record<string, string> = { Claudette: '/images/claudette-900.webp', Bel: '/images/bel-900.webp' }
+    const photo: Record<string, string> = { Claudette: '/images/claudette-beach.webp', Bel: '/images/bel-beach.webp' }
     return (
       <section className="otwo">
         <h2 className="h rise">The two <I>of</I> us</h2>
@@ -145,7 +145,7 @@ function Rows({ s, path }: { s: Of<'rows'>; path: string }) {
 }
 
 // Prose: the home page About layout, words left and the collage sheet right.
-function Prose({ s, path }: { s: Of<'prose'>; path: string }) {
+function Prose({ s }: { s: Of<"prose"> }) {
   if (s.paras.length === 1) {
     return (
       <section className="oquote">
@@ -160,7 +160,7 @@ function Prose({ s, path }: { s: Of<'prose'>; path: string }) {
         {s.paras.map((t) => <p className="read" key={t}>{t}</p>)}
       </div>
       <div className="collage oprose__c rise">
-        <figure className="pol oprose__pol" data-sway={-2} style={{ transform: 'rotate(-2deg)' }}><img src={path === 'about' ? '/images/us-beach.webp' : '/images/us-selfie.webp'} alt="Claudette and Bel" loading="lazy" /><figcaption>Claudette and Bel</figcaption></figure>
+        <figure className="pol oprose__pol" data-sway={-2} style={{ transform: 'rotate(-2deg)' }}><img src={'/images/us-selfie.webp'} alt="Claudette and Bel" loading="lazy" /><figcaption>Claudette and Bel</figcaption></figure>
         <div className="sticky hand oprose__note">two chicks, zero fuss</div>
       </div>
     </section>
@@ -272,7 +272,7 @@ export function Section({ s, p }: { s: Sec; p: PageData }) {
     case 'band': return <Line s={s} />
     case 'steps': return <Steps s={s} />
     case 'rows': return <Rows s={s} path={p.path} />
-    case 'prose': return <Prose s={s} path={p.path} />
+    case 'prose': return <Prose s={s} />
     case 'play': return <Play s={s} path={p.path} />
     case 'dates': return <Dates s={s} />
     case 'faq': return <Faq s={s} />
