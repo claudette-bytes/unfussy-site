@@ -18,7 +18,7 @@ export const EXAMPLES = [
   },
   {
     tag: 'Health clinic',
-    title: 'Nothing starts until they sign',
+    title: 'No signature, no spend',
     text: 'Nothing gets set up and no software gets paid for until the contract is signed. A monthly check finds anyone who has gone quiet.',
   },
   {
