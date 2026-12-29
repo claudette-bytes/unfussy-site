@@ -312,7 +312,7 @@ export default function Home() {
               <img src="/images/us-beach.webp" alt="Claudette and Bel on a deck above the water on Sydney's Northern Beaches" loading="lazy" />
               <Mark className="sheet__mark" />
             </div>
-            <div className="card card--red">Zero fuss. Two real humans check <I>the</I> calendars.<Mark table="#fff" /></div>
+            <div className="card card--red">Worldwide <I>from</I> Sydney's Northern Beaches.<Mark table="#fff" /></div>
             <div className="card card--dark">Give <I>the</I> fussy jobs <I>to</I> AI. Keep <I>the</I> work only you can do.<Mark table="#CDEBE6" /></div>
           </div>
         </section>

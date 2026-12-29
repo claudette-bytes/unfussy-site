@@ -292,3 +292,8 @@
   .odd .big { font-size: 17vw; }
   .odd .big .ph { width: 17%; top: -62%; right: 1%; }
 }
+/* Collage grows with its words on desktop, so longer lines never run past the panel (29 December 2026). */
+@media (min-width: 901px) {
+  .odd .collage { height: auto; min-height: 560px; padding-bottom: 50px; }
+  .odd .collage .sheet { position: relative; margin-left: auto; height: auto; min-height: 470px; }
+}
