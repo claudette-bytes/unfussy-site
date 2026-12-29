@@ -182,7 +182,7 @@ export default function Home() {
   return (
     <div className="odd" ref={root}>
       <Seo
-        title="Unfussy AI | AI training and automation for small business, Sydney"
+        title="AI courses, team training and automations, Sydney and online | Unfussy AI"
         description="AI training, team workshops and automation builds for small businesses without an IT team. Unfussy AI, based on Sydney's Northern Beaches."
         path="/"
         schema={[{ '@type': 'WebSite', name: 'Unfussy AI', url: 'https://unfussy.ai', inLanguage: 'en-AU' }]}
@@ -197,7 +197,7 @@ export default function Home() {
       <section className="ohero">
         <img src="/images/ex/x-hero.webp" alt="" width="1800" height="1013" fetchPriority="high" />
         <div className="ohero__in">
-          <h1 className="h"><span style={{ animationDelay: '.15s' }}>Two</span> <span style={{ animationDelay: '.27s' }}>chicks.</span><br /><span style={{ animationDelay: '.45s' }}>Zero</span> <span style={{ animationDelay: '.57s' }}>fuss.</span></h1>
+          <h1 className="h"><span style={{ animationDelay: '.15s' }}>Two</span> <span style={{ animationDelay: '.27s' }}>chicks.</span>{' '}<br /><span style={{ animationDelay: '.45s' }}>Zero</span> <span style={{ animationDelay: '.57s' }}>fuss.</span>{' '}<span className="h1sub">AI courses, team training and automations. Sydney and online.</span></h1>
           <p>We teach you AI. We train your team. We build the automations that give you your time back.</p>
         </div>
         <Mark table="#1A8A82" className="ohero__mark" />

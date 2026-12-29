@@ -54,12 +54,12 @@ export function OBtn({ to, children, red, wide }: { to: string; children: ReactN
 }
 
 // Top A, the statement: cream, centred, big narrow capitals, the logo divider, spinning asterisks.
-export function TopA({ h1, line, children, hand }: { h1: { hl: boolean; t: string }[]; line?: string; children?: ReactNode; hand?: string }) {
+export function TopA({ h1, line, children, hand, sub }: { h1: { hl: boolean; t: string }[]; line?: string; children?: ReactNode; hand?: string; sub?: string }) {
   return (
     <section className="ostate otop">
       <Ast style={{ left: '6%', bottom: '14%', width: 80, height: 80 }} />
       <Ast style={{ right: '8%', top: '24%', width: 46, height: 46 }} />
-      <h1 className="h"><TopWords parts={h1} /></h1>
+      <h1 className="h"><TopWords parts={h1} />{sub && <>{' '}<span className="h1sub">{sub}</span></>}</h1>
       <div className="divider tw-in"><Mark /></div>
       {line && <p className="otop__line tw-in">{line}</p>}
       {children && <div className="otop__more tw-in">{children}</div>}
@@ -69,12 +69,12 @@ export function TopA({ h1, line, children, hand }: { h1: { hl: boolean; t: strin
 }
 
 // Top B, a shorter photo: the home page top at about two thirds of a screen.
-export function TopB({ h1, line, img, alt, children }: { h1: { hl: boolean; t: string }[]; line?: string; img: string; alt: string; children?: ReactNode }) {
+export function TopB({ h1, line, img, alt, children, sub }: { h1: { hl: boolean; t: string }[]; line?: string; img: string; alt: string; children?: ReactNode; sub?: string }) {
   return (
     <section className="ohero otopb">
       <img src={img} alt={alt} fetchPriority="high" />
       <div className="ohero__in">
-        <h1 className="h"><TopWords parts={h1} /></h1>
+        <h1 className="h"><TopWords parts={h1} />{sub && <>{' '}<span className="h1sub">{sub}</span></>}</h1>
         {line && <p>{line}</p>}
         {children && <div className="otopb__more">{children}</div>}
       </div>

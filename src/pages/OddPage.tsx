@@ -7,6 +7,12 @@ import { Demo, DEMOS } from '../components/Demo'
 import { PROMPTS } from '../data/prompts'
 import { liveRow, notOver, useNow } from '../lib/live'
 import { OddShell, TopA, TopB, Ast, Mark, I, Words, OBtn } from '../components/Odd'
+
+// Small keyword line inside the heading, approved by Claudette 29 December 2026.
+const SUB: Record<string, string> = {
+  about: "Bel and Claudette, AI consultants and trainers on Sydney's Northern Beaches.",
+  membership: 'An AI membership for small business. Join the wait list.',
+}
 import { PAGES, ChatCard, schemaFor, type PageData } from './SitePage'
 
 /* Inner pages, 28 December 2026 (night), in the home page's style. Claudette chose: the shorter photo top (B) on
@@ -46,7 +52,8 @@ function Top({ p, s }: { p: PageData; s: Of<'hero'> }) {
     </>
   )
   const b = TOPB[p.path]
-  return b ? <TopB h1={s.h1} line={s.statement} img={b.img} alt={b.alt}>{more}</TopB> : <TopA h1={s.h1} line={s.statement} hand={s.hand}>{more}</TopA>
+  const sub = SUB[p.path]
+  return b ? <TopB h1={s.h1} line={s.statement} img={b.img} alt={b.alt} sub={sub}>{more}</TopB> : <TopA h1={s.h1} line={s.statement} hand={s.hand} sub={sub}>{more}</TopA>
 }
 
 // At a glance: three paper sheets, the middle one teal, ticks in Clay pen.

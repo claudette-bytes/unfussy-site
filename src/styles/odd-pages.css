@@ -247,3 +247,14 @@
 .oddp .ocalc .help2__way .hand, .oddp .ocalc .help2__way--sea .hand { font-size: clamp(2.1rem, 1.4rem + 2vw, 3rem); line-height: 1; color: var(--o-head); }
 .oddp .ocalc .help2__way--sea .hand { color: var(--o-red); }
 .oddp .ocalc .help2__way strong { height: 42px; padding: 0 18px; font-size: 15px; }
+/* Keyword line inside the page heading (29 December 2026). */
+.odd h1 .h1sub { display: block; margin-top: 18px; font-family: var(--read); font-size: clamp(17px, 1rem + .4vw, 21px); font-weight: 600; line-height: 1.35; letter-spacing: 0; text-transform: none; color: inherit; opacity: .9; }
+/* No handwriting on the two ways on; just the two buttons (Claudette, 29 December 2026). */
+.oddp .ocalc .help2__way .hand { display: none; }
+.oddp .ocalc .help2 { gap: 16px; margin-bottom: 24px; }
+.oddp .ocalc .help2__way strong { height: 50px; padding: 0 22px; font-size: 17px; }
+/* Photo tops grow with their words, so the heading never slides under the menu (29 December 2026). */
+@media (min-width: 901px) {
+  .oddp .otopb { height: auto; min-height: 74vh; }
+  .oddp .otopb .ohero__in { height: auto; min-height: 74vh; padding-top: 120px; padding-bottom: 60px; }
+}

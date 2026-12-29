@@ -242,7 +242,7 @@ export default function Courses() {
         { '@type': 'ItemList', name: 'Unfussy AI courses', itemListElement: courses.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.title, url: `${SITE}/courses/${c.slug}` })) },
         { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: 'Courses', item: `${SITE}/courses` }] },
       ]} />
-      <TopB h1={[{ hl: false, t: 'Pick' }, { hl: true, t: 'your' }, { hl: false, t: 'course' }]} line="Four short courses, in person across Sydney and in Cairns, and online. One question finds yours." img="/images/class-avalon.webp" alt="A class at Avalon Beach, laptops open around the table">
+      <TopB sub="AI courses in Sydney, Cairns and online." h1={[{ hl: false, t: 'Pick' }, { hl: true, t: 'your' }, { hl: false, t: 'course' }]} line="Four short courses, in person across Sydney and in Cairns, and online. One question finds yours." img="/images/class-avalon.webp" alt="A class at Avalon Beach, laptops open around the table">
         <div className="otop__cta"><a className="obtn obtn--first obtn--red" href="#quiz">Find mine <b>→</b></a> <a className="obtn obtn--first" href="#whats-on">What's on <b>→</b></a></div>
       </TopB>
       <Quiz rows={rows} />
