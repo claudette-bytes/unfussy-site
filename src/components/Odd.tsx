@@ -186,7 +186,7 @@ export function OddShell({ children, photoTop, talk, className = '', bare }: { c
 
   return (
     <div className={`odd oddp ${className}`} ref={root}>
-      <header className={`odd-nav${photoTop ? '' : ' solid'}`}>
+      <header id="top" className={`odd-nav${photoTop ? '' : ' solid'}`}>
         <WipeLink to="/" className="odd-nav__logo" aria-label="Unfussy AI, home"><Mark table="#1A8A82" /><span>unfussy<em>.ai</em></span></WipeLink>
         {!bare && <nav aria-label="Main"><ul>{NAV.map((n) => <li key={n.to}><WipeLink to={n.to} aria-current={pathname === n.to || pathname.startsWith(n.to + '/') ? 'page' : undefined}>{n.label}</WipeLink></li>)}</ul></nav>}
         <OBtn to={talk ?? '/#talk'} red>{bare ? 'Ask us anything' : 'Talk to us'}</OBtn>

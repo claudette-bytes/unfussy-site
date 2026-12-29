@@ -198,7 +198,7 @@ export default function Home() {
         schema={[{ '@type': 'WebSite', name: 'Unfussy AI', url: 'https://unfussy.ai', inLanguage: 'en-AU' }, { '@type': 'FAQPage', mainEntity: HOME_FAQ.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })) }]}
       />
 
-      <header className="odd-nav">
+      <header id="top" className="odd-nav">
         <WipeLink to="/" className="odd-nav__logo" aria-label="Unfussy AI, home"><Mark table="#1A8A82" /><span>unfussy<em>.ai</em></span></WipeLink>
         <nav aria-label="Main"><ul>{NAV.map((n) => <li key={n.to}><WipeLink to={n.to}>{n.label}</WipeLink></li>)}</ul></nav>
         <a className="obtn obtn--red" href="#talk">Talk to us <b>→</b></a>
