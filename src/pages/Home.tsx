@@ -357,7 +357,6 @@ export default function Home() {
 
         <div className="oddp home-faq">
           <section className="ofaq">
-            {/* NOT YET APPROVED: this heading. */}
             <h2 className="h rise">Good <I>questions</I></h2>
             <div className="ofaq__l">
               {HOME_FAQ.map((it) => (
