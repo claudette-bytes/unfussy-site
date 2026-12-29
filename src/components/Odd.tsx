@@ -102,7 +102,7 @@ export function OddFoot({ talk = '/#talk' }: { talk?: string }) {
         <Ast style={{ left: '1%', top: '-14%' }} />
         <span>Let's</span> <span style={{ transitionDelay: '.12s' }}>talk</span>
         <Ast style={{ left: '58%', top: '-4%', width: '.5em', height: '.5em' }} />
-        <span className="ph"><img src="/images/us-selfie-500.webp" alt="" loading="lazy" /></span>
+        <span className="ph"><img src="/images/us-selfie.webp" alt="" loading="lazy" /></span>
       </p>
       <div className="cols">
         <div>

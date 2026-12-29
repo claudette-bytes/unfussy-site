@@ -83,7 +83,7 @@ export default function PullUpAChair({ bg, light }: { bg?: boolean; light?: bool
         </Reveal>
         {/* 28 December 2026: the photo of the two of them lives here, small, beside the contact form (faces lower down, per the 3 September research). */}
         <Reveal className="chair__us">
-          <figure><img src="/images/us-beach-500.webp" alt="Claudette and Bel on a deck above the water on Sydney's Northern Beaches" width={560} height={476} loading="lazy" /><figcaption className="hand">Claudette and Bel</figcaption></figure>
+          <figure><img src="/images/us-beach.webp" alt="Claudette and Bel on a deck above the water on Sydney's Northern Beaches" width={560} height={476} loading="lazy" /><figcaption className="hand">Claudette and Bel</figcaption></figure>
         </Reveal>
 
         {/* 28 December 2026: the four builds as one hairline list, titles only (the detail lives on the Builds page). */}

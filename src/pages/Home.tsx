@@ -309,7 +309,7 @@ export default function Home() {
                 <dt>Claudette</dt><dd>Knows small business operations from the inside.</dd>
                 <dt>Bel</dt><dd>Years bringing AI into enterprise-level businesses, and uses AI agents every day herself.</dd>
               </dl>
-              <img src="/images/us-beach-500.webp" alt="Claudette and Bel on a deck above the water on Sydney's Northern Beaches" loading="lazy" />
+              <img src="/images/us-beach.webp" alt="Claudette and Bel on a deck above the water on Sydney's Northern Beaches" loading="lazy" />
               <Mark className="sheet__mark" />
             </div>
             <div className="card card--red">Zero fuss. Two real humans check <I>the</I> calendars.<Mark table="#fff" /></div>
@@ -362,7 +362,7 @@ export default function Home() {
             <Ast style={{ left: '1%', top: '-14%' }} />
             <span>Let's</span> <span style={{ transitionDelay: '.12s' }}>talk</span>
             <Ast style={{ left: '58%', top: '-4%', width: '.5em', height: '.5em' }} />
-            <figure className="ph"><img src="/images/us-selfie-500.webp" alt="Claudette and Bel" loading="lazy" /></figure>
+            <figure className="ph"><img src="/images/us-selfie.webp" alt="Claudette and Bel" loading="lazy" /></figure>
           </h2>
           <div className="cols">
             <div>

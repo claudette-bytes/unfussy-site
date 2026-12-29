@@ -115,7 +115,7 @@ function Rows({ s, path }: { s: Of<'rows'>; path: string }) {
     )
   }
   if (path === 'about' && s.title === 'The two of us') {
-    const photo: Record<string, string> = { Claudette: '/images/claudette-500.webp', Bel: '/images/bel-500.webp' }
+    const photo: Record<string, string> = { Claudette: '/images/claudette-900.webp', Bel: '/images/bel-900.webp' }
     return (
       <section className="otwo">
         <h2 className="h rise">The two <I>of</I> us</h2>
@@ -123,7 +123,7 @@ function Rows({ s, path }: { s: Of<'rows'>; path: string }) {
           {s.items.map((it, i) => (
             <div className="otwo__p rise" key={it.h}>
               <figure className="pol otwo__pol" data-sway={i ? 3 : -3} style={{ transform: `rotate(${i ? 3 : -3}deg)` }}>
-                <img src={photo[it.h] ?? '/images/us-selfie-500.webp'} alt={it.h} loading="lazy" /><figcaption>{it.h}</figcaption>
+                <img src={photo[it.h] ?? '/images/us-selfie.webp'} alt={it.h} loading="lazy" /><figcaption>{it.h}</figcaption>
               </figure>
               <p className="read">{it.b}</p>
             </div>
@@ -160,7 +160,7 @@ function Prose({ s, path }: { s: Of<'prose'>; path: string }) {
         {s.paras.map((t) => <p className="read" key={t}>{t}</p>)}
       </div>
       <div className="collage oprose__c rise">
-        <figure className="pol oprose__pol" data-sway={-2} style={{ transform: 'rotate(-2deg)' }}><img src={path === 'about' ? '/images/us-beach-500.webp' : '/images/us-selfie-500.webp'} alt="Claudette and Bel" loading="lazy" /><figcaption>Claudette and Bel</figcaption></figure>
+        <figure className="pol oprose__pol" data-sway={-2} style={{ transform: 'rotate(-2deg)' }}><img src={path === 'about' ? '/images/us-beach.webp' : '/images/us-selfie.webp'} alt="Claudette and Bel" loading="lazy" /><figcaption>Claudette and Bel</figcaption></figure>
         <div className="sticky hand oprose__note">two chicks, zero fuss</div>
       </div>
     </section>

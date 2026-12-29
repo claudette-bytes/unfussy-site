@@ -185,7 +185,7 @@ export function MiniCalc() {
       </div>
       <div className="collage rise">
         <div className="sheet">
-          <img src="/images/us-selfie-500.webp" alt="Claudette and Bel" loading="lazy" />
+          <img src="/images/us-selfie.webp" alt="Claudette and Bel" loading="lazy" />
           <dl>
             <dt>Eight jobs</dt><dd>Inbox, invoices, quotes, reports, meetings, bookings, socials and admin.</dd>
             <dt>Your numbers</dt><dd>Nothing to sign up for. Nothing is sent anywhere.</dd>

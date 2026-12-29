@@ -182,7 +182,7 @@ function Pitch() {
             <dt>You leave with</dt><dd>A one-page plan. Three jobs AI can take off you first.</dd>
             <dt>Price</dt><dd>Yours to set. I haven't made one up.</dd>
           </dl>
-          <img src="/images/us-selfie-500.webp" alt="Claudette and Bel" loading="lazy" />
+          <img src="/images/us-selfie.webp" alt="Claudette and Bel" loading="lazy" />
           <Mark className="sheet__mark" />
         </div>
         <div className="card card--red">Option A. The mini calculator<Mark table="#fff" /></div>
@@ -332,7 +332,7 @@ export default function Options() {
               <dt>Put AI to Work</dt><dd>A full day, lunch included.</dd>
               <dt>DIY PA</dt><dd>Your own assistant.</dd>
             </dl>
-            <img src="/images/us-beach-500.webp" alt="Claudette and Bel on a deck above the water" loading="lazy" />
+            <img src="/images/us-beach.webp" alt="Claudette and Bel on a deck above the water" loading="lazy" />
             <Mark className="sheet__mark" />
           </div>
           <div className="card card--red">From $49, <I>in</I> person or online<Mark table="#fff" /></div>
@@ -363,7 +363,7 @@ export default function Options() {
           <Ast style={{ left: '1%', top: '-14%' }} />
           <span>Let's</span> <span style={{ transitionDelay: '.12s' }}>talk</span>
           <Ast style={{ left: '58%', top: '-4%', width: '.5em', height: '.5em' }} />
-          <figure className="ph"><img src="/images/us-selfie-500.webp" alt="Claudette and Bel" loading="lazy" /></figure>
+          <figure className="ph"><img src="/images/us-selfie.webp" alt="Claudette and Bel" loading="lazy" /></figure>
         </h2>
         <div className="cols">
           <div><h4>Start a chat</h4><a className="mail" href="mailto:hello@unfussy.ai">hello@unfussy.ai</a><a className="obtn obtn--first" href="#talk">Talk to us <b>→</b></a><div className="odd-news"><Newsletter bare /></div></div>
