@@ -471,7 +471,7 @@
     "items": [
      {
       "q": "Do I need Your First AI first?",
-      "a": "If you have AI set up and reach for it most weeks, you're ready. If that's new, Your First AI runs the same morning."
+      "a": "Not if you have AI set up and use it most weeks. If that's new, Your First AI runs the same morning at the same venue, so you can do both."
      },
      {
       "q": "Can I do both in a day?",
@@ -483,7 +483,7 @@
      },
      {
       "q": "In person or online?",
-      "a": "In person is three hours, $349. Online is two hours, $99, and the replay is yours."
+      "a": "Both. In person is three hours on Sydney's Northern Beaches, from $299. Online is a two-hour evening session for $99, and the replay is yours."
      },
      {
       "q": "Which AI will we use?",
@@ -737,7 +737,7 @@
      },
      {
       "q": "Is lunch included?",
-      "a": "Yes. Lunch is on us."
+      "a": "Yes. Put AI to Work is a full day, 9am to 4pm, and lunch is on us."
      },
      {
       "q": "Where is it?",
@@ -959,11 +959,11 @@
      },
      {
       "q": "Can I bring the kids?",
-      "a": "Yes. Babies and young ones are welcome at the Mums and Bubs mornings."
+      "a": "Yes. Babies and young ones are welcome at the DIY PA Mums and Bubs mornings. And it's not just for mums. Dads and carers are welcome too."
      },
      {
       "q": "In person or online?",
-      "a": "Online in the evenings, or in person at the Mums and Bubs mornings."
+      "a": "Both. Online is a two-hour evening session. In person is the Mums and Bubs mornings in Avalon Beach and Mona Vale. Both are $79 early bird, then $99."
      },
      {
       "q": "What do I bring?",
@@ -1040,7 +1040,7 @@
      },
      {
       "h": "Format one, two sessions a week apart.",
-      "b": "About two and a half hours each, with time between to try things on real work. Small groups of up to six, so everyone gets hands-on help. You finish with a written report on where AI can take more work off your team next."
+      "b": "About two and a half hours each, with time between to try things on real work. Smaller groups get more hands-on help, and we shape it to any size. You finish with a written report on where AI can take more work off your team next."
      },
      {
       "h": "Format two, a training day at your place.",
@@ -1088,8 +1088,8 @@
       "a": "Yes. Fly us in and we'll be there, laptops charged and ready. Tropical islands especially welcome."
      },
      {
-      "q": "We have more than six people.",
-      "a": "Lovely. We run more than one group."
+      "q": "How big can the group be?",
+      "a": "Any size. Smaller groups get more hands-on help, so we shape the training around your team, however many of you there are."
      },
      {
       "q": "Which AI do you teach?",
