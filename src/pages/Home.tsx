@@ -331,6 +331,8 @@ export default function Home() {
           <div className="cases__l"><div>
             <h2 className="h rise">We've built <I>for</I> recruiters, health clinics, NDIS providers <I>and</I> travel businesses, always <I>in</I> their own accounts<Ast /></h2>
             <p className="rev rise">“Such an incredible coaching experience to take me from zero clues to zero stress. The automations in my business are life changing.”<small>Anna, Artist, <a href="https://share.google/oexcCBhwuDWcPRi2t" target="_blank" rel="noopener">on Google</a></small></p>
+            {/* NOT YET APPROVED: this link's wording. */}
+            <p className="rev__leave rise"><a href="https://g.page/r/CeiFsdKAp_-zEAE/review" target="_blank" rel="noopener">Been to a course? Leave us a review <b aria-hidden="true">→</b></a></p>
           </div></div>
           <div className="cases__r">
             {EXAMPLES.map((ex, i) => (

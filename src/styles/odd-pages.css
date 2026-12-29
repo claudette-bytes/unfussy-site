@@ -260,3 +260,5 @@
 }
 /* Google review source links (29 December 2026). */
 .odd .rev small a, .minirev__who a, .reviews__src a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.odd .rev__leave { margin-top: 14px; font-family: var(--read); font-size: 16px; font-weight: 600; }
+.odd .rev__leave a { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
