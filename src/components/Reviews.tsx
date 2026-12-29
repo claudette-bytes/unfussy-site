@@ -47,7 +47,7 @@ export default function Reviews() {
             </li>
           ))}
         </ul>
-        <Reveal delay={0.3}><p className="reviews__src">Both from our Google reviews.</p></Reveal>
+        <Reveal delay={0.3}><p className="reviews__src">Both from our <a href="https://share.google/oexcCBhwuDWcPRi2t" target="_blank" rel="noopener">Google reviews</a>.</p></Reveal>
       </div>
     </section>
   )

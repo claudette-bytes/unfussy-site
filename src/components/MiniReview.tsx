@@ -4,7 +4,7 @@ export function MiniReview() {
   return (
     <p className="minirev">
       <span className="minirev__stars" aria-label="5 out of 5 stars">★★★★★</span>{' '}
-      “They were so practical and everything was explained so clearly.” <span className="minirev__who">Casey, on Google</span>
+      “They were so practical and everything was explained so clearly.” <span className="minirev__who">Casey, <a href="https://share.google/oexcCBhwuDWcPRi2t" target="_blank" rel="noopener">on Google</a></span>
     </p>
   )
 }

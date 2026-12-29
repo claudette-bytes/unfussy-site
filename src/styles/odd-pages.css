@@ -258,3 +258,5 @@
   .oddp .otopb { height: auto; min-height: 74vh; }
   .oddp .otopb .ohero__in { height: auto; min-height: 74vh; padding-top: 120px; padding-bottom: 60px; }
 }
+/* Google review source links (29 December 2026). */
+.odd .rev small a, .minirev__who a, .reviews__src a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
