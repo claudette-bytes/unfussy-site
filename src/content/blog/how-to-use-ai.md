@@ -28,8 +28,4 @@ We teach mainly in Claude, because it writes like a real person and it's lovely 
 
 ## Want a hand?
 
-[Claudette, one or two lines in your own words about what you see happen in a session.]
-
-If you'd like someone to walk you through it, Your First AI is a short course for complete beginners, three hours in person on Sydney's Northern Beaches or two hours online in the evening, and we do the hand holding. And if you'd rather we just built it for you, pull up a chair.
-
-Bel and Claudette
+If you'd like someone to walk you through it, [Your First AI](/courses/your-first-ai) is a short course for complete beginners, three hours in person on Sydney's Northern Beaches or two hours online in the evening, and we do the hand holding. And if you'd rather we just built it for you, [pull up a chair](/builds#talk).

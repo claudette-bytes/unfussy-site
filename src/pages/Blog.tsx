@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react'
 import { useParams } from 'react-router-dom'
 import { Seo, SITE, PEOPLE } from '../components/Seo'
 import { WipeLink } from '../components/PageWipe'
@@ -5,12 +6,27 @@ import { OddShell, TopA, Ast } from '../components/Odd'
 import { Next } from './OddPage'
 import NotFound from './NotFound'
 import fatigue from '../content/blog/ai-fatigue.md?raw'
+import howTo from '../content/blog/how-to-use-ai.md?raw'
 import meetings from '../content/blog/claude-meetings.md?raw'
 
 // Blog articles live as Markdown files in src/content/blog. To add one: drop the file in, import it here,
 // and add a line to POSTS. Paragraphs and "## " headings are all the Markdown the articles use.
+// Inline links in posts: [words](/path) becomes a site link, [words](https://...) an outside one.
+function inline(t: string) {
+  const out: (string | ReactElement)[] = []
+  let last = 0
+  for (const m of t.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)/g)) {
+    out.push(t.slice(last, m.index))
+    out.push(m[2].startsWith('/') ? <WipeLink key={m.index} to={m[2]}>{m[1]}</WipeLink> : <a key={m.index} href={m[2]} target="_blank" rel="noopener">{m[1]}</a>)
+    last = (m.index ?? 0) + m[0].length
+  }
+  out.push(t.slice(last))
+  return out
+}
+
 export type Post = { slug: string; title: string; seo?: string; date: string; description: string; by: string; body: string }
 export const POSTS: Post[] = [
+  { slug: 'how-to-use-ai', seo: 'How to use AI in your business, a plain English start', title: 'How to use AI in your business, starting this week', date: '2026-12-29', by: 'Bel and Claudette', description: "Give AI one real job from your week, tell it who you are, and talk back until it's right. A plain English start, with a prompt to try today.", body: howTo },
   { slug: 'claude-meetings', title: 'We invited Claude to our meeting and got the silent treatment', date: '2026-11-21', by: 'Bel and Claudette', description: 'Claude Meetings is new and clever, and it has a habit worth knowing about before you put it in front of a client.', body: meetings },
   { slug: 'ai-fatigue', seo: 'AI fatigue is real. Here is where to start', title: 'AI fatigue is real, and holding back is the sane response. Here is where to start anyway.', date: '2026-10-07', by: 'Claudette', description: 'If AI has felt like a lot lately, you are in good company. Why the overwhelm makes sense, and one small place to start.', body: fatigue },
 ]
@@ -58,7 +74,7 @@ export function BlogPost({ slug: fixed }: { slug?: string }) {
       </section>
       <article className="oarticle">
         <div className="oarticle__in">
-          {blocks.map((b, i) => b.startsWith('## ') ? <h2 key={i}>{b.slice(3)}</h2> : <p key={i}>{b}</p>)}
+          {blocks.map((b, i) => b.startsWith('## ') ? <h2 key={i}>{b.slice(3)}</h2> : b.startsWith('> ') ? <blockquote key={i} className="oarticle__prompt"><p>{inline(b.slice(2))}</p></blockquote> : <p key={i}>{inline(b)}</p>)}
           <p className="oarticle__by">Written by {p.by} at Unfussy AI, who teach AI in plain words and build automations for small businesses from Sydney's Northern Beaches. <WipeLink to="/about">About us</WipeLink></p>
         </div>
       </article>
