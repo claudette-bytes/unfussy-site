@@ -213,6 +213,7 @@ Claudette chose A from the home page review (B, "the kitchen table", is hers to 
 - Calculator jobs two to a row on a phone; Pull up a chair folds "What do you use now?" and the days under "More details, if you like".
 - The logo mark drawn big in the footer of every page.
 - Pictures served as WebP (public/images/*.webp), the two hero photos with phone and computer sizes.
+- Home collage wording (Behind the brief, Claudette, Bel), 29 December 2026: NOT YET APPROVED.
 - Still to come: proof near the top (needs Claudette's quotes and numbers) and the Instagram strip (needs the Meta app).
 - Old copies in `scratch/replaced-2026-12-01`.
 
