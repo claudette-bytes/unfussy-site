@@ -1,6 +1,12 @@
 // Page title, description and structured data. React 19 lifts title, meta and link into the head.
 export const SITE = 'https://unfussy.ai'
 
+// Full names and LinkedIn for the two founders, approved by Claudette 29 December 2026 (Bel, not Belinda).
+export const PEOPLE = {
+  bel: { '@id': `${SITE}/about#bel`, name: 'Bel Roets', givenName: 'Bel', familyName: 'Roets', sameAs: ['https://www.linkedin.com/in/belindaodwyer/'] },
+  claudette: { '@id': `${SITE}/about#claudette`, name: 'Claudette Good', givenName: 'Claudette', familyName: 'Good', sameAs: ['https://www.linkedin.com/in/claudette-good-4038014a/'] },
+}
+
 export const ORG = {
   '@type': 'Organization',
   '@id': `${SITE}/#org`,
@@ -11,7 +17,7 @@ export const ORG = {
   areaServed: 'Australia',
   address: { '@type': 'PostalAddress', addressLocality: 'Northern Beaches, Sydney', addressRegion: 'NSW', addressCountry: 'AU' },
   sameAs: ['https://www.instagram.com/unfussy.ai/', 'https://www.tiktok.com/@unfussy.ai', 'https://www.youtube.com/@unfussyai', 'https://www.linkedin.com/company/unfussy-ai', 'https://www.facebook.com/profile.php?id=1258531824000106'],
-  founder: [{ '@type': 'Person', '@id': `${SITE}/about#bel`, name: 'Bel', jobTitle: 'Co-founder' }, { '@type': 'Person', '@id': `${SITE}/about#claudette`, name: 'Claudette', jobTitle: 'Co-founder' }],
+  founder: [{ '@type': 'Person', ...PEOPLE.bel, jobTitle: 'Co-founder' }, { '@type': 'Person', ...PEOPLE.claudette, jobTitle: 'Co-founder' }],
   knowsAbout: ['AI training', 'AI for small business', 'AI automation', 'AI agents', 'Claude', 'ChatGPT', 'Business admin and operations'],
   contactPoint: { '@type': 'ContactPoint', email: 'hello@unfussy.ai', contactType: 'customer service', areaServed: 'AU', availableLanguage: 'en-AU' },
   logo: `${SITE}/logo.png`,

@@ -2,7 +2,7 @@ import { useRef, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react'
 import pagesJson from '../data/pages.json'
 import { PROMPTS, type Prompt } from '../data/prompts'
-import { Seo, SITE } from '../components/Seo'
+import { Seo, SITE, PEOPLE } from '../components/Seo'
 import { WipeLink } from '../components/PageWipe'
 import { Reveal } from '../components/Reveal'
 import { Magnetic } from '../components/Magnetic'
@@ -487,7 +487,7 @@ export function schemaFor(p: PageData): object[] {
           '@type': 'CourseInstance', name: `${p.name}, ${r.date}`, startDate: r.start, endDate: r.end,
           courseMode: online ? 'Online' : 'Onsite',
           inLanguage: 'en-AU',
-          instructor: [{ '@id': `${SITE}/about#bel` }, { '@id': `${SITE}/about#claudette` }],
+          instructor: [{ '@type': 'Person', '@id': PEOPLE.bel['@id'], name: PEOPLE.bel.name }, { '@type': 'Person', '@id': PEOPLE.claudette['@id'], name: PEOPLE.claudette.name }],
           location: online ? { '@type': 'VirtualLocation', url } : { '@type': 'Place', name: r.venue, address: { '@type': 'PostalAddress', ...(locality(r.venue) ? { addressLocality: locality(r.venue) } : {}), addressRegion: r.venue.startsWith('Cairns') ? 'QLD' : 'NSW', addressCountry: 'AU' } },
           offers: offersFor(row, r),
         }
@@ -499,7 +499,7 @@ export function schemaFor(p: PageData): object[] {
     out.push({ '@type': 'AboutPage', url, name: p.title, mainEntity: { '@id': `${SITE}/#org` } })
     const two = p.sections.find((s) => s.type === 'rows' && s.title === 'The two of us')
     const img: Record<string, string> = { Claudette: `${SITE}/images/claudette-beach.webp`, Bel: `${SITE}/images/bel-beach.webp` }
-    if (two && two.type === 'rows') two.items.forEach((it) => out.push({ '@type': 'Person', '@id': `${SITE}/about#${it.h.toLowerCase()}`, name: it.h, jobTitle: 'Co-founder', description: it.b, image: img[it.h], worksFor: { '@id': `${SITE}/#org` } }))
+    if (two && two.type === 'rows') two.items.forEach((it) => out.push({ '@type': 'Person', ...PEOPLE[it.h.toLowerCase() as 'bel' | 'claudette'], jobTitle: 'Co-founder', description: it.b, image: img[it.h], worksFor: { '@id': `${SITE}/#org` } }))
   }
   return out
 }
