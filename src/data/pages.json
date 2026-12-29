@@ -121,17 +121,6 @@
     ],
     "rows": [
      {
-      "date": "Tue 12 Jan 2027",
-      "time": "9am to 12pm",
-      "venue": "Cairns, venue to be confirmed",
-      "price": "$199",
-      "note": "",
-      "cta": "Join the waitlist",
-      "href": "https://buy.stripe.com/eVqcMY6al6fUacL5rd3ZK0g",
-      "start": "2027-01-12T09:00:00+10:00",
-      "end": "2027-01-12T12:00:00+10:00"
-     },
-     {
       "date": "Thu 11 Feb 2027",
       "time": "9am to 12pm",
       "venue": "Bangalley Bar, Avalon Beach SLSC",
@@ -243,6 +232,26 @@
      {
       "q": "Already past the basics?",
       "a": "Agents & Automations runs the same afternoon."
+     },
+     {
+      "q": "Which AI will we use?",
+      "a": "Mainly Claude, and we show you how ChatGPT, Grok and the others compare, so you can pick what suits you."
+     },
+     {
+      "q": "Is my information safe?",
+      "a": "It only sees what you allow, and nothing happens without your say-so."
+     },
+     {
+      "q": "Can I do both courses in one day?",
+      "a": "Yes. Your First AI in the morning, Agents & Automations after lunch, $499 for both."
+     },
+     {
+      "q": "Is there a replay?",
+      "a": "Online, yes. The replay is yours to keep and watch again."
+     },
+     {
+      "q": "Can I bring my team?",
+      "a": "Of course. For a whole team, our team training is shaped around your own work and apps."
      }
     ],
     "flip": false
@@ -471,6 +480,22 @@
      {
       "q": "What do I bring?",
       "a": "Your laptop, charged, and some work from your week you'd love to hand over."
+     },
+     {
+      "q": "In person or online?",
+      "a": "In person is three hours, $349. Online is two hours, $99, and the replay is yours."
+     },
+     {
+      "q": "Which AI will we use?",
+      "a": "Mainly Claude, and we show you how ChatGPT, Grok and the others compare, so you can pick what suits you."
+     },
+     {
+      "q": "Is my information safe?",
+      "a": "It only sees what you allow, and nothing happens without your say-so."
+     },
+     {
+      "q": "Can I bring my team?",
+      "a": "Of course. For a whole team, our team training is shaped around your own work and apps."
      },
      {
       "q": "What if something comes up?",
@@ -707,6 +732,26 @@
       "a": "It only sees what you allow, and nothing happens without your say-so."
      },
      {
+      "q": "What do I bring?",
+      "a": "Your laptop, charged, and some work from your week you'd love to hand over."
+     },
+     {
+      "q": "Is lunch included?",
+      "a": "Yes. Lunch is on us."
+     },
+     {
+      "q": "Where is it?",
+      "a": "Sydney CBD and Manly. We confirm the venue well before the day."
+     },
+     {
+      "q": "Which AI will we use?",
+      "a": "Mainly Claude, and we show you how ChatGPT, Grok and the others compare, so you can pick what suits you."
+     },
+     {
+      "q": "Can I bring my team?",
+      "a": "Of course. For a whole team, our team training is shaped around your own work and apps."
+     },
+     {
       "q": "What if something comes up?",
       "a": "Move to the next date any time. Full refund up to 72 hours before."
      }
@@ -915,6 +960,22 @@
      {
       "q": "Can I bring the kids?",
       "a": "Yes. Babies and young ones are welcome at the Mums and Bubs mornings."
+     },
+     {
+      "q": "In person or online?",
+      "a": "Online in the evenings, or in person at the Mums and Bubs mornings."
+     },
+     {
+      "q": "What do I bring?",
+      "a": "Your laptop, charged. We email you before the day with anything to set up."
+     },
+     {
+      "q": "Which assistant will I end up with?",
+      "a": "The one that suits you. We help you choose, then set it up together."
+     },
+     {
+      "q": "Is my information safe?",
+      "a": "It only sees what you allow, and nothing happens without your say-so."
      },
      {
       "q": "What if something comes up?",
@@ -1236,6 +1297,22 @@
      {
       "q": "Do I need to be technical?",
       "a": "Come as you are. We handle the tech and explain it in plain words."
+     },
+     {
+      "q": "Who owns what you build?",
+      "a": "You do. Everything is built in your own accounts."
+     },
+     {
+      "q": "Which tools can you connect?",
+      "a": "Most of the ones you already use, like Gmail, Xero, Teams and booking systems. Tell us yours and we'll tell you what's possible."
+     },
+     {
+      "q": "Is my information safe?",
+      "a": "It only sees what you allow, and nothing happens without your say-so."
+     },
+     {
+      "q": "Can you come to us?",
+      "a": "Yes. Fly us in and we'll be there, laptops charged and ready."
      }
     ],
     "flip": true
@@ -1300,7 +1377,7 @@
      },
      {
       "h": "Bel",
-      "b": "Bel brings the tech and customer experience know-how. She also owns Trusst AI, where she helps contact centres put AI to work in their customer conversations. She has spent years bringing AI into enterprise-level businesses."
+      "b": "Bel is the curious one. She brings the tech and customer experience know-how, and has spent years bringing AI into enterprise-level businesses. She also owns Trusst AI, where she helps contact centres put AI to work in their customer conversations, so she knows what it takes to make AI work for real people."
      }
     ],
     "cols": 2,

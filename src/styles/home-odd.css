@@ -297,3 +297,16 @@
   .odd .collage { height: auto; min-height: 560px; padding-bottom: 50px; }
   .odd .collage .sheet { position: relative; margin-left: auto; height: auto; min-height: 470px; }
 }
+
+/* Case and course photos on a phone: taller frame, cropped on the people, not the ceiling (29 December 2026). */
+@media (max-width: 900px) {
+  .odd .case__ph { height: auto; aspect-ratio: 4 / 3.4; }
+  .odd .case__ph img { object-position: 50% 55%; }
+  .odd .case__ph img[src*="x-case1"] { object-position: 50% 72%; }
+  .odd .case__ph img[src*="x-case2"] { object-position: 60% 50%; }
+  .odd .case__ph img[src*="x-ch3."] { object-position: 50% 85%; }
+  .odd .case__ph img[src*="x-ch2."] { object-position: 50% 80%; }
+  .odd .case__ph img[src*="x-ch3b"] { object-position: 50% 70%; }
+}
+/* Ticks sit inside their boxes, not hanging off the left (Claudette, 29 December 2026). */
+.odd .tick__box svg { inset: auto; left: 0; top: -6px; width: 30px; height: 30px; }
