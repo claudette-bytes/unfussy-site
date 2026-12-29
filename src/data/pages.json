@@ -1031,8 +1031,24 @@
       "a": "Lovely. We run more than one group."
      },
      {
+      "q": "Can you shape it around our work?",
+      "a": "Always. We want to know which apps your team uses and how AI can best fit in with them. That's why we start with a chat."
+     },
+     {
+      "q": "How long is it?",
+      "a": "It depends on what your team needs. Most teams cover everything in two four-hour sessions."
+     },
+     {
       "q": "Do we need anything set up first?",
       "a": "We send a short list before the first session, and help with anything on it."
+     },
+     {
+      "q": "Can you set things up before the training?",
+      "a": "Yes. We can build custom skills for your team first, ready-made instructions the AI follows for your own jobs, then teach your staff to use them in the sessions."
+     },
+     {
+      "q": "What happens after?",
+      "a": "We come back a week later for an hour-long drop-in to see how it's all going. After that we're here by the hour for extra training or updates, and we keep working with your managers so everything runs swimmingly."
      }
     ],
     "flip": false
