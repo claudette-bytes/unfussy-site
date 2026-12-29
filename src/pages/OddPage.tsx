@@ -31,7 +31,7 @@ const TOPB: Record<string, { img: string; alt: string }> = {
 }
 // Photo for each page's closing band.
 const BAND: Record<string, string> = {
-  'courses/your-first-ai': '/images/ex/x-ch1b.jpg', 'courses/agents-and-automations': '/images/ex/x-ch3c.jpg',
+  'courses/your-first-ai': '/images/class-avalon.webp', 'courses/agents-and-automations': '/images/automation-e.jpg',
   'courses/put-ai-to-work': '/images/ex/x-band.jpg', 'courses/diy-pa': '/images/ex/x-ch3b.jpg',
   corporate: '/images/ex/x-band.jpg', builds: '/images/ex/x-ch2b.jpg', about: '/images/ex/x-ch3.jpg', membership: '/images/ex/x-ch4.jpg',
 }
