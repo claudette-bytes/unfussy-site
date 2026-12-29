@@ -223,15 +223,15 @@
      },
      {
       "q": "In person or online?",
-      "a": "In person is three hours in a room with us. Online is two hours, and the replay is yours."
+      "a": "Both. In person is three hours on Sydney's Northern Beaches, from $149. Online is a two-hour evening session for $49, and the replay is yours."
      },
      {
       "q": "What if something comes up?",
-      "a": "Move to the next course any time. Full refund up to 72 hours before."
+      "a": "Move your place to the next course any time. Full refund if you cancel more than 72 hours before the start. Inside 72 hours, you get a place at the next course instead."
      },
      {
       "q": "Already past the basics?",
-      "a": "Agents & Automations runs the same afternoon."
+      "a": "Agents & Automations is the next step. It runs the same afternoon in Avalon Beach, Dee Why and Manly, or online in the evening for $99."
      },
      {
       "q": "Which AI will we use?",
@@ -239,11 +239,11 @@
      },
      {
       "q": "Is my information safe?",
-      "a": "It only sees what you allow, and nothing happens without your say-so."
+      "a": "Yes. Whichever AI you use, it only sees what you choose to share, and nothing happens without your say-so."
      },
      {
       "q": "Can I do both courses in one day?",
-      "a": "Yes. Your First AI in the morning, Agents & Automations after lunch, $499 for both."
+      "a": "Yes. Your First AI runs in the morning and Agents & Automations after lunch, at the same venue, $499 for both."
      },
      {
       "q": "Is there a replay?",
@@ -475,7 +475,7 @@
      },
      {
       "q": "Can I do both in a day?",
-      "a": "Yes. Your First AI in the morning, Agents & Automations after lunch, $499 for both."
+      "a": "Yes. Your First AI runs in the morning and Agents & Automations after lunch, at the same venue, $499 for both."
      },
      {
       "q": "What do I bring?",
@@ -491,7 +491,7 @@
      },
      {
       "q": "Is my information safe?",
-      "a": "It only sees what you allow, and nothing happens without your say-so."
+      "a": "Yes. Whichever AI you use, it only sees what you choose to share, and nothing happens without your say-so."
      },
      {
       "q": "Can I bring my team?",
@@ -499,7 +499,7 @@
      },
      {
       "q": "What if something comes up?",
-      "a": "Move to the next course any time. Full refund up to 72 hours before."
+      "a": "Move your place to the next course any time. Full refund if you cancel more than 72 hours before the start. Inside 72 hours, you get a place at the next course instead."
      }
     ],
     "flip": true
@@ -729,7 +729,7 @@
      },
      {
       "q": "Is my information safe?",
-      "a": "It only sees what you allow, and nothing happens without your say-so."
+      "a": "Yes. Whichever AI you use, it only sees what you choose to share, and nothing happens without your say-so."
      },
      {
       "q": "What do I bring?",
@@ -741,7 +741,7 @@
      },
      {
       "q": "Where is it?",
-      "a": "Sydney CBD and Manly. We confirm the venue well before the day."
+      "a": "Put AI to Work runs in the Sydney CBD and in Manly, 9am to 4pm. We confirm the venue well before the day."
      },
      {
       "q": "Which AI will we use?",
@@ -753,7 +753,7 @@
      },
      {
       "q": "What if something comes up?",
-      "a": "Move to the next date any time. Full refund up to 72 hours before."
+      "a": "Move your place to the next course any time. Full refund if you cancel more than 72 hours before the start. Inside 72 hours, you get a place at the next course instead."
      }
     ],
     "flip": false
@@ -975,11 +975,11 @@
      },
      {
       "q": "Is my information safe?",
-      "a": "It only sees what you allow, and nothing happens without your say-so."
+      "a": "Yes. Whichever AI you use, it only sees what you choose to share, and nothing happens without your say-so."
      },
      {
       "q": "What if something comes up?",
-      "a": "Move to the next date any time. Full refund up to 72 hours before."
+      "a": "Move your place to the next course any time. Full refund if you cancel more than 72 hours before the start. Inside 72 hours, you get a place at the next course instead."
      }
     ],
     "flip": true
@@ -1308,7 +1308,7 @@
      },
      {
       "q": "Is my information safe?",
-      "a": "It only sees what you allow, and nothing happens without your say-so."
+      "a": "Yes. Whichever AI you use, it only sees what you choose to share, and nothing happens without your say-so."
      },
      {
       "q": "Can you come to us?",
