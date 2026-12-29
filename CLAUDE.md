@@ -284,5 +284,5 @@ Claudette asked for every page to be built overnight in the home page's style, w
 ## Photos, 29 December 2026
 - The single headshots on About are real: each of us cropped from the beach photo (`claudette-beach.webp`, `bel-beach.webp`). The older `claudette*.webp` and `bel*.webp` files are AI images of us and are not used on the live pages.
 - Photos of people keep faces in frame (`object-position: 50% 22%` in home-odd.css). Collage cards sit over the photo, never the words.
-- About story: neurospicy line replaced with the hands-on learning line (29 December 2026), NOT YET APPROVED.
+- About story: neurospicy line replaced with the hands-on learning line, approved by Claudette 29 December 2026. Trusst AI stays in Bel's About bio (her call); it is off the home line.
 - 29 December 2026 (later): case and course photos crop on the people on a phone; ticks sit inside their boxes; the Cairns 12 January 2027 date removed (Cairns is still named in the Your First AI title, the Courses line and llms.txt); Bel's About bio and home line now start "the curious one"; more questions on every course page and Builds. All new wording NOT YET APPROVED.
