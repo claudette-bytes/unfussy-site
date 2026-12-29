@@ -216,3 +216,15 @@
 }
 .oddp .foot--bare { padding-top: 0; }
 .oddp--landing .odd-nav { grid-template-columns: 1fr auto; }
+
+/* Calculator page, 29 December 2026 (Claudette): no serif lines, the home heading font instead; "or have us build it" stands out; band buttons hold their words together. */
+.oddp .obtn--wide { justify-content: center; }
+.oddp .ocalc .calc__soft { font-family: var(--cond); font-style: normal; font-weight: 600; text-transform: uppercase; color: var(--o-head); line-height: 1.05; }
+.oddp .ocalc .calc__soft .hl, .oddp .ocalc .calc__soft mark { font-family: var(--ital); font-style: italic; text-transform: none; }
+.oddp .ocalc .help2__way strong { font-family: var(--cond); font-weight: 600; text-transform: uppercase; color: var(--o-head); letter-spacing: 0; }
+.oddp .ocalc .help2__way--sea { background: var(--o-dark); padding: 22px 24px; border-left: 6px solid var(--o-red); }
+.oddp .ocalc .help2__way--sea strong { color: #fff; }
+.oddp .ocalc .help2__way--sea .hand { color: #fff; }
+@media (max-width: 599px) { .oddp .ocalc .help2__way + .help2__way.help2__way--sea { padding-left: 24px; margin-top: 12px; } }
+.oddp .ocalc :is(.total__figure, .total__figure span, .jobrow__name) { font-family: var(--cond); font-weight: 600; }
+.oddp .ocalc .jobrow__name { text-transform: uppercase; color: var(--o-head); }
