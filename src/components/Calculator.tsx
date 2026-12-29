@@ -256,8 +256,8 @@ export default function Calculator({ bg }: { bg?: boolean }) {
 
         {/* 28 December 2026: two plain ways in, no AI pictures, no paragraphs (fewer words, research). */}
         <div className="help2">
-          <WipeLink to="/courses" className="help2__way"><span className="hand">learn to do it yourself</span><strong>See the courses</strong></WipeLink>
-          <WipeLink to="/#pull-up-a-chair" className="help2__way help2__way--sea"><span className="hand">or have us build it</span><strong>Pull up a chair</strong></WipeLink>
+          <WipeLink to="/courses" className="help2__way"><span className="hand">learn to do it yourself</span><strong>Learn it yourself</strong></WipeLink>
+          <WipeLink to="/#pull-up-a-chair" className="help2__way help2__way--sea"><span className="hand">or have us build it</span><strong>Have us build it</strong></WipeLink>
         </div>
         <p className="calc__note calc__note--end">An estimate from your own numbers, using {WEEKS} working weeks a year and 38 hours a week. Free to play with.</p>
       </div>
