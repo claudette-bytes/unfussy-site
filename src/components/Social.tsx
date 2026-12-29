@@ -6,7 +6,7 @@ export const SOCIALS = [
   { name: 'TikTok', href: 'https://www.tiktok.com/@unfussy.ai' },
   { name: 'YouTube', href: 'https://www.youtube.com/@unfussyai' },
   { name: 'LinkedIn', href: 'https://www.linkedin.com/company/unfussy-ai' },
-  { name: 'Facebook', href: 'https://www.facebook.com/profile.php?id=1258531824000106' },
+  { name: 'Facebook', href: 'https://www.facebook.com/unfussyai/' },
 ]
 
 export function Social() {

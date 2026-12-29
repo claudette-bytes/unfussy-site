@@ -18,7 +18,7 @@ const NAV = [
 ]
 const SOCIAL = [
   { href: 'https://www.instagram.com/unfussy.ai/', label: 'Instagram' },
-  { href: 'https://www.facebook.com/profile.php?id=1258531824000106', label: 'Facebook' },
+  { href: 'https://www.facebook.com/unfussyai/', label: 'Facebook' },
   { href: 'https://www.linkedin.com/company/unfussy-ai', label: 'LinkedIn' },
   { href: 'https://www.youtube.com/@unfussyai', label: 'YouTube' },
   { href: 'https://www.tiktok.com/@unfussy.ai', label: 'TikTok' },
