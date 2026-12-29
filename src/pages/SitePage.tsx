@@ -450,6 +450,23 @@ export function WhereNext({ path }: { path: string }) {
 // Kept so pages that call it keep working. Each section now carries its own colour (see pages.css).
 export function usePageTone(_key: string) {}
 
+// Suburb for course places, so AI search can answer "AI course in Manly".
+const PLACES = ['Avalon Beach', 'Dee Why', 'Manly', 'Mona Vale', 'Sydney CBD', 'Cairns']
+function locality(venue: string) { const f = PLACES.find((x) => venue.includes(x)); return f === 'Sydney CBD' ? 'Sydney' : f }
+// Early bird and full price as two offers with dates, so the schema never disagrees with the page.
+function offersFor(row: Row, r: Row) {
+  const base = { '@type': 'Offer', priceCurrency: 'AUD', url: r.href, availability: 'https://schema.org/InStock' }
+  const n = (v: string) => v.replace(/[^0-9.]/g, '')
+  if (row.earlyUntil && row.fullPrice && r.price !== row.fullPrice) {
+    const next = new Date(row.earlyUntil + 'T00:00:00Z'); next.setUTCDate(next.getUTCDate() + 1)
+    return [
+      { ...base, name: 'Early bird', price: n(r.price), validThrough: row.earlyUntil },
+      { ...base, name: 'Full price', price: n(row.fullPrice), validFrom: next.toISOString().slice(0, 10), url: r.href.split('?')[0] },
+    ]
+  }
+  return { ...base, price: n(r.price) }
+}
+
 export function schemaFor(p: PageData): object[] {
   const url = `${SITE}/${p.path}`
   const out: object[] = [
@@ -461,15 +478,18 @@ export function schemaFor(p: PageData): object[] {
   const dates = p.sections.find((s) => s.type === 'dates')
   if (p.kind === 'course' && dates && dates.type === 'dates') {
     out.push({
-      '@type': 'Course', name: p.name, description: p.description, url, provider: { '@id': `${SITE}/#org` },
+      '@type': 'Course', name: p.name, description: p.description, url, provider: { '@id': `${SITE}/#org` }, inLanguage: 'en-AU',
+      offers: { '@type': 'Offer', category: 'Paid', priceCurrency: 'AUD', price: String(Math.min(...dates.rows.map((x) => Number(x.price.replace(/[^0-9.]/g, '')) || Infinity))), url },
       hasCourseInstance: dates.rows.filter((r) => notOver(r, BUILD_TIME) && r.href.startsWith('https://') && !/wait/i.test(r.cta)).map((row) => {
         const r = liveRow(row, BUILD_TIME)
         const online = r.venue.startsWith('Online')
         return {
           '@type': 'CourseInstance', name: `${p.name}, ${r.date}`, startDate: r.start, endDate: r.end,
           courseMode: online ? 'Online' : 'Onsite',
-          location: online ? { '@type': 'VirtualLocation', url } : { '@type': 'Place', name: r.venue, address: { '@type': 'PostalAddress', addressRegion: r.venue.startsWith('Cairns') ? 'QLD' : 'NSW', addressCountry: 'AU' } },
-          offers: { '@type': 'Offer', price: r.price.replace('$', ''), priceCurrency: 'AUD', url: r.href, availability: 'https://schema.org/InStock' },
+          inLanguage: 'en-AU',
+          instructor: [{ '@id': `${SITE}/about#bel` }, { '@id': `${SITE}/about#claudette` }],
+          location: online ? { '@type': 'VirtualLocation', url } : { '@type': 'Place', name: r.venue, address: { '@type': 'PostalAddress', ...(locality(r.venue) ? { addressLocality: locality(r.venue) } : {}), addressRegion: r.venue.startsWith('Cairns') ? 'QLD' : 'NSW', addressCountry: 'AU' } },
+          offers: offersFor(row, r),
         }
       }),
     })

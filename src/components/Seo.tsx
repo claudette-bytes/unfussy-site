@@ -10,11 +10,11 @@ export const ORG = {
   description: 'AI training, team workshops and automation builds for small businesses without an IT team.',
   areaServed: 'Australia',
   address: { '@type': 'PostalAddress', addressLocality: 'Northern Beaches, Sydney', addressRegion: 'NSW', addressCountry: 'AU' },
-  sameAs: ['https://www.instagram.com/unfussy.ai/', 'https://www.tiktok.com/@unfussy.ai', 'https://www.youtube.com/@unfussyai', 'https://www.linkedin.com/company/unfussy-ai'],
+  sameAs: ['https://www.instagram.com/unfussy.ai/', 'https://www.tiktok.com/@unfussy.ai', 'https://www.youtube.com/@unfussyai', 'https://www.linkedin.com/company/unfussy-ai', 'https://www.facebook.com/profile.php?id=1258531824000106'],
   founder: [{ '@type': 'Person', '@id': `${SITE}/about#bel`, name: 'Bel', jobTitle: 'Co-founder' }, { '@type': 'Person', '@id': `${SITE}/about#claudette`, name: 'Claudette', jobTitle: 'Co-founder' }],
   knowsAbout: ['AI training', 'AI for small business', 'AI automation', 'AI agents', 'Claude', 'ChatGPT', 'Business admin and operations'],
   contactPoint: { '@type': 'ContactPoint', email: 'hello@unfussy.ai', contactType: 'customer service', areaServed: 'AU', availableLanguage: 'en-AU' },
-  logo: `${SITE}/favicon.svg`,
+  logo: `${SITE}/logo.png`,
   image: `${SITE}/og.png`,
 }
 

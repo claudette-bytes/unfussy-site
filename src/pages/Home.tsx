@@ -195,7 +195,7 @@ export default function Home() {
       </header>
 
       <section className="ohero">
-        <img src="/images/ex/x-hero.jpg" alt="" />
+        <img src="/images/ex/x-hero.webp" alt="" width="1800" height="1013" fetchPriority="high" />
         <div className="ohero__in">
           <h1 className="h"><span style={{ animationDelay: '.15s' }}>Two</span> <span style={{ animationDelay: '.27s' }}>chicks.</span><br /><span style={{ animationDelay: '.45s' }}>Zero</span> <span style={{ animationDelay: '.57s' }}>fuss.</span></h1>
           <p>We teach you AI. We train your team. We build the automations that give you your time back.</p>

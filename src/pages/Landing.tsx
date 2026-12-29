@@ -31,7 +31,7 @@ export default function Landing({ slug: fixed }: { slug?: string }) {
   const to = chair ? '#talk' : '#dates'
   return (
     <OddShell bare photoTop talk={chair ? '#talk' : 'mailto:hello@unfussy.ai'} className="oddp--landing">
-      <Seo title={p.title} description={p.description} path={`go/${slug}`} noindex />
+      <Seo title={p.title} description={p.description} path={l.page} noindex />
       <TopB h1={hero.h1} line={hero.statement} img={l.img} alt={l.alt}>
         {hero.price && <p className="otop__facts">{hero.price}</p>}
         <div className="otop__cta"><OBtn to={to} red>{hero.cta}</OBtn></div>

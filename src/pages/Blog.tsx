@@ -9,10 +9,10 @@ import meetings from '../content/blog/claude-meetings.md?raw'
 
 // Blog articles live as Markdown files in src/content/blog. To add one: drop the file in, import it here,
 // and add a line to POSTS. Paragraphs and "## " headings are all the Markdown the articles use.
-export type Post = { slug: string; title: string; date: string; description: string; by: string; body: string }
+export type Post = { slug: string; title: string; seo?: string; date: string; description: string; by: string; body: string }
 export const POSTS: Post[] = [
   { slug: 'claude-meetings', title: 'We invited Claude to our meeting and got the silent treatment', date: '2026-11-21', by: 'Bel and Claudette', description: 'Claude Meetings is new and clever, and it has a habit worth knowing about before you put it in front of a client.', body: meetings },
-  { slug: 'ai-fatigue', title: 'AI fatigue is real, and holding back is the sane response. Here is where to start anyway.', date: '2026-10-07', by: 'Claudette', description: 'If AI has felt like a lot lately, you are in good company. Why the overwhelm makes sense, and one small place to start.', body: fatigue },
+  { slug: 'ai-fatigue', seo: 'AI fatigue is real. Here is where to start', title: 'AI fatigue is real, and holding back is the sane response. Here is where to start anyway.', date: '2026-10-07', by: 'Claudette', description: 'If AI has felt like a lot lately, you are in good company. Why the overwhelm makes sense, and one small place to start.', body: fatigue },
 ]
 const nice = (d: string) => new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Australia/Sydney' }).format(new Date(`${d}T12:00:00+11:00`))
 
@@ -48,7 +48,7 @@ export function BlogPost({ slug: fixed }: { slug?: string }) {
   const url = `${SITE}/blog/${p.slug}`
   return (
     <OddShell className="oddp--post">
-      <Seo title={`${p.title} | Unfussy AI`} description={p.description} path={`blog/${p.slug}`} schema={[
+      <Seo title={`${p.seo ?? p.title} | Unfussy AI`} description={p.description} path={`blog/${p.slug}`} schema={[
         { '@type': 'BlogPosting', headline: p.title, description: p.description, datePublished: p.date, dateModified: p.date, url, mainEntityOfPage: url, inLanguage: 'en-AU', author: p.by.split(' and ').map((n) => ({ '@type': 'Person', '@id': `${SITE}/about#${n.toLowerCase()}`, name: n, url: `${SITE}/about` })), publisher: { '@id': `${SITE}/#org` } },
         { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE}/blog` }, { '@type': 'ListItem', position: 3, name: p.title, item: url }] },
       ]} />
