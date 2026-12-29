@@ -50,7 +50,7 @@ const I = ({ children }: { children: string }) => <span className="i">{children}
 function Pol({ src, cap, cls, rot, style }: { src: string; cap?: string; cls: string; rot: number; style?: CSSProperties }) {
   return (
     <figure className={`pol ${cls}`} data-sway={rot} style={{ transform: `rotate(${rot}deg)`, ...style }}>
-      <img src={`/images/ex/${src}`} alt="" loading="lazy" />
+      <img src={src.startsWith("/") ? src : `/images/ex/${src}`} alt="" loading="lazy" />
       <figcaption>{cap || '\u00a0'}</figcaption>
     </figure>
   )
@@ -223,8 +223,8 @@ export default function Home() {
 
               <article className="panel panel--ch">
                 <div className="photos">
-                  <Pol src="x-ch1.jpg" cap="01 · Hands-on courses" cls="pol--big" rot={-2} />
-                  <Pol src="x-ch1b.jpg" cap="Job done" cls="pol--small" rot={4} />
+                  <Pol src="/images/class-avalon.webp" cap="01 · Hands-on courses" cls="pol--big" rot={-2} />
+                  <Pol src="x-ch1.jpg" cap="Job done" cls="pol--small" rot={4} />
                   <div className="sticky hand" style={{ left: '-4%', top: '58%', transform: 'rotate(-5deg)' }}>bring a real job</div>
                   <Ast style={{ left: '62%', top: '66%' }} />
                 </div>
@@ -241,7 +241,7 @@ export default function Home() {
                 <div className="photos">
                   <Pol src="x-ch2.jpg" cap="02 · Your team" cls="pol--big" rot={2} style={{ left: '18%' }} />
                   <div className="sticky hand" style={{ left: '2%', top: '30%', transform: 'rotate(-6deg)' }}>we come to you</div>
-                  <Pol src="x-ch2b.jpg" cap="Or online" cls="pol--small2" rot={-4} style={{ top: '44%' }} />
+                  <Pol src="x-ch1b.jpg" cap="Or online" cls="pol--small2" rot={-4} style={{ top: '44%' }} />
                 </div>
                 <div className="chtext">
                   <div className="kick">At your workplace or online</div>
@@ -255,7 +255,7 @@ export default function Home() {
               <article className="panel panel--ch">
                 <div className="photos">
                   <Pol src="x-ch3b.jpg" cap="Built for you" cls="pol--small" rot={-5} style={{ left: '6%', top: 0, width: '28%' }} />
-                  <Pol src="x-ch3c.jpg" cls="pol--small2" rot={-3} style={{ left: '8%', top: '52%', width: '20%' }} />
+                  <Pol src="/images/dash-hub.webp" cls="pol--small2" rot={-3} style={{ left: '8%', top: '52%', width: '20%' }} />
                   <Pol src="x-ch3.jpg" cap="03 · Runs on its own" cls="pol--big" rot={2.5} style={{ left: '40%', width: '48%' }} />
                   <Ast style={{ left: '30%', top: '70%' }} />
                 </div>
