@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Seo } from '../components/Seo'
+import { Seo, PEOPLE } from '../components/Seo'
 import { WipeLink } from '../components/PageWipe'
 import PullUpAChair from '../components/PullUpAChair'
 import { Waitlist } from '../components/Waitlist'
@@ -130,8 +130,11 @@ function Rows({ s, path }: { s: Of<'rows'>; path: string }) {
           {s.items.map((it, i) => (
             <div className="otwo__p rise" key={it.h}>
               <figure className="pol otwo__pol" data-sway={i ? 3 : -3} style={{ transform: `rotate(${i ? 3 : -3}deg)` }}>
-                <img src={photo[it.h] ?? '/images/us-selfie.webp'} alt={it.h} loading="lazy" /><figcaption>{it.h}</figcaption>
+                <img src={photo[it.h] ?? '/images/us-selfie.webp'} alt={PEOPLE[it.h.toLowerCase() as 'bel' | 'claudette']?.name ?? it.h} loading="lazy" /><figcaption>{it.h}</figcaption>
               </figure>
+              {(() => { const who = PEOPLE[it.h.toLowerCase() as 'bel' | 'claudette']; return who ? (
+                <p className="otwo__name" id={it.h.toLowerCase()}><strong>{who.name}</strong> <a href={who.sameAs[0]} target="_blank" rel="noopener">LinkedIn <b aria-hidden="true">→</b></a></p>
+              ) : null })()}
               <p className="read">{it.b}</p>
             </div>
           ))}
