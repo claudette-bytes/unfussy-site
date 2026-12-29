@@ -19,7 +19,7 @@ export default function CalculatorPage() {
       <section className="oband">
         <img src="/images/ex/x-ch2b.jpg" alt="" loading="lazy" />
         <div className="oband__in">
-          <h2 className="h rise">Found <I>the</I> big one?</h2>
+          <h2 className="h rise">Which job would <I>you</I> give away?</h2>
           <p className="rise">Tell us which job it is. We'll come back to you within 24 hours with what we could build for it.</p>
           <span className="rise"><OBtn to="/builds#talk" red wide>Pull up a chair</OBtn></span>
         </div>

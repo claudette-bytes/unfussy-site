@@ -228,3 +228,16 @@
 @media (max-width: 599px) { .oddp .ocalc .help2__way + .help2__way.help2__way--sea { padding-left: 24px; margin-top: 12px; } }
 .oddp .ocalc :is(.total__figure, .total__figure span, .jobrow__name) { font-family: var(--cond); font-weight: 600; }
 .oddp .ocalc .jobrow__name { text-transform: uppercase; color: var(--o-head); }
+/* The two ways on: the site's own buttons, not link rows (Claudette, 29 December 2026). */
+.oddp .ocalc .help2 { display: flex; flex-wrap: wrap; gap: 22px 36px; border-top: 0; margin-top: 34px; }
+.oddp .ocalc .help2__way, .oddp .ocalc .help2__way + .help2__way, .oddp .ocalc .help2__way--sea { display: grid; gap: 6px; justify-items: start; padding: 0; border: 0; background: none; }
+.oddp .ocalc .help2__way .hand, .oddp .ocalc .help2__way--sea .hand { color: var(--o-red); font-size: 1.45rem; }
+.oddp .ocalc .help2__way strong { display: inline-flex; align-items: center; gap: 12px; height: 50px; padding: 0 22px; background: var(--o-dark); color: #fff; font-family: var(--cond); font-weight: 600; font-size: 17px; letter-spacing: .04em; text-transform: uppercase; }
+.oddp .ocalc .help2__way--sea strong { background: var(--o-red); color: #fff; }
+.oddp .ocalc .help2__way strong::after { content: none; }
+.oddp .ocalc .help2__way strong::before { content: '→'; font-weight: 400; transition: transform .3s var(--o-ease); }
+.oddp .ocalc .help2__way:hover strong::before { transform: translateX(4px); }
+@media (max-width: 599px) { .oddp .ocalc .help2__way + .help2__way.help2__way--sea { padding-left: 0; margin-top: 0; } }
+.oddp .ocalc :is(.toggle, .toggle__blob, .toggle button, .jobpills button, .jobpills label, .jobpills > *, .stepper button) { border-radius: 2px !important; }
+.oddp .ocalc :is(.toggle__text, .jobpills button, .jobpills label) { font-family: var(--cond); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.oddp .ocalc .total__weeks { border-radius: 2px; }
