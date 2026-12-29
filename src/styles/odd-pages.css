@@ -241,3 +241,9 @@
 .oddp .ocalc :is(.toggle, .toggle__blob, .toggle button, .jobpills button, .jobpills label, .jobpills > *, .stepper button) { border-radius: 2px !important; }
 .oddp .ocalc :is(.toggle__text, .jobpills button, .jobpills label) { font-family: var(--cond); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
 .oddp .ocalc .total__weeks { border-radius: 2px; }
+/* The handwriting is the point; the buttons follow it (Claudette, 29 December 2026). */
+.oddp .ocalc .help2 { gap: 30px 56px; margin-bottom: 30px; }
+.oddp .ocalc .help2__way { gap: 12px; }
+.oddp .ocalc .help2__way .hand, .oddp .ocalc .help2__way--sea .hand { font-size: clamp(2.1rem, 1.4rem + 2vw, 3rem); line-height: 1; color: var(--o-head); }
+.oddp .ocalc .help2__way--sea .hand { color: var(--o-red); }
+.oddp .ocalc .help2__way strong { height: 42px; padding: 0 18px; font-size: 15px; }

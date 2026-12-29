@@ -1,0 +1,16 @@
+# Cloudflare Pages response headers (29 December 2026).
+
+# Keep the pages.dev preview out of search, so it never competes with unfussy.ai.
+https://unfussy-site.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.unfussy-site.pages.dev/*
+  X-Robots-Tag: noindex
+
+# Built files carry a content hash in their name, so they can be cached for a year.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Photos change rarely; cache for a week.
+/images/*
+  Cache-Control: public, max-age=604800
