@@ -2,7 +2,7 @@ import { Seo } from '../components/Seo'
 import { OddShell, TopA } from '../components/Odd'
 import { Next } from './OddPage'
 
-// Shown for any address the site does not have. NOT YET APPROVED: the two lines of wording (22 November 2026).
+// Shown for any address the site does not have. Approved 30 December 2026: the two lines of wording (22 November 2026).
 export default function NotFound() {
   return (
     <OddShell className="oddp--404">

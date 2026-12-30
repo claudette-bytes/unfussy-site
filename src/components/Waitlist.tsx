@@ -5,7 +5,7 @@ import { sendForm } from '../lib/forms'
 // Skool wait list (Claudette, 18 December 2026: the community opens later, date to come).
 // It sends through the newsletter route, so the CRM keeps the consent record and its note says
 // the person joined from /membership, which is how the wait list is told apart.
-// NOT YET APPROVED: every line in this form.
+// Approved 30 December 2026: every line in this form.
 export function Waitlist({ id = 'waitlist' }: { id?: string }) {
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle')
   async function send(e: FormEvent<HTMLFormElement>) {

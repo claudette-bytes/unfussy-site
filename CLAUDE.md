@@ -214,8 +214,8 @@ Claudette chose A from the home page review (B, "the kitchen table", is hers to 
 - The logo mark drawn big in the footer of every page.
 - Pictures served as WebP (public/images/*.webp), the two hero photos with phone and computer sizes.
 - Home chapter photos (29 December 2026): real Avalon class for courses, laptop for "Or online", a real build screen (dash-hub) in place of the Paris café.
-- Training questions "Can you come to us?", "Which AI do you teach?", "Can you shape it around our work?", "How long is it?", "Can you set things up before the training?", "What happens after?", and "across Sydney and in Cairns" on Courses (29 December 2026): NOT YET APPROVED.
-- Home collage wording (Behind the brief, Claudette, Bel, and the Clay card "Worldwide from Sydney's Northern Beaches."), 29 December 2026: NOT YET APPROVED. The "two real humans" line stays only by the contact forms.
+- Training questions "Can you come to us?", "Which AI do you teach?", "Can you shape it around our work?", "How long is it?", "Can you set things up before the training?", "What happens after?", and "across Sydney and in Cairns" on Courses (29 December 2026): approved 30 December 2026.
+- Home collage wording (Behind the brief, Claudette, Bel, and the Clay card "Worldwide from Sydney's Northern Beaches."), 29 December 2026: approved 30 December 2026. The "two real humans" line stays only by the contact forms.
 - Still to come: proof near the top (needs Claudette's quotes and numbers) and the Instagram strip (needs the Meta app).
 - Old copies in `scratch/replaced-2026-12-01`.
 
@@ -296,3 +296,7 @@ Claudette asked for every page to be built overnight in the home page's style, w
 - "Been to a course? Leave us a review" under the home review links to g.page/r/CeiFsdKAp_-zEAE/review (wording approved, no underline).
 - Blog post /blog/how-to-use-ai published 29 December 2026 (approved). Posts can now hold a paste-in prompt box (a paragraph starting '> ') and links written [words](/path).
 - Confetti (Confetti.tsx, brand colours, no library, still for reduced motion) plays on every form's thank-you state and on /thanks, the after-payment page for Stripe links (noindex, out of the sitemap, wording approved by Claudette 29 December 2026).
+
+## Wording sign-off, 30 December 2026
+
+Claudette went through every line still marked NOT YET APPROVED on the live pages (home, Courses, calculator page, membership wait list, reviews, social strip, blog lines, not-found, date filter, Training questions) and approved them all. One change: the calculator page hand note is now "go on, have a play". Older NOT YET APPROVED notes above for pieces no longer on the site (Preview, Options, SitePage devices, Built, KeepInTouch, CourseCalendar) do not apply to anything live.

@@ -1,5 +1,5 @@
 // One line of proof beside the Book buttons (research, 28 December 2026: repeat proof next to each Book button).
-// Casey's own words from her Google review. Credit line NOT YET APPROVED.
+// Casey's own words from her Google review. Credit line Approved 30 December 2026.
 export function MiniReview() {
   return (
     <p className="minirev">

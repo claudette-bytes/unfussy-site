@@ -1,7 +1,7 @@
 import { Reveal } from './Reveal'
 
 // A strip across the bottom of every page that links to Instagram (Claudette, 22 November 2026),
-// with the other channels as plain links. NOT YET APPROVED: the line of wording.
+// with the other channels as plain links. Approved 30 December 2026: the line of wording.
 export const SOCIALS = [
   { name: 'TikTok', href: 'https://www.tiktok.com/@unfussy.ai' },
   { name: 'YouTube', href: 'https://www.youtube.com/@unfussyai' },

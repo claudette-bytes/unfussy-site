@@ -29,7 +29,7 @@ export default function Dates({ limit = 5, title = 'Upcoming dates', filter }: {
         <h3 className="courses__title">{title}</h3>
         <p className="pg-terms">Move to the next course any time. Full refund up to 72 hours before. <WipeLink to="/booking-terms">Booking terms</WipeLink></p>
       </Reveal>
-      {/* NOT YET APPROVED: the empty line. */}
+      {/* Approved 30 December 2026: the empty line. */}
       {rows.length === 0 && <p className="pg-after">Nothing on that mix yet. Try the other option, or join the newsletter and hear first.</p>}
       <ol className="dates__list">
         {rows.map((x, i) => <DateRow key={x.course + x.r.date} r={x.r} course={x.course} link={x.link} i={i} />)}

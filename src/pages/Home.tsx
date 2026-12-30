@@ -13,8 +13,8 @@ import { useNow } from '../lib/live'
    feel: Crimson Pro slanted for the small words in headings, DM Sans for reading text, Oooh Baby on sticky notes;
    the narrow capitals are Barlow Condensed, as in the example. Styles: src/styles/home-odd.css (.odd).
    PHOTOS in public/images/ex are cut from the example for the preview only and must be swapped before launch.
-   NOT YET APPROVED: "Four ways we help" and its intro line, chapter kickers and sticky notes, the short About line,
-   the builds heading, the whole two-minute check, the footer layout. Everything else is her approved wording. */
+   Approved 30 December 2026: "Four ways we help" and its intro line, chapter kickers and sticky notes, the short About
+   line, the collage, the builds heading and the whole two-minute check. */
 
 const NAV = [
   { to: '/courses', label: 'Courses' },

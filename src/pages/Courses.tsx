@@ -13,8 +13,8 @@ import { Next } from './OddPage'
    with the real Avalon class, the one-question quiz on the home page's tick check, what's on as the calendar and that
    month's list together, the four courses as the home page's case cards, the mini time calculator, the team band and
    a fill-in-the-blank for dates that don't suit.
-   Course names, one-liners, dates and prices are her approved wording (pages.json). NOT YET APPROVED: the quiz answers'
-   short labels, the "Four courses" heading and line, the mini calculator lines, the fill-in wording. */
+   Course names, one-liners, dates and prices are her approved wording (pages.json). The quiz, the "Four courses" heading
+   and line, the mini calculator lines and the fill-in wording were approved 30 December 2026. */
 
 const TITLE = 'AI courses for beginners and small business | Unfussy AI, Sydney and online'
 const DESC = 'Four AI courses from Unfussy AI: Your First AI, Agents & Automations, Put AI to Work and DIY PA. In person in Sydney and online, from $49.'
